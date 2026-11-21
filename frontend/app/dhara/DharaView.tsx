@@ -29,14 +29,6 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const IMG = "/images/22-dhara";
 
-const TIMELINE_IMAGES = [
-  `${IMG}/spouts-row.jpg`,
-  `${IMG}/vibrant-spouts.jpg`,
-  `${IMG}/heritage-garden.jpg`,
-  `${IMG}/comparison-contemporary.jpg`,
-  `${IMG}/360-gardens.jpg`,
-];
-
 const FEATURE_IMAGES: Record<string, string> = {
   "makara-spouts": `${IMG}/makara-carving.jpg`,
   "gravity-aqueduct": `${IMG}/spouts-detail.jpg`,
@@ -178,7 +170,7 @@ export default function DharaView() {
         {/* Chronological Timeline */}
         <PageLayout.Section>
           <Reveal>
-            <HistoricalTimeline timeline={siteData.timeline} images={TIMELINE_IMAGES} />
+            <HistoricalTimeline timeline={siteData.timeline} />
           </Reveal>
         </PageLayout.Section>
 
