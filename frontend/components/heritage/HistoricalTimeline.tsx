@@ -5,9 +5,11 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 interface HistoricalTimelineProps {
   timeline: TimelineEvent[];
+  /** optional photo per event, same order as `timeline` */
+  images?: string[];
 }
 
-export default function HistoricalTimeline({ timeline }: HistoricalTimelineProps) {
+export default function HistoricalTimeline({ timeline, images }: HistoricalTimelineProps) {
   const { isNepali } = useLanguage();
 
   return (
@@ -49,7 +51,12 @@ export default function HistoricalTimeline({ timeline }: HistoricalTimelineProps
 
                 {/* Card Container */}
                 <div className="w-full pl-12 sm:w-1/2 sm:px-9">
-                  <div className="wood-frame rounded-2xl bg-paper p-5 sm:p-6 text-wood shadow-sm hover:shadow-md transition-shadow">
+                  <div className="wood-frame overflow-hidden rounded-2xl bg-paper text-wood shadow-sm hover:shadow-md transition-shadow">
+                    {images?.[index] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={images[index]} alt="" loading="lazy" className="h-36 w-full object-cover sm:h-44" />
+                    )}
+                    <div className="p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wood/15 pb-2.5">
                       <div className="flex items-center gap-2">
                         <span className="font-display text-lg font-bold text-brick">
@@ -65,6 +72,7 @@ export default function HistoricalTimeline({ timeline }: HistoricalTimelineProps
                     <p className="mt-1.5 text-sm leading-relaxed text-wood/85">
                       {isNepali ? event.description.ne : event.description.en}
                     </p>
+                    </div>
                   </div>
                 </div>
               </div>
