@@ -11,9 +11,9 @@
  * project's festival calendar record; restaurants are never named (they come from Google Places or a Maps search).
  */
 
-import { FOOD_GUIDE, SPOTS, BASE, spotById, type Spot } from "./catalog";
+import { FOOD_GUIDE, HOME_SPOTS, BASE, spotById, type Spot } from "./catalog";
 import { festivalCards, type FestivalCard } from "./festivals";
-import { formatKm, haversineKm, orderByNearest, type LL } from "./geo";
+import { formatKm, haversineKm, type LL } from "./geo";
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
 export type AssistantRequest = { messages: ChatTurn[]; location?: LL | null; context?: { spotIds?: string[] } };
@@ -31,59 +31,49 @@ export type AssistantReply = {
 };
 
 const valid = (ids: unknown): string[] =>
-  Array.isArray(ids) ? ids.filter((i): i is string => typeof i === "string" && !!spotById(i)) : [];
+  Array.isArray(ids) ? ids.filter((i): i is string => typeof i === "string" && HOME_SPOTS.some((s) => s.id === i)) : [];
 
 const origin = (loc?: LL | null): LL => loc ?? BASE;
 const byDistance = (from: LL, spots: Spot[]) => [...spots].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
 
-/** Spots whose name (or a distinctive word of it) appears in the text. */
+/** Home spots whose name (or a known alias) appears in the text. */
 function mentioned(text: string): Spot[] {
   const t = text.toLowerCase();
   const alias: Record<string, string[]> = {
-    dhara: ["22 dhara", "baisdhara", "bais dhara", "balaju water", "22 spouts"],
+    dhara: ["22 dhara", "baisdhara", "bais dhara", "balaju water", "spout", "dhara"],
     ajima: ["pyatho", "ajima", "shitala"],
-    swayambhunath: ["swayambhu", "monkey temple"],
-    "kathmandu-durbar": ["kathmandu durbar", "basantapur", "hanuman dhoka"],
-    pashupatinath: ["pashupati"],
-    boudhanath: ["boudha", "bouddha"],
-    "patan-durbar": ["patan", "lalitpur"],
-    "bhaktapur-durbar": ["bhaktapur"],
-    "changu-narayan": ["changu"],
-    budhanilkantha: ["budhanilkantha", "budhanilkanth", "sleeping vishnu"],
-    "garden-of-dreams": ["garden of dreams"],
-    thamel: ["thamel"],
   };
-  return SPOTS.filter((s) => (alias[s.id] ?? [s.name.toLowerCase()]).some((a) => t.includes(a)) || t.includes(s.name.toLowerCase()));
+  return HOME_SPOTS.filter((s) => (alias[s.id] ?? []).some((a) => t.includes(a)));
 }
+
+/** Names of well-known places outside Ward 16: the homepage guide does not cover them. */
+const OUTSIDE = /\b(swayambhu\w*|boudha\w*|bouddha\w*|pashupati\w*|durbar|patan|bhaktapur|lalitpur|changu|thamel|pokhara|chitwan|everest|lumbini)\b/i;
 
 function guideReply(req: AssistantRequest): AssistantReply {
   const last = req.messages[req.messages.length - 1]?.content ?? "";
   const q = last.toLowerCase();
   const from = origin(req.location);
-  const fromLabel = req.location ? "you" : BASE.name;
   const named = mentioned(last);
-  const ctxSpots = (req.context?.spotIds ?? []).map(spotById).filter((s): s is Spot => !!s);
-  const focus = named[0] ?? ctxSpots[0];
-  const nearestFirst = byDistance(from, SPOTS);
-
+  const ctx = (req.context?.spotIds ?? []).map(spotById).filter((s): s is Spot => !!s);
+  const focus = named[0] ?? ctx[0];
+  const sites = HOME_SPOTS.map((s) => s.id);
   const follow = (...x: string[]) => x;
 
-  if (/\b(plan|itinerary|schedule|trip|one[- ]day|day trip|full day|half day)\b/.test(q)) {
-    const wanted = named.length ? named : null;
-    let pool: Spot[];
-    if (wanted && wanted.length >= 2) pool = wanted;
-    else if (/\b(patan|bhaktapur|lalitpur)\b/.test(q)) pool = ["dhara", "patan-durbar", "bhaktapur-durbar", "changu-narayan"].map((i) => spotById(i)!);
-    else if (/\b(balaju|water|spout)/.test(q)) pool = ["dhara", "ajima", "budhanilkantha", "swayambhunath"].map((i) => spotById(i)!);
-    else pool = ["dhara", "swayambhunath", "kathmandu-durbar", "pashupatinath", "boudhanath"].map((i) => spotById(i)!);
-    if (/half/.test(q)) pool = pool.slice(0, 3);
-    const stops = orderByNearest(from, pool);
+  if (OUTSIDE.test(last) && !named.length) {
     return {
-      answer: `Here is a one-day plan, ordered so each stop is close to the last, starting from ${fromLabel === "you" ? "your location" : BASE.name}. I have added a lunch break. Travel times are estimates; open the route in Google Maps for live times. You can reorder, remove or add stops.${/\b(2|two|three|3)[- ]day/.test(q) ? " I can only build one day at a time, so this is day one." : ""}`,
-      spotIds: stops.map((s) => s.id),
-      festivalIds: [],
-      itinerary: { title: /half/.test(q) ? "Half-day heritage trip" : "One-day Kathmandu heritage trip", stopIds: stops.map((s) => s.id) },
-      followUps: follow("Make it shorter", "Where can I eat on this route?", "Show me photos of these places"),
-      mode: "guide",
+      answer: "This guide focuses on the heritage places of Ward 16, Balaju: 22 Dhara and Pyatho Ajima, and the park and forest around them. I can't advise on places outside the ward, but I can help with these two.",
+      spotIds: sites, festivalIds: [],
+      followUps: follow("How can I reach 22 Dhara?", "Plan a half-day trip in Balaju", "What festivals are happening nearby?"), mode: "guide",
+    };
+  }
+
+  if (/\b(plan|itinerary|schedule|trip|one[- ]day|day trip|full day|half day)\b/.test(q)) {
+    const stops = [...HOME_SPOTS].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
+    return {
+      answer: `Here is a half-day plan around Ward 16's two heritage places in Balaju, starting ${req.location ? "from your location" : "at " + BASE.name}. Both sit inside the Baisdhara Park complex, so the walk between them is short. A lunch break is included. Travel times are estimates; open the route in Google Maps for live times. You can reorder or change it.`,
+      spotIds: stops.map((s) => s.id), festivalIds: [],
+      itinerary: { title: "A half day in Balaju, Ward 16", stopIds: stops.map((s) => s.id) },
+      followUps: follow("Where can I eat nearby?", "What festivals are happening nearby?", "Show me photos of these places"), mode: "guide",
     };
   }
 
@@ -94,7 +84,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
         ? "These are the festivals in this archive's calendar for Balaju and Ward 16. Dates are shown as recorded and follow the lunar calendar, so please confirm with the local committee before travelling."
         : "I have no upcoming festival dates recorded right now. The festival page lists the recurring ones.",
       spotIds: [], festivalIds: cards.slice(0, 4).map((f) => f.id),
-      followUps: follow("How do I reach 22 Dhara?", "Plan a one-day trip around Kathmandu"), mode: "guide",
+      followUps: follow("How do I reach 22 Dhara?", "Plan a half-day trip in Balaju"), mode: "guide",
     };
   }
 
@@ -104,54 +94,51 @@ function guideReply(req: AssistantRequest): AssistantReply {
     return {
       answer: `For food ${where}, look for Newari dishes like bara, chatamari, choila and samay baji, plus momo and dal bhat. I don't have a verified restaurant list, so below you'll get live Google Places results when they are enabled, and otherwise a Google Maps search ${where}.`,
       spotIds: near ? [near.id] : [], festivalIds: [], foodNear: near ? near.id : "me",
-      followUps: follow(near ? `How do I reach ${near.name}?` : "What is near me?", "Plan a one-day trip around Kathmandu"), mode: "guide",
+      followUps: follow(near ? `How do I reach ${near.name}?` : "What is near me?", "Plan a half-day trip in Balaju"), mode: "guide",
     };
   }
 
   if (/\b(hotel|hotels|stay|accommodation|hostel|guesthouse|sleep|lodging)\b/.test(q)) {
-    const near = focus ?? spotById("thamel")!;
+    const near = focus ?? spotById("dhara")!;
     return {
-      answer: `For somewhere to stay, Thamel is the usual base for visitors, with many guesthouses and hotels. I don't keep a verified hotel list, so I'll open a Google Maps search near ${near.name}.`,
+      answer: `I don't keep a verified hotel list. Below is a Google Maps search for places to stay near ${near.name} in Balaju.`,
       spotIds: [near.id], festivalIds: [], foodNear: near.id,
-      followUps: follow("Show me restaurants nearby", "Plan a one-day trip around Kathmandu"), mode: "guide",
+      followUps: follow("Show me restaurants nearby", "Plan a half-day trip in Balaju"), mode: "guide",
     };
   }
 
-  if (/\b(reach|get to|getting to|directions?|route|how (do|can) i (get|go)|way to|navigate)\b/.test(q) && focus) {
-    const km = haversineKm(from, focus);
+  if (/\b(reach|get to|getting to|directions?|route|how (do|can) i (get|go)|way to|navigate)\b/.test(q)) {
+    const s = focus ?? spotById("dhara")!;
     return {
-      answer: `${focus.name} is about ${formatKm(km)} in a straight line from ${fromLabel === "you" ? "you" : BASE.name} (${focus.area}). Use the Directions button for the live route, travel time and public transport options in Google Maps.${req.location ? "" : " Allow location access and I can start the route from where you are."}`,
-      spotIds: [focus.id], festivalIds: [],
-      followUps: follow(`Restaurants near ${focus.name}`, `What else is near ${focus.name}?`), mode: "guide",
+      answer: `${s.name} is about ${formatKm(haversineKm(from, s))} in a straight line from ${req.location ? "you" : BASE.name}, inside the Baisdhara Park complex in Balaju. Use the Directions button for the live route, travel time and public transport options in Google Maps.${req.location ? "" : " Allow location access and I can start the route from where you are."}`,
+      spotIds: [s.id], festivalIds: [],
+      followUps: follow(`Restaurants near ${s.name}`, "Plan a half-day trip in Balaju"), mode: "guide",
     };
   }
 
   if (/\b(photo|photos|picture|pictures|image|images|pics|show me)\b/.test(q)) {
-    const list = named.length ? named : nearestFirst.slice(0, 4);
+    const list = named.length ? named : HOME_SPOTS;
     return {
-      answer: `Here are photographs of ${named.length ? list.map((s) => s.name).join(", ") : "some places to start with"}. Photos of Balaju are from this archive; others come from Wikipedia and carry its credit.`,
+      answer: `Here are photographs of ${list.map((s) => s.name).join(" and ")}, from this archive.`,
       spotIds: list.map((s) => s.id), festivalIds: [],
-      followUps: follow("How do I reach the nearest one?", "Plan a one-day trip around Kathmandu"), mode: "guide",
+      followUps: follow("How do I reach the nearest one?", "What festivals are happening nearby?"), mode: "guide",
     };
   }
 
-  if (/\b(near|nearby|nearest|close|around me|around here|best places|places to visit|visit)\b/.test(q) || (!named.length && !focus)) {
-    const base = focus && !/\bme\b/.test(q) ? focus : null;
-    const list = base ? byDistance(base, SPOTS.filter((s) => s.id !== base.id)).slice(0, 4) : nearestFirst.slice(0, 4);
+  if (named.length === 1 && !/\b(near|nearby|nearest|around)\b/.test(q)) {
+    const s = named[0];
     return {
-      answer: base
-        ? `Closest to ${base.name}: ${list.map((s) => `${s.name} (${formatKm(haversineKm(base, s))})`).join(", ")}. Distances are straight-line.`
-        : `Closest to ${fromLabel === "you" ? "you" : BASE.name}: ${list.map((s) => `${s.name} (${formatKm(haversineKm(from, s))})`).join(", ")}. Distances are straight-line.${req.location ? "" : " Share your location and I'll measure from where you are."}`,
-      spotIds: list.map((s) => s.id), festivalIds: [],
-      followUps: follow("Plan a one-day trip around Kathmandu", "What festivals are happening nearby?", "Show me restaurants near here"), mode: "guide",
+      answer: `${s.name}: ${s.blurb} It is in ${s.area}, Ward 16. Open its page for the full story, photographs and a map.`,
+      spotIds: [s.id], festivalIds: [], foodNear: s.id,
+      followUps: follow(`How do I reach ${s.name}?`, `Restaurants near ${s.name}`), mode: "guide",
     };
   }
 
-  const s = named[0] ?? focus!;
+  const list = [...HOME_SPOTS].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
   return {
-    answer: `${s.name}: ${s.blurb} It is in ${s.area}. Open the page for photos, a map and what is nearby.`,
-    spotIds: [s.id], festivalIds: [], foodNear: s.id,
-    followUps: follow(`How do I reach ${s.name}?`, `Restaurants near ${s.name}`, `Plan a day including ${s.name}`), mode: "guide",
+    answer: `Ward 16's two heritage places are both in Balaju: ${list.map((s) => `${s.name} (${formatKm(haversineKm(from, s))} from ${req.location ? "you" : BASE.name})`).join(" and ")}. Distances are straight-line.${req.location ? "" : " Share your location and I'll measure from where you are."}`,
+    spotIds: list.map((s) => s.id), festivalIds: [],
+    followUps: follow("Plan a half-day trip in Balaju", "What festivals are happening nearby?", "Show me restaurants near 22 Dhara"), mode: "guide",
   };
 }
 
@@ -159,19 +146,19 @@ function guideReply(req: AssistantRequest): AssistantReply {
 
 function systemPrompt(req: AssistantRequest, festivals: FestivalCard[]) {
   const from = origin(req.location);
-  const spots = SPOTS.map((s) => ({
+  const spots = HOME_SPOTS.map((s) => ({
     id: s.id, name: s.name, kind: s.kind, category: s.category, area: s.area, about: s.blurb,
     lat: s.lat, lng: s.lng, km_from_user: req.location ? Number(haversineKm(from, s).toFixed(1)) : undefined,
   }));
   const fest = festivals.map((f) => ({ id: f.id, name: f.name, place: f.place, recorded_date: f.gregorian, status: f.status }));
-  return `You are the local travel guide for Balaju and the Kathmandu Valley on a heritage archive website. Be warm, concise and practical (2-5 sentences).
+  return `You are the local guide for the heritage places of Ward 16, Balaju, Kathmandu on a heritage archive website. You cover ONLY the places in CATALOG and their surrounding local area (Baisdhara Park, the Nagarjun forest edge, Balaju). If asked about anywhere else, say politely that you focus on Ward 16 and offer the catalog places instead; never discuss other destinations. Be warm, concise and practical (2-5 sentences).
 
 HARD RULES
 - Recommend ONLY places from CATALOG and festivals from FESTIVALS, using their exact ids.
 - Never invent or quote ratings, prices, opening hours, ticket costs, phone numbers, travel times, or festival dates. Festival dates may only be the recorded_date given, and must be described as recorded and to be confirmed with the local committee.
 - Never name a specific restaurant or hotel. For food or stays, give cuisine or dish advice from FOOD_GUIDE and set "foodNear" to the relevant spot id (or "me" if the user shares their location and no spot applies); the app shows live results or a Google Maps search.
 - For distances use km_from_user only when present. Otherwise do not state numbers.
-- Itineraries: set itinerary.stopIds to 3-6 catalog ids in a sensible visiting order (a lunch break is added by the app). Do not write times; the app calculates them.
+- Itineraries: set itinerary.stopIds to the catalog ids in a sensible visiting order (a lunch break is added by the app). Do not write times; the app calculates them.
 - Use the conversation and CONTEXT to resolve follow-ups like "how do I get there?".
 - Reply in the user's language.
 
@@ -227,7 +214,7 @@ async function geminiReply(req: AssistantRequest, apiKey: string): Promise<Assis
         answer: String(j.answer ?? "").slice(0, 1500) || "Here is what I found.",
         spotIds: valid(j.spotIds),
         festivalIds: fids,
-        itinerary: stopIds.length >= 2 ? { title: String(j.itinerary.title || "Your day trip").slice(0, 80), stopIds } : undefined,
+        itinerary: stopIds.length >= 1 ? { title: String(j.itinerary.title || "Your day trip").slice(0, 80), stopIds } : undefined,
         foodNear,
         followUps: (Array.isArray(j.followUps) ? j.followUps : []).filter((x: unknown) => typeof x === "string").slice(0, 3),
         mode: "ai",

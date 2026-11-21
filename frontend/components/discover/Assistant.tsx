@@ -24,12 +24,12 @@ import FestivalMini from "./FestivalMini";
 type Msg = { role: "user" | "assistant"; content: string; reply?: AssistantReply };
 
 const SUGGESTIONS = [
-  "Plan a one-day trip around Kathmandu",
-  "What are the best places to visit near me?",
+  "Plan a half-day trip in Balaju",
+  "Which heritage places are near me?",
   "How can I reach 22 Dhara?",
-  "Show me restaurants near Swayambhunath",
+  "Show me restaurants near Pyatho Ajima",
   "What festivals are happening nearby?",
-  "Show me photos of local attractions",
+  "Show me photos of the heritage places",
 ];
 
 export default function Assistant() {
@@ -85,7 +85,7 @@ export default function Assistant() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={400}
-          placeholder="Ask your local guide: plan a day, find food, reach a temple…"
+          placeholder="Ask your Ward 16 guide: plan a visit, find food, get directions…"
           aria-label="Ask the AI travel guide"
           className="min-h-[48px] min-w-0 flex-1 bg-transparent text-[16px] text-wood placeholder:text-wood/45 focus:outline-none"
         />

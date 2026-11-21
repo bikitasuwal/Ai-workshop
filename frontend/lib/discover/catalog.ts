@@ -111,43 +111,12 @@ export const HERITAGE_CATEGORIES = Array.from(new Set(SPOTS.map((s) => s.categor
 /** Default start of the planner and the "home base" of this archive. */
 export const BASE = { name: "22 Dhara, Balaju", lat: dhara.lat, lng: dhara.lng };
 
-/** Story frames: local photographs of the Balaju sites. */
-export type StoryFrame = { image?: string; caption: string };
-export type Story = { id: string; title: string; spotId: string; cover?: string; frames: StoryFrame[] };
-
-export const LOCAL_STORIES: Story[] = [
-  {
-    id: "s-dhara", title: "22 Dhara", spotId: "dhara", cover: "/images/22-dhara/spouts-row.jpg",
-    frames: [
-      { image: "/images/22-dhara/hero.jpg", caption: "Twenty-two stone spouts beside the Nagarjun forest." },
-      { image: "/images/22-dhara/makara-carving.jpg", caption: "Makara carvings guard the water." },
-      { image: "/images/22-dhara/heritage-garden.jpg", caption: "The park complex around the spouts." },
-      { image: "/images/22-dhara/baisdhara-mela.jpg", caption: "The Baisdhara fair brings bathers and devotees." },
-    ],
-  },
-  {
-    id: "s-ajima", title: "Pyatho Ajima", spotId: "ajima", cover: "/images/pyatho-ajima/temple-front.jpg",
-    frames: [
-      { image: "/images/pyatho-ajima/hero.jpg", caption: "A protective mother-goddess shrine in the park." },
-      { image: "/images/pyatho-ajima/timber-struts.jpg", caption: "Carved timber struts under the tiered roof." },
-      { image: "/images/pyatho-ajima/ritual-worship.jpg", caption: "Daily worship at the shrine." },
-    ],
-  },
-  {
-    id: "s-festivals", title: "Festivals", spotId: "dhara", cover: "/images/culture/festivals.jpg",
-    frames: [
-      { image: "/images/culture/festivals.jpg", caption: "Lamps, water and worship mark the festival calendar." },
-      { image: "/images/culture/community.jpg", caption: "Community gatherings keep traditions alive." },
-    ],
-  },
-  {
-    id: "s-craft", title: "Newar craft", spotId: "ajima", cover: "/images/culture/architecture.jpg",
-    frames: [{ image: "/images/culture/architecture.jpg", caption: "Brick, timber and carved detail: the Newar building tradition." }],
-  },
-];
-
-/** Reference sites that get a story built from their live Wikipedia photo and summary. */
-export const WIKI_STORY_SPOTS = ["swayambhunath", "boudhanath", "pashupatinath", "patan-durbar", "bhaktapur-durbar", "kathmandu-durbar"];
+/**
+ * The homepage promotes only the heritage places of Ward 16 that this project documents.
+ * (Today that is 22 Dhara and Pyatho Ajima; add a place's id here once it exists in SPOTS.)
+ */
+export const HOME_SPOT_IDS = ["dhara", "ajima"];
+export const HOME_SPOTS: Spot[] = SPOTS.filter((s) => HOME_SPOT_IDS.includes(s.id));
 
 /** Dishes worth looking for. Descriptions are general knowledge, not claims about any restaurant. */
 export const FOOD_GUIDE = [

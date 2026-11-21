@@ -34,12 +34,12 @@ export default function SpotCard({ spot, from, compact = false }: { spot: Spot; 
       )}
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-display text-lg leading-snug text-wood">
-          <Link href={`/heritage/${spot.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">{spot.name}</Link>
+          <Link href={spot.href ?? `/heritage/${spot.id}`} className="after:absolute after:inset-0 focus-visible:outline-none">{spot.name}</Link>
         </h3>
         <p className="mt-0.5 text-xs font-medium text-wood/55">{spot.area}</p>
         {!compact && <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-wood/75">{spot.blurb}</p>}
         <div className="relative z-10 mt-auto flex items-center gap-3 pt-4 text-[13px] font-semibold">
-          <Link href={`/heritage/${spot.id}`} className="text-brick hover:text-brick-deep">Explore</Link>
+          <Link href={spot.href ?? `/heritage/${spot.id}`} className="text-brick hover:text-brick-deep">Explore</Link>
           <a href={mapsDirectionsUrl(spot, from ?? undefined)} target="_blank" rel="noopener noreferrer" className="ml-auto rounded-full border border-wood/15 px-3 py-1.5 text-wood hover:border-brick hover:text-brick">
             Directions ↗
           </a>

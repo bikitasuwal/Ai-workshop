@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 
 const CATS = [
   { href: "/food", title: "Foods & Restaurants", sub: "Where to eat near the sights: dishes to try, live maps and directions.", image: "/images/culture/community.jpg", icon: "🍲", cta: "Find food" },
-  { href: "/heritage", title: "Heritage Sites", sub: "Temples, stupas and durbar squares, with photographs, maps and what is nearby.", image: "/images/22-dhara/hero.jpg", icon: "🛕", cta: "Discover sites" },
+  { href: "/places", title: "Heritage Sites", sub: "The heritage places of Ward 16, Balaju, with their stories, photographs and maps.", image: "/images/22-dhara/hero.jpg", icon: "🛕", cta: "Discover sites" },
   { href: "/events", title: "Festivals & Events", sub: "Local festivals, recorded dates, venues and how to get there.", image: "/images/culture/festivals.jpg", icon: "🪔", cta: "See festivals" },
 ];
 

@@ -2,11 +2,11 @@
 
 /**
  * app/page.tsx: the home page.
- * AI travel assistant hero, stories, the three category doors, and personalised "near you" discovery.
+ * AI travel assistant hero, community stories (user-submitted photos), the three category doors, and "near you".
  */
 
 import HomeHero from "@/components/HomeHero";
-import Stories from "@/components/discover/Stories";
+import UserStories from "@/components/discover/UserStories";
 import CategoryCards from "@/components/discover/CategoryCards";
 import NearYou from "@/components/discover/NearYou";
 import { Reveal } from "@/components/ui";
@@ -20,8 +20,7 @@ export default function Home() {
 
       <section className="bg-cream pb-6 pt-8 sm:pt-10">
         <div className={wrap}>
-          <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-wood/55">Stories from the valley</h2>
-          <Stories />
+          <UserStories />
         </div>
       </section>
 
