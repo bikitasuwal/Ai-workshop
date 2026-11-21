@@ -15,10 +15,15 @@ import { places } from "@/lib/places";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 /** Places that are planned but not documented yet: a name and a placeholder, nothing to open. */
-const COMING_SOON = ["Mephi Temple", "Nanak Mantha", "Siddhi Ganesh Temple", "Koncha Dyo"];
+const COMING_SOON = [
+  { en: "Mephi Temple", ne: "म्हेपी मन्दिर" },
+  { en: "Nanak Mantha", ne: "नानक मन्था" },
+  { en: "Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिर" },
+  { en: "Koncha Dyo", ne: "कोन्छा द्यो" },
+];
 
 export default function PlacesView() {
-  const { t } = useLanguage();
+  const { t, isNepali } = useLanguage();
 
   return (
     <PageLayout variant="default">
@@ -48,7 +53,7 @@ export default function PlacesView() {
               {/* Text */}
               <div className="flex flex-1 flex-col p-3.5 sm:p-4">
                 <p className="font-deva text-[11px] font-semibold text-vermilion">{p.neLong}</p>
-                <h2 className="font-display mt-0.5 text-base leading-snug text-wood sm:text-lg">{p.name}</h2>
+                <h2 className="font-display mt-0.5 text-base leading-snug text-wood sm:text-lg">{isNepali ? p.ne : p.name}</h2>
                 <div className="my-2 h-px w-8 bg-marigold" aria-hidden />
                 <p className="line-clamp-2 flex-1 text-[13px] leading-[1.55] text-wood/80">
                   {t(`placeCopy.${p.id}.summary`, p.summary)}
@@ -61,8 +66,10 @@ export default function PlacesView() {
           </Reveal>
         ))}
 
-        {COMING_SOON.map((name, i) => (
-          <Reveal key={name} delay={(places.length + i) * 0.08}>
+        {COMING_SOON.map((nm, i) => {
+          const name = isNepali ? nm.ne : nm.en;
+          return (
+          <Reveal key={nm.en} delay={(places.length + i) * 0.08}>
             {/* not a link: these places have no page yet */}
             <div className="wood-frame relative flex h-full flex-col overflow-hidden rounded-2xl bg-cream" aria-label={`${name}, ${t("pages.places.comingSoon", "Coming soon")}`}>
               <div className="relative aspect-[3/2] overflow-hidden bg-wood">
@@ -80,7 +87,8 @@ export default function PlacesView() {
               </div>
             </div>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
     </PageLayout>
   );

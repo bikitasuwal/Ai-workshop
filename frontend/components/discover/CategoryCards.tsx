@@ -28,7 +28,7 @@ const useTouchOnly = () => useSyncExternalStore(subscribeHover, () => window.mat
 
 const SPRING = { stiffness: 170, damping: 17, mass: 0.6 };
 
-type Cat = { href: string; title: string; sub: string; image: string; span: string };
+type Cat = { href: string; title: string; sub: string; image: string; span: string; pos: string };
 
 function Card({ c, index, explore }: { c: Cat; index: number; explore: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -95,26 +95,29 @@ function Card({ c, index, explore }: { c: Cat; index: number; explore: string })
           onPointerCancel={() => setPressed(false)}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
-          className="group relative block h-full min-h-[22rem] overflow-hidden rounded-[2rem] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold md:min-h-[26rem]"
+          className="group relative block h-[24rem] overflow-hidden rounded-[2rem] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold md:h-[27rem]"
         >
           <motion.img
             src={c.image}
             alt=""
             loading="lazy"
             className="absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)] max-w-none object-cover"
-            style={{ x: driftX, y: driftY }}
+            style={{ x: driftX, y: driftY, objectPosition: c.pos }}
             animate={{ scale: active && !reduce ? 1.12 : 1 }}
             transition={{ type: "spring", stiffness: 60, damping: 18 }}
           />
           {/* resting gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-wood via-wood/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-wood via-wood/55 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-wood/90 to-transparent" />
           {/* animated gradient: warm brick wash that fades in, plus a gold glow that follows the cursor */}
           <motion.div className="absolute inset-0 bg-gradient-to-t from-brick/85 via-brick/25 to-transparent" animate={{ opacity: active ? 1 : 0 }} transition={{ duration: 0.5 }} />
           {!touchOnly && <motion.div className="pointer-events-none absolute inset-0 mix-blend-soft-light" style={{ background: glow }} animate={{ opacity: hover ? 1 : 0 }} transition={{ duration: 0.4 }} />}
 
           <div className="absolute inset-x-0 bottom-0 p-6 text-cream">
-            <h3 className="font-display text-2xl leading-tight">{c.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-cream/80">{c.sub}</p>
+            {/* every title block is two lines tall and bottom-aligned, so the descriptions start at the same height on all three cards */}
+            <h3 className="font-display flex min-h-[3.4rem] items-end text-2xl leading-[1.15]">{c.title}</h3>
+            <span className="mt-3 block h-px w-10 bg-marigold" aria-hidden />
+            <p className="mt-3 line-clamp-2 min-h-[2.8rem] text-[15px] leading-snug text-cream/90">{c.sub}</p>
             <motion.span
               className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-marigold px-5 text-[13px] font-semibold uppercase tracking-[0.14em] text-wood shadow-lg"
               animate={{ opacity: touchOnly || active ? 1 : 0, y: touchOnly || active ? 0 : 16, scale: active ? 1 : 0.96 }}
@@ -132,9 +135,9 @@ function Card({ c, index, explore }: { c: Cat; index: number; explore: string })
 export default function CategoryCards() {
   const { t } = useLanguage();
   const cats: Cat[] = [
-    { href: "/food", title: t("home.cards.foodTitle", "Foods & Restaurants"), sub: t("home.cards.foodSub", "Where to eat near the heritage places, with maps and directions."), image: "/images/culture/community.jpg", span: "md:col-span-1" },
-    { href: "/places", title: t("home.cards.heritageTitle", "Heritage Sites"), sub: t("home.cards.heritageSub", "The heritage places of Ward 16, Balaju, with their stories, photographs and maps."), image: "/images/22-dhara/hero.jpg", span: "md:col-span-2" },
-    { href: "/dhara#festivals", title: t("home.cards.festivalTitle", "Festivals & Events"), sub: t("home.cards.festivalSub", "Local festivals, recorded dates and venues."), image: "/images/culture/festivals.jpg", span: "md:col-span-1" },
+    { href: "/food", title: t("home.cards.foodTitle", "Foods & Restaurants"), sub: t("home.cards.foodSub", "Where to eat near the heritage places, with maps and directions."), image: "/images/culture/community.jpg", span: "md:col-span-1", pos: "50% 45%" },
+    { href: "/places", title: t("home.cards.heritageTitle", "Heritage Sites"), sub: t("home.cards.heritageSub", "The heritage places of Ward 16, Balaju, with their stories, photographs and maps."), image: "/images/22-dhara/hero.jpg", span: "md:col-span-2", pos: "50% 40%" },
+    { href: "/dhara#festivals", title: t("home.cards.festivalTitle", "Festivals & Events"), sub: t("home.cards.festivalSub", "Local festivals, recorded dates and venues."), image: "/images/culture/festivals.jpg", span: "md:col-span-1", pos: "50% 22%" },
   ];
   const explore = t("home.cards.explore", "Explore Now");
 

@@ -79,7 +79,7 @@ export default function HeritageQuiz({
         <button
           type="button"
           onClick={toggleSound}
-          title={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+          title={soundEnabled ? (isNepali ? "ध्वनि प्रभाव बन्द गर्नुहोस्" : "Mute sound effects") : (isNepali ? "ध्वनि प्रभाव खोल्नुहोस्" : "Enable sound effects")}
           className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-wood/25 bg-paper/60 px-4 text-xs font-semibold text-wood transition hover:bg-paper"
         >
           {soundEnabled ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}

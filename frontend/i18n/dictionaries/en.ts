@@ -38,6 +38,8 @@ export const en = {
   nav: {
     home: "Home",
     places: "Places",
+    heritage: "Heritage",
+    food: "Food",
     stories: "Stories",
     gallery: "Gallery",
     festival: "Festival",
@@ -84,14 +86,14 @@ export const en = {
   },
 
   nudge: {
-    story: "Want to know more about this place?",
-    thenNow: "Curious how this place has changed?",
-    facts: "Which of these is documented, and which is belief?",
-    explore: "Ask about the carving and design you can see",
+    story: "Ask our guide about this place",
+    thenNow: "Ask our guide how this place has changed",
+    facts: "Ask our guide what is documented and what is belief",
+    explore: "Ask our guide about the carving and design",
     food: "Find restaurants near this heritage site",
-    foodPage: "Not sure what to try? Ask about Newari offerings",
-    festival: "Curious how the festival is celebrated?",
-    dismiss: "Dismiss suggestion",
+    foodPage: "Ask our guide about Newari offerings",
+    festival: "Ask our guide how the festival is celebrated",
+    dismiss: "Dismiss",
   },
 
   home: {
@@ -283,10 +285,12 @@ export const en = {
       explore: "Explore",
       sites: "Heritage sites",
       aboutCol: "About",
+      label: "Site footer",
       allPhotos: "All photographs",
       copyright: "© Balaju Living Heritage. A community archive.",
       backToTop: "Back to top",
-
+      respectShort:
+        "Please do not photograph or share restricted rituals without the community's permission. Beliefs on this site are recorded as beliefs, not as fact.",
     },
     account: {
       signIn: "Sign in",
@@ -326,6 +330,8 @@ export const en = {
       closeLabel: "Close chat",
       headerNe: "सम्पदा मार्गदर्शक",
       headerEn: "Heritage Guide",
+      restoreLabel: "Open the Heritage Guide conversation",
+      minimizeLabel: "Minimise chat",
       sourceLabel: "Source",
       typingLabel: "Typing",
       placeholder: "Ask in English or नेपाली…",

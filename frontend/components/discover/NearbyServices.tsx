@@ -11,15 +11,17 @@ import { FOOD_GUIDE } from "@/lib/discover/catalog";
 import { formatKm, mapsDirectionsUrl, mapsSearchUrl, type LL } from "@/lib/discover/geo";
 import type { NearbyPlace } from "@/app/api/nearby/route";
 import { Star } from "lucide-react";
+import { useDiscoverText } from "@/lib/discover/hooks";
 
 type Tab = "restaurant" | "cafe" | "lodging";
-const TABS: { id: Tab; label: string; search: string }[] = [
-  { id: "restaurant", label: "Restaurants", search: "restaurants" },
-  { id: "cafe", label: "Cafés", search: "cafes" },
-  { id: "lodging", label: "Hotels & stays", search: "hotels" },
+const TABS: { id: Tab; key: "restaurants" | "cafes" | "hotels"; search: string }[] = [
+  { id: "restaurant", key: "restaurants", search: "restaurants" },
+  { id: "cafe", key: "cafes", search: "cafes" },
+  { id: "lodging", key: "hotels", search: "hotels" },
 ];
 
 export default function NearbyServices({ at, label, initial = "restaurant", only, fallback, narrow = false }: { at: LL; label: string; initial?: Tab; only?: Tab; fallback?: ReactNode; narrow?: boolean }) {
+  const ui = useDiscoverText();
   const [tab, setTab] = useState<Tab>(only ?? initial);
   const [state, setState] = useState<{ key: string; live: boolean; places: NearbyPlace[] } | null>(null);
   const key = `${tab}:${at.lat.toFixed(4)},${at.lng.toFixed(4)}`;
@@ -39,7 +41,7 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
 
   return (
     <div>
-      <div role="tablist" aria-label="Nearby services" className={`flex flex-wrap gap-2 ${only ? "hidden" : ""}`}>
+      <div role="tablist" aria-label={ui.nearbyServices} className={`flex flex-wrap gap-2 ${only ? "hidden" : ""}`}>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -48,13 +50,13 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
             onClick={() => setTab(t.id)}
             className={`min-h-[40px] rounded-full border px-4 text-sm font-semibold transition ${tab === t.id ? "border-brick bg-brick text-cream" : "border-wood/20 bg-cream text-wood hover:border-brick"}`}
           >
-            {t.label}
+            {ui[t.key]}
           </button>
         ))}
       </div>
 
       {loading ? (
-        <p className="mt-5 text-sm text-wood/60">Looking nearby…</p>
+        <p className="mt-5 text-sm text-wood/60">{ui.lookingNearby}</p>
       ) : state.live && state.places.length ? (
         <>
           <ul className={`mt-5 grid gap-4 sm:grid-cols-2 ${narrow ? "lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-3"}`}>
@@ -72,24 +74,23 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
                     {p.priceLevel && <span className="ml-2">{p.priceLevel}</span>}
                   </p>
                   <a href={mapsDirectionsUrl(p)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">
-                    Open in Google Maps ↗
+                    {ui.openInMaps} ↗
                   </a>
                 </div>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-xs text-wood/50">Results, ratings and prices from Google Places.</p>
+          <p className="mt-3 text-xs text-wood/50">{ui.placesFromGoogle}</p>
         </>
       ) : fallback ? (
         <div className="mt-5">{fallback}</div>
       ) : (
         <div className="mt-5 rounded-3xl border border-dashed border-marigold/60 bg-paper/60 p-5">
           <p className="text-sm text-wood/80">
-            Live restaurant listings, ratings and prices need a Google Places key on the server, which isn&apos;t set up here.
-            Open a live Google Maps search for {current.search} near {label}:
+            {ui.noKey} {label}:
           </p>
           <a href={searchHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-brick px-5 text-sm font-semibold text-cream hover:bg-brick-deep">
-            Search {current.search} near {label} ↗
+            {ui.openInMaps} ↗
           </a>
           {tab !== "lodging" && !only && (
             <>

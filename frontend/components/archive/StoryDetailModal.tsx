@@ -15,6 +15,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { MapPin, X } from "lucide-react";
 import type { CommunityStory } from "@/lib/communityStories";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { formatDate } from "@/lib/i18n-format";
 
 interface StoryDetailModalProps {
   story: CommunityStory | null;
@@ -22,10 +23,6 @@ interface StoryDetailModalProps {
 }
 
 const initial = (n: string) => n.trim().charAt(0).toUpperCase() || "?";
-const fmtDate = (iso: string, locale: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
-};
 
 export default function StoryDetailModal({ story, onClose }: StoryDetailModalProps) {
   const { isNepali } = useLanguage();
@@ -78,23 +75,24 @@ export default function StoryDetailModal({ story, onClose }: StoryDetailModalPro
             </button>
 
             <div className="overflow-y-auto">
-              {photos[0] && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photos[0].url} alt={photos[0].caption ? pick(photos[0].caption) : name} className="max-h-[44svh] w-full bg-paper object-cover" />
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photos[0]?.url ?? "/images/story-placeholder.svg"} alt={photos[0]?.caption ? pick(photos[0].caption) : photos[0] ? name : ""} className={`w-full bg-paper object-cover ${photos[0] ? "max-h-[44svh]" : "h-40"}`} />
 
               <div className="p-5 sm:p-7">
                 <header className="flex items-center gap-3 pr-8">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brick font-semibold text-cream" aria-hidden>{initial(name)}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold text-wood">{name}</p>
-                    <p className="truncate text-xs text-wood/60">{fmtDate(story.publicationDate, isNepali ? "ne-NP" : "en-GB")}</p>
+                    <p className="truncate text-xs text-wood/60">{formatDate(story.publicationDate, isNepali)}</p>
                   </div>
                 </header>
 
-                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-xs font-semibold text-brick">
-                  <MapPin className="h-3.5 w-3.5" aria-hidden /> {pick(story.heritageLocation.name)}
-                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-xs font-semibold text-brick">
+                    <MapPin className="h-3.5 w-3.5" aria-hidden /> {pick(story.heritageLocation.name)}
+                  </p>
+                  {story.sample && <span className="rounded-full bg-marigold/30 px-3 py-1 text-xs font-semibold text-wood">{isNepali ? "नमुना कथा" : "Sample story"}</span>}
+                </div>
 
                 {!isSubmission && <h2 className="font-display mt-3 text-2xl leading-snug text-wood">{pick(story.title)}</h2>}
                 <p className="mt-3 line-clamp-3 text-[16px] leading-relaxed text-wood/85">{body}</p>

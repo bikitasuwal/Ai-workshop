@@ -18,7 +18,7 @@ export type FoodPlace = {
   lng: number;
 };
 
-export const OSM_FOOD_SNAPSHOT = "21 Nov 2026";
+export const OSM_FOOD_SNAPSHOT = "21 November 2026";
 
 export const OSM_FOOD: FoodPlace[] = [
   {

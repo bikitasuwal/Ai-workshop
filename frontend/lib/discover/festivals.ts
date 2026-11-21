@@ -14,6 +14,8 @@ export type FestivalCard = {
   gregorian: string;
   bs: string;
   description: string;
+  /** Nepali versions of name, place, BS date and description */
+  ne: { name: string; place: string; bs: string; description: string };
   category: FestivalEvent["category"];
   image: string;
   href: string;
@@ -47,6 +49,7 @@ export function festivalCards(now?: Date): FestivalCard[] {
     gregorian: f.gregorianDate,
     bs: f.bsDate.en,
     description: f.description.en,
+    ne: { name: f.name.ne, place: f.placeName.ne, bs: f.bsDate.ne, description: f.description.ne },
     category: f.category,
     image: IMAGES[f.category],
     href: f.link ? `${f.link}#festivals` : "/dhara#festivals",

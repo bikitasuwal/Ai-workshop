@@ -6,6 +6,8 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useMemo } from "react";
 import type { LL } from "./geo";
 import { festivalCards } from "./festivals";
+import { DISCOVER_TEXT, type DiscoverText } from "./text";
+import { useLanguage } from "@/i18n/LanguageContext";
 import type { SpotMedia } from "@/app/api/spots/media/route";
 
 // ------------------------------------------------------------------ location (only with the visitor's permission)
@@ -103,4 +105,11 @@ export function useFestivals() {
     const d = new Date(day * 86400000); // `day` is already shifted to the local calendar day
     return festivalCards(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   }, [day]);
+}
+
+// ------------------------------------------------------------------ interface text in the site's language
+
+export function useDiscoverText(): DiscoverText {
+  const { isNepali } = useLanguage();
+  return DISCOVER_TEXT[isNepali ? "ne" : "en"];
 }

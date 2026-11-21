@@ -4,7 +4,7 @@
  * components/chat/ChatProvider.tsx: the contextual guide.
  *
  * There is no always-visible chat button. The guide stays out of the way until something asks for it:
- *  - an <AskNudge> (a small suggestion that appears in a relevant section, see AskNudge.tsx),
+ *  - an <AskNudge> (a small guide icon in a relevant section; hover shows what it would ask, see AskNudge.tsx),
  *  - an <AskButton> anywhere on the site (it fires the "open-chat" event, still supported),
  *  - or a question sent from code via useChat().openChat().
  * It then opens as a compact panel in the bottom-right corner (a bottom sheet on phones) that can be minimised to a
@@ -44,9 +44,9 @@ const WELCOME =
   "Namaste! I'm the Heritage Guide. Ask me about 22 Dhara, Pyatho Ajima, or the Lhuti Punhi festival. I answer only from the verified notes on this site.";
 
 /** The page's own context, used when the guide is opened without a section (for example from an AskButton). */
-function contextFromPath(path: string): ChatContext {
-  if (path.startsWith("/dhara")) return { place: "dhara", label: "22 Dhara" };
-  if (path.startsWith("/ajima")) return { place: "ajima", label: "Pyatho Ajima" };
+function contextFromPath(path: string, ne = false): ChatContext {
+  if (path.startsWith("/dhara")) return { place: "dhara", label: ne ? "२२ धारा" : "22 Dhara" };
+  if (path.startsWith("/ajima")) return { place: "ajima", label: ne ? "प्याठो अजिमा" : "Pyatho Ajima" };
   return {};
 }
 
@@ -112,7 +112,7 @@ export default function ChatProvider({ children }: { children: ReactNode }) {
   }, [t]);
 
   const openChat = useCallback((o?: { question?: string; context?: ChatContext }) => {
-    const context = o?.context ?? contextFromPath(window.location.pathname);
+    const context = o?.context ?? contextFromPath(window.location.pathname, langRef.current === "ne");
     setCtx(context);
     setMode("open");
     if (o?.question) void send(o.question, context);
@@ -141,7 +141,7 @@ export default function ChatProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Ctl>(() => ({ mode, openChat, hasConversation: msgs.length > 0 }), [mode, openChat, msgs.length]);
 
   const hidden = path.startsWith("/admin") || path === "/"; // the home page has its own guide in the hero
-  const label = ctx.label ?? contextFromPath(path).label;
+  const label = ctx.label ?? contextFromPath(path, isNepali).label;
   const suggestions = chatSuggestions.slice(0, 3);
 
   return (

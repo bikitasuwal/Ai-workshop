@@ -105,6 +105,14 @@ export const SPOTS: Spot[] = [
   },
 ];
 
+/** Nepali text for the places the home guide covers. */
+const NE_SPOT: Record<string, { name: string; area: string; blurb: string; category: string }> = {
+  dhara: { name: "२२ धारा (बैसधारा)", area: "बालाजु", category: "जल सम्पदा", blurb: "नागार्जुन वन छेउमा रहेका २२ वटा ढुङ्गेधारा: स्नान, आस्था र चाडपर्वको स्थल।" },
+  ajima: { name: "प्याठो अजिमा", area: "बालाजु", category: "मन्दिर", blurb: "संरक्षक मातृदेवीको मन्दिर, दृष्टि लेखन अनुष्ठानको घर।" },
+};
+/** A place's name, area, category and short description in the chosen language (English when there is no Nepali text). */
+export const spotText = (s: Spot, ne: boolean) => (ne && NE_SPOT[s.id] ? NE_SPOT[s.id] : { name: s.name, area: s.area, category: s.category as string, blurb: s.blurb });
+
 export const spotById = (id: string) => SPOTS.find((s) => s.id === id);
 export const HERITAGE_CATEGORIES = Array.from(new Set(SPOTS.map((s) => s.category)));
 

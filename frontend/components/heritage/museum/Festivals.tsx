@@ -13,11 +13,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { CalendarDays, MapPin, Plus } from "lucide-react";
 import { FESTIVALS_DATA } from "@/lib/festivalCalendarData";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { neDateText } from "@/lib/i18n-format";
 import type { MuseumText } from "@/lib/museum";
-import AskNudge from "@/components/chat/AskNudge";
 
-export default function Festivals({ place, title, text }: { place: "dhara" | "ajima"; title: string; text: MuseumText }) {
-  const { isNepali, t } = useLanguage();
+export default function Festivals({ place, text }: { place: "dhara" | "ajima"; text: MuseumText }) {
+  const { isNepali } = useLanguage();
   const L = (o: { en: string; ne: string }) => (isNepali ? o.ne : o.en);
   // this place's own festivals first, then others that link here
   const list = FESTIVALS_DATA.filter((f) => f.category === place || f.link === `/${place}`).sort((a, b) => Number(b.category === place) - Number(a.category === place));
@@ -26,7 +26,6 @@ export default function Festivals({ place, title, text }: { place: "dhara" | "aj
 
   return (
     <section id="festivals" className="relative scroll-mt-16 bg-cream px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <AskNudge id={`${place}-festival`} text={t("nudge.festival", "Curious how the festival is celebrated?")} question={`How is the main festival celebrated at ${title}?`} context={{ place, section: "festival", label: `${title} · ${text.festivals}` }} className="bottom-3 right-4 sm:right-8" />
       <div className="mx-auto max-w-7xl rounded-[1.75rem] bg-paper/70 p-5 sm:p-7">
         <h2 className="font-display text-3xl text-wood">{text.festivals}</h2>
         <p className="mb-4 mt-1 text-xs text-wood/55">{text.festivalNote}</p>
@@ -40,7 +39,7 @@ export default function Festivals({ place, title, text }: { place: "dhara" | "aj
                   <span className="min-w-0 flex-1">
                     <span className={`block text-[15px] font-semibold leading-snug transition-colors ${isOpen ? "text-brick" : "text-wood"}`}>{L(f.name)}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-wood/60">
-                      <span className="inline-flex items-center gap-1"><CalendarDays className="h-3 w-3" aria-hidden />{f.gregorianDate}</span>
+                      <span className="inline-flex items-center gap-1"><CalendarDays className="h-3 w-3" aria-hidden />{neDateText(f.gregorianDate, isNepali)}</span>
                       <span>{L(f.bsDate)}</span>
                     </span>
                   </span>

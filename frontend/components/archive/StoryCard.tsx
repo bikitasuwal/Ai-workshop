@@ -17,7 +17,7 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
   const contributor = isNepali ? story.contributor.nameNepali || story.contributor.name : story.contributor.name;
   const locationName = isNepali ? story.heritageLocation.name.ne : story.heritageLocation.name.en;
 
-  const firstPhoto = story.photographs && story.photographs.length > 0 ? story.photographs[0] : null;
+  const firstPhoto = story.photographs && story.photographs.length > 0 ? story.photographs[0] : { url: "/images/story-placeholder.svg", caption: undefined, credit: undefined };
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-paper text-wood shadow-sm ring-1 ring-wood/10 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -37,7 +37,10 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
       )}
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-semibold text-teal">{locationName}</p>
+        <p className="flex items-center gap-2 text-xs font-semibold text-teal">
+          {locationName}
+          {story.sample && <span className="rounded-full bg-marigold/30 px-2 py-0.5 text-[10px] font-semibold text-wood">{isNepali ? "नमुना कथा" : "Sample story"}</span>}
+        </p>
 
         <h3 className="mt-2 font-display text-xl font-bold leading-snug text-brick transition-colors group-hover:text-vermilion">
           {title}

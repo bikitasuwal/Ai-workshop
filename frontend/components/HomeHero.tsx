@@ -15,7 +15,7 @@ import UserStories from "@/components/discover/UserStories";
 export default function HomeHero() {
   const reduce = useReducedMotion();
   return (
-    <section className="relative flex min-h-[78svh] items-center justify-center overflow-hidden bg-wood text-cream">
+    <section className="relative flex min-h-[80svh] items-center justify-center overflow-hidden bg-wood text-cream">
       {/* the photo drifts in a slow zoom; the overlays keep the area behind the search bar and stories calm */}
       <motion.div
         className="absolute inset-0"
@@ -25,11 +25,11 @@ export default function HomeHero() {
       >
         <Image src="/images/22-dhara/architecture-overview.jpg" alt="" fill priority sizes="100vw" className="object-cover object-center" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-b from-wood/55 via-wood/55 to-wood/95" aria-hidden />
-      <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 70% 60% at 50% 58%, rgba(30,16,8,0.6), transparent 75%)" }} aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-wood/70 via-wood/60 to-wood" aria-hidden />
+      <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(ellipse 75% 65% at 50% 55%, rgba(24,12,6,0.72), transparent 78%)" }} aria-hidden />
       <div className="lattice absolute inset-0 opacity-[0.06]" aria-hidden />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-28 text-center sm:px-6 sm:pb-20 sm:pt-32">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-28 text-center sm:px-6 sm:pb-16 sm:pt-32">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <Assistant belowSearch={<UserStories dark />} />
         </motion.div>

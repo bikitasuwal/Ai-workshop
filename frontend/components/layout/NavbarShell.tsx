@@ -36,7 +36,7 @@ const DARK_HERO_ROUTES = ["/", "/dhara", "/ajima", "/quiz"];
 export default function NavbarShell({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   const user = useUser();
-  const { t } = useLanguage();
+  const { t, isNepali } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -80,7 +80,7 @@ export default function NavbarShell({ links }: { links: NavLink[] }) {
               बालाजु सम्पदा
             </span>
             <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-cream/75 transition-colors duration-200 group-hover:text-cream">
-              Balaju Living Heritage
+              {isNepali ? "बालाजु जीवित सम्पदा" : "Balaju Living Heritage"}
             </span>
           </div>
         </Link>

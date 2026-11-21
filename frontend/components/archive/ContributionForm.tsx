@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { shrinkImage, type PlaceId, type SubmissionType } from "@/lib/submissions";
 import { Camera, Check, X } from "lucide-react";
+import { digits } from "@/lib/i18n-format";
 
 interface ContributionFormProps {
   initialLocation?: PlaceId;
@@ -77,7 +78,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
       else ok.push({ file: f, url: URL.createObjectURL(f) });
     }
     const room = maxPhotos - picked.length;
-    if (ok.length > room) problem = tr(`You can add up to ${maxPhotos} photos.`, `बढीमा ${maxPhotos} वटा तस्बिर थप्न सकिन्छ।`);
+    if (ok.length > room) problem = tr(`You can add up to ${maxPhotos} photos.`, `बढीमा ${digits(maxPhotos, true)} वटा तस्बिर थप्न सकिन्छ।`);
     setPicked((p) => [...p, ...ok.slice(0, Math.max(room, 0))]);
     setErrors((p) => ({ ...p, photos: problem }));
   };
@@ -90,7 +91,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (isStory && form.body.trim().length < MIN_STORY) e.body = tr(`Please write a little more (at least ${MIN_STORY} characters).`, `कृपया अलि बढी लेख्नुहोस् (कम्तिमा ${MIN_STORY} अक्षर)।`);
+    if (isStory && form.body.trim().length < MIN_STORY) e.body = tr(`Please write a little more (at least ${MIN_STORY} characters).`, `कृपया अलि बढी लेख्नुहोस् (कम्तिमा ${digits(MIN_STORY, true)} अक्षर)।`);
     if (!isStory && !picked.length) e.photos = tr("Add at least one photo.", "कम्तिमा एउटा तस्बिर थप्नुहोस्।");
     if (form.name.trim().length < 2) e.name = tr("Please enter your name.", "कृपया आफ्नो नाम लेख्नुहोस्।");
     if (!form.consent) e.consent = tr("Please tick to agree.", "कृपया सहमति जनाउन टिक गर्नुहोस्।");
@@ -194,7 +195,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
           >
             <Camera className="h-7 w-7 text-brick" aria-hidden />
             <span className="text-sm font-semibold">{tr("Tap to add a photo, or drop it here", "तस्बिर थप्न थिच्नुहोस् वा यहाँ छोड्नुहोस्")}</span>
-            <span className="text-[11px] text-wood/60">{tr(`JPEG, PNG or WebP · up to ${maxPhotos} · location data is removed`, `JPEG, PNG वा WebP · बढीमा ${maxPhotos} · स्थान जानकारी हटाइन्छ`)}</span>
+            <span className="text-[11px] text-wood/60">{tr(`JPEG, PNG or WebP · up to ${maxPhotos} · location data is removed`, `JPEG, PNG वा WebP · बढीमा ${digits(maxPhotos, true)} · स्थान जानकारी हटाइन्छ`)}</span>
             <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label={tr("Add photos", "तस्बिर थप्नुहोस्")}
               onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
           </label>

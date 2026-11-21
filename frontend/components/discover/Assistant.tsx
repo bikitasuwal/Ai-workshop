@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { spotById, type Spot } from "@/lib/discover/catalog";
+import { spotById, spotText, type Spot } from "@/lib/discover/catalog";
 import { useFestivals } from "@/lib/discover/hooks";
 import type { AssistantReply } from "@/lib/discover/assistant";
 import SpotCard from "./SpotCard";
@@ -18,6 +18,7 @@ import { foodNear } from "./OsmFoodList";
 import Icon from "@/components/ui/Icons";
 import { MapPin } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { useDiscoverText } from "@/lib/discover/hooks";
 import { formatKm, mapsDirectionsUrl, mapsSearchUrl } from "@/lib/discover/geo";
 import FestivalMini from "./FestivalMini";
 
@@ -25,6 +26,7 @@ type Msg = { role: "user" | "assistant"; content: string; reply?: AssistantReply
 
 export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) {
   const { t, isNepali } = useLanguage();
+  const ui = useDiscoverText();
   const placeholders = [
     t("home.guide.p1", "How can I reach 22 Dhara?"),
     t("home.guide.p2", "Where can I eat near Pyatho Ajima?"),
@@ -71,7 +73,7 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
       if (!r.ok) throw new Error(d.error);
       setMsgs([...history, { role: "assistant", content: d.answer, reply: d }]);
     } catch {
-      setMsgs([...history, { role: "assistant", content: "Sorry, I couldn't reach the guide just now. Please try again in a moment." }]);
+      setMsgs([...history, { role: "assistant", content: ui.guideError }]);
     } finally {
       setBusy(false);
     }
@@ -82,28 +84,28 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
   }, [msgs, busy, started]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <div className="mx-auto w-full max-w-4xl">
       {/* left column once a question is asked: search bar + conversation, docked beside the map */}
       <div className="min-w-0">
       {!started && (
-        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold">
+        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-4 flex items-center justify-center gap-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold sm:text-[12px] sm:tracking-[0.32em] sm:before:h-px sm:before:w-10 sm:before:bg-marigold/50 sm:after:h-px sm:after:w-10 sm:after:bg-marigold/50">
           {t("home.guide.label", "Ask about Ward 16 Heritage")}
         </motion.p>
       )}
       <form
         onSubmit={(e) => { e.preventDefault(); ask(input); }}
-        className={`flex items-center gap-2 rounded-full bg-cream p-2 pl-5 ${started ? "" : "mx-auto max-w-3xl"} shadow-2xl ring-1 ring-marigold/40 focus-within:ring-2 focus-within:ring-marigold`}
+        className="flex items-center gap-2 rounded-full bg-cream p-2.5 pl-6 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] ring-2 ring-marigold/50 transition focus-within:ring-4 focus-within:ring-marigold"
         role="search"
       >
-        <Icon name="spark" className="h-5 w-5 shrink-0 text-brick" />
+        <Icon name="spark" className="h-6 w-6 shrink-0 text-brick" />
         <div className="relative min-w-0 flex-1">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             maxLength={400}
-            placeholder={started ? "Ask a follow-up…" : ""}
-            aria-label={placeholders[0]}
-            className="min-h-[48px] w-full min-w-0 bg-transparent text-[16px] text-wood placeholder:text-wood/45 focus:outline-none"
+            placeholder={started ? ui.followUpPlaceholder : ""}
+            aria-label={ui.askLabel}
+            className="min-h-[52px] w-full min-w-0 bg-transparent text-[17px] text-wood placeholder:text-wood/45 focus:outline-none"
           />
           {/* example questions that cycle while the box is empty: they show what the guide can answer */}
           {!started && !input && (
@@ -115,7 +117,7 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -14 }}
                   transition={{ duration: 0.35 }}
-                  className="truncate text-[16px] text-wood/45"
+                  className="truncate text-[17px] text-wood/50"
                 >
                   {placeholders[phIndex]}
                 </motion.span>
@@ -123,13 +125,13 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
             </span>
           )}
         </div>
-        <button type="submit" disabled={busy || !input.trim()} className="min-h-[48px] rounded-full bg-brick px-6 text-sm font-semibold text-cream transition hover:bg-brick-deep disabled:opacity-50">
+        <button type="submit" disabled={busy || !input.trim()} className="min-h-[52px] rounded-full bg-brick px-8 text-sm font-semibold uppercase tracking-[0.12em] text-cream transition hover:bg-brick-deep disabled:opacity-50">
           {busy ? "…" : t("home.guide.ask", "Ask")}
         </button>
       </form>
 
       {/* two quick questions (hidden on phones, where the stories should stay above the fold) */}
-      <div className={`mx-auto mt-4 hidden max-w-3xl flex-wrap justify-center gap-2 sm:flex ${started ? "sm:hidden" : ""}`}>
+      <div className={`mx-auto mt-5 hidden max-w-3xl flex-wrap justify-center gap-2 sm:flex ${started ? "sm:hidden" : ""}`}>
         {chips.map((c) => (
           <button key={c.q} type="button" onClick={() => ask(c.q)} className="rounded-full border border-cream/30 bg-cream/10 px-3.5 py-2 text-[13px] text-cream/90 backdrop-blur transition hover:bg-cream hover:text-wood focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold">
             {c.label}
@@ -138,7 +140,7 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
       </div>
 
       {/* e.g. the community stories: shown under the search bar until a conversation starts */}
-      {!started && belowSearch && <div className="mx-auto mt-8 w-full max-w-4xl">{belowSearch}</div>}
+      {!started && belowSearch && <div className="mx-auto mt-9 w-full">{belowSearch}</div>}
 
       <AnimatePresence>
         {started && (
@@ -149,14 +151,14 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
             exit={{ opacity: 0, y: 12 }}
             className="mt-4 rounded-[2rem] bg-cream p-4 text-left text-wood shadow-2xl sm:p-6"
             aria-live="polite"
-            aria-label="Conversation with the travel guide"
+            aria-label={ui.conversationLabel}
           >
             {/* close (cross) in the top-right corner; stays visible while the answer scrolls */}
             <div className="sticky top-0 z-10 -mx-1 -mt-1 mb-2 flex justify-end bg-cream/95 pb-1 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={() => setMsgs([])}
-                aria-label="Close the conversation"
+                aria-label={ui.closeConversation}
                 className="grid h-9 w-9 place-items-center rounded-full bg-wood/10 text-base leading-none text-wood transition hover:bg-wood/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
               >
                 <Icon name="close" className="h-4 w-4" strokeWidth={2.2} />
@@ -166,12 +168,12 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
               {msgs.map((m, i) => (
                 <Turn key={i} m={m} location={location} onFollowUp={ask} last={i === msgs.length - 1} />
               ))}
-              {busy && <p className="text-sm text-wood/60">Thinking…</p>}
+              {busy && <p className="text-sm text-wood/60">{ui.thinking}</p>}
               <div ref={endRef} />
             </div>
             <div className="mt-6 flex items-center justify-between border-t border-wood/10 pt-3 text-xs text-wood/55">
-              <span>{msgs.some((m) => m.reply?.mode === "ai") ? "Answers by AI, limited to places and festivals listed on this site." : "Guide mode: answers come from this site's own destination list."}</span>
-              <button type="button" onClick={() => setMsgs([])} className="font-semibold text-brick hover:text-brick-deep">Clear</button>
+              <span>{msgs.some((m) => m.reply?.mode === "ai") ? ui.noteAi : ui.noteGuide}</span>
+              <button type="button" onClick={() => setMsgs([])} className="font-semibold text-brick hover:text-brick-deep">{ui.clear}</button>
             </div>
           </motion.section>
         )}
@@ -183,6 +185,7 @@ export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) 
 
 function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: number; lng: number } | null; onFollowUp: (q: string) => void; last: boolean }) {
   const allFests = useFestivals();
+  const { isNepali } = useLanguage();
   if (m.role === "user") {
     return <p className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-lg bg-brick px-4 py-2.5 text-[15px] text-cream">{m.content}</p>;
   }
@@ -219,7 +222,7 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
       )}
 
       {foodAt && last && (
-        <NearbyEats at={foodAt} label={foodSpot?.name ?? "you"} stay={/stay|hotel|accommodation|lodging/i.test(m.content)} />
+        <NearbyEats at={foodAt} label={foodSpot ? spotText(foodSpot, isNepali).name : ""} stay={/stay|hotel|accommodation|lodging/i.test(m.content)} />
       )}
 
       {last && r && r.followUps.length > 0 && (
@@ -237,17 +240,18 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
 
 /** Only for food / stay questions: the five nearest places (OpenStreetMap list) and a link to the Food page. */
 function NearbyEats({ at, label, stay }: { at: { lat: number; lng: number }; label: string; stay: boolean }) {
+  const ui = useDiscoverText();
   if (stay) {
     return (
       <a href={mapsSearchUrl(`hotels near ${label}`, at)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[46px] items-center rounded-full bg-brick px-6 text-sm font-semibold text-cream hover:bg-brick-deep">
-        Search places to stay near {label} in Google Maps ↗
+        {ui.staySearch} {label} {ui.inGoogleMaps} ↗
       </a>
     );
   }
   const list = foodNear(at, "all").slice(0, 5);
   return (
     <div className="mt-5 rounded-3xl bg-paper/60 p-4">
-      <p className="text-xs font-semibold uppercase tracking-widest text-wood/55">Nearest to {label}</p>
+      <p className="text-xs font-semibold uppercase tracking-widest text-wood/55">{ui.nearestTo} {label}</p>
       <ul className="mt-3 divide-y divide-wood/10">
         {list.map(({ p, km }) => (
           <li key={p.id} className="flex items-center justify-between gap-3 py-2">
@@ -255,11 +259,11 @@ function NearbyEats({ at, label, stay }: { at: { lat: number; lng: number }; lab
               <p className="truncate text-sm font-semibold text-wood">{p.name}</p>
               <p className="text-xs text-wood/55">{formatKm(km)}</p>
             </div>
-            <a href={mapsDirectionsUrl(p)} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[13px] font-semibold text-brick hover:text-brick-deep">Directions ↗</a>
+            <a href={mapsDirectionsUrl(p)} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[13px] font-semibold text-brick hover:text-brick-deep">{ui.directions} ↗</a>
           </li>
         ))}
       </ul>
-      <Link href="/food" className="mt-3 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">See all on the Food page →</Link>
+      <Link href="/food" className="mt-3 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">{ui.seeAllFood} →</Link>
     </div>
   );
 }

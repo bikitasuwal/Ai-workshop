@@ -9,15 +9,18 @@
 import { useMemo, useState } from "react";
 import { OSM_FOOD, OSM_FOOD_SNAPSHOT, type FoodPlace } from "@/lib/discover/foodOsm";
 import type { PlaceRating } from "@/app/api/food-ratings/route";
+import { useDiscoverText } from "@/lib/discover/hooks";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { neDateText, digits } from "@/lib/i18n-format";
 import { formatKm, haversineKm, mapsDirectionsUrl, mapsSearchUrl, type LL } from "@/lib/discover/geo";
 import { Phone, Star } from "lucide-react";
 
-const KIND: Record<FoodPlace["kind"], string> = { restaurant: "Restaurant", cafe: "Café", fast_food: "Fast food", food_court: "Food court" };
+/** `key` is the interface-text key for the option's label (see lib/discover/text.ts). */
 export const FOOD_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "restaurant", label: "Restaurants" },
-  { id: "cafe", label: "Cafés" },
-  { id: "fast_food", label: "Fast food & snacks" },
+  { id: "all", key: "all" },
+  { id: "restaurant", key: "restaurants" },
+  { id: "cafe", key: "cafes" },
+  { id: "fast_food", key: "fastFood" },
 ] as const;
 const PAGE = 12;
 
@@ -32,12 +35,15 @@ export function foodNear(at: LL, filter: FoodFilter) {
 
 /** Re-mount with a new `key` when `filter` changes so the "show more" count resets. */
 export default function OsmFoodList({ at, label, filter, ratings, ratingsEnabled }: { at: LL; label: string; filter: FoodFilter; ratings: Record<string, PlaceRating>; ratingsEnabled: boolean }) {
+  const ui = useDiscoverText();
+  const { isNepali } = useLanguage();
+  const KIND: Record<FoodPlace["kind"], string> = { restaurant: ui.kindRestaurant, cafe: ui.kindCafe, fast_food: ui.kindFastFood, food_court: ui.kindFoodCourt };
   const [shown, setShown] = useState(PAGE);
   const list = useMemo(() => foodNear(at, filter), [at, filter]);
 
   return (
     <div>
-      <p className="mb-4 text-sm text-wood/60">{list.length} places within 1.5 km of {label}, nearest first.</p>
+      <p className="mb-4 text-sm text-wood/60">{digits(list.length, isNepali)} {ui.placesWithin} {label}, {ui.nearestFirst}.</p>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {list.slice(0, shown).map(({ p, km }) => (
@@ -48,7 +54,7 @@ export default function OsmFoodList({ at, label, filter, ratings, ratingsEnabled
             </div>
             <p className="mt-1 text-xs text-wood/55">{[KIND[p.kind], p.cuisine].filter(Boolean).join(" · ")}</p>
             {ratings[p.id]?.rating !== undefined && (
-              <p className="mt-1.5 flex items-center gap-1.5 text-sm text-wood" aria-label={`Rated ${ratings[p.id].rating} out of 5 on Google`}>
+              <p className="mt-1.5 flex items-center gap-1.5 text-sm text-wood" aria-label={`${ui.rated} ${ratings[p.id].rating}/5 Google`}>
                 <span className="font-semibold">{ratings[p.id].rating!.toFixed(1)}</span>
                 <Stars value={ratings[p.id].rating!} />
                 {ratings[p.id].count !== undefined && <span className="text-xs text-wood/55">({ratings[p.id].count})</span>}
@@ -57,8 +63,8 @@ export default function OsmFoodList({ at, label, filter, ratings, ratingsEnabled
             )}
             {p.phone && <p className="mt-1 flex items-center gap-1 text-xs text-wood/65"><Phone className="h-3 w-3" aria-hidden />{p.phone}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[13px] font-semibold">
-              <a href={ratings[p.id]?.url ?? mapsSearchUrl(p.name, p)} target="_blank" rel="noopener noreferrer" className="text-brick hover:text-brick-deep">View on Google Maps ↗</a>
-              <a href={mapsDirectionsUrl(p) /* no origin: Google Maps then starts from the visitor's own current location */} target="_blank" rel="noopener noreferrer" className="text-wood/70 hover:text-brick">Directions ↗</a>
+              <a href={ratings[p.id]?.url ?? mapsSearchUrl(p.name, p)} target="_blank" rel="noopener noreferrer" className="text-brick hover:text-brick-deep">{ui.viewOnMaps} ↗</a>
+              <a href={mapsDirectionsUrl(p) /* no origin: Google Maps then starts from the visitor's own current location */} target="_blank" rel="noopener noreferrer" className="text-wood/70 hover:text-brick">{ui.directions} ↗</a>
             </div>
           </li>
         ))}
@@ -67,13 +73,13 @@ export default function OsmFoodList({ at, label, filter, ratings, ratingsEnabled
       {shown < list.length && (
         <div className="mt-6 text-center">
           <button type="button" onClick={() => setShown((n) => n + PAGE)} className="min-h-[46px] rounded-full border border-wood/20 px-6 text-sm font-semibold text-wood hover:border-brick hover:text-brick">
-            Show more ({list.length - shown} left)
+            {ui.showMore} ({digits(list.length - shown, isNepali)} {ui.left})
           </button>
         </div>
       )}
 
       <p className="mt-6 text-xs text-wood/50">
-        Names and positions from OpenStreetMap (snapshot {OSM_FOOD_SNAPSHOT}), © OpenStreetMap contributors. {ratingsEnabled ? "Ratings and prices are from Google; places without one weren't matched on Google Maps." : "Ratings aren't available yet (they need a Google Places key on the server)."} Opening hours aren&apos;t included; check Google Maps before you go.
+        {ui.osmNote} {neDateText(OSM_FOOD_SNAPSHOT, isNepali)}), {ui.osmCredit} {ratingsEnabled ? ui.ratingsOn : ui.ratingsOff}
       </p>
     </div>
   );

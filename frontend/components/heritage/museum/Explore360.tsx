@@ -16,8 +16,6 @@ import { Compass } from "lucide-react";
 import "@photo-sphere-viewer/core/index.css";
 import type { Viewer } from "@photo-sphere-viewer/core";
 import type { MuseumConfig, MuseumText } from "@/lib/museum";
-import AskNudge from "@/components/chat/AskNudge";
-import { useLanguage } from "@/i18n/LanguageContext";
 
 type Pano = MuseumConfig["pano"];
 
@@ -37,7 +35,6 @@ function panoData(p: Pano) {
 }
 
 export default function Explore360({ pano, title, caption, text }: { pano: Pano; title: string; caption: string; text: MuseumText }) {
-  const { t } = useLanguage();
   const [active, setActive] = useState(false);
   const [error, setError] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -85,7 +82,6 @@ export default function Explore360({ pano, title, caption, text }: { pano: Pano;
 
   return (
     <section id="explore" className="relative overflow-hidden bg-gradient-to-b from-wood to-[#1b100a] px-4 py-10 text-cream sm:px-6 lg:px-8 lg:py-14">
-      <AskNudge id={`${title}-explore`} text={t("nudge.explore", "Ask about the carving and design you can see")} question={`What are the main architectural features of ${title}?`} context={{ place: pano.src.includes("pyatho") ? "ajima" : "dhara", section: "explore", label: `${title} · ${text.look}` }} className="right-4 top-3 sm:right-8" />
       <div className="mx-auto max-w-7xl">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8 }} className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <h2 className="font-display text-3xl sm:text-4xl">{text.look}</h2>
@@ -108,7 +104,7 @@ export default function Explore360({ pano, title, caption, text }: { pano: Pano;
 
           <div ref={box} className={`absolute inset-0 ${active ? "" : "pointer-events-none opacity-0"}`} />
 
-          {error && <p role="alert" className="absolute inset-x-4 bottom-4 rounded-xl bg-cream p-3 text-sm text-brick-deep">The viewer could not start on this device.</p>}
+          {error && <p role="alert" className="absolute inset-x-4 bottom-4 rounded-xl bg-cream p-3 text-sm text-brick-deep">{text.viewerError}</p>}
 
         </div>
 

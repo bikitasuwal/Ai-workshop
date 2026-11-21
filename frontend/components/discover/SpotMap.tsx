@@ -34,6 +34,7 @@ export default function SpotMap({
   highlightId,
   onPinClick,
   className = "h-[360px]",
+  label = "Interactive map",
 }: {
   pins: MapPin[];
   user?: LL | null;
@@ -41,6 +42,8 @@ export default function SpotMap({
   highlightId?: string;
   onPinClick?: (id: string) => void;
   className?: string;
+  /** accessible name of the map */
+  label?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const clickRef = useRef(onPinClick);
@@ -120,5 +123,5 @@ export default function SpotMap({
     };
   }, [pins, user, route, highlightId]);
 
-  return <div ref={box} className={`z-0 w-full overflow-hidden rounded-3xl border border-wood/10 bg-paper shadow-sm ${className}`} role="application" aria-label="Interactive map" />;
+  return <div ref={box} className={`z-0 w-full overflow-hidden rounded-3xl border border-wood/10 bg-paper shadow-sm ${className}`} role="application" aria-label={label} />;
 }

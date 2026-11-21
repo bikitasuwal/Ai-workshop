@@ -17,8 +17,8 @@ import NavbarShell, { type NavLink } from "./NavbarShell";
  */
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/", key: "home" },
-  { label: "Heritage", href: "/places" },
-  { label: "Food", href: "/food" },
+  { label: "Heritage", href: "/places", key: "heritage" },
+  { label: "Food", href: "/food", key: "food" },
   { label: "Stories", href: "/stories", key: "stories" },
   { label: "Gallery", href: "/gallery", key: "gallery" },
 ];

@@ -111,6 +111,7 @@ export const MUSEUM_TEXT = {
     photoOf: "Photo",
     of: "of",
     hotspot: "Hotspot",
+    viewerError: "The viewer could not start on this device.",
   },
   ne: {
     scroll: "तल हेर्नुहोस्",
@@ -161,6 +162,7 @@ export const MUSEUM_TEXT = {
     photoOf: "तस्बिर",
     of: "मध्ये",
     hotspot: "हटस्पट",
+    viewerError: "यस उपकरणमा दर्शक सुरु हुन सकेन।",
   },
 } as const;
 
