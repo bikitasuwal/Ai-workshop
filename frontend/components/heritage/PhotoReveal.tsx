@@ -36,7 +36,7 @@ export default function PhotoReveal({
 
       {/* Title + hint, always visible */}
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <h4 className="font-display text-lg font-bold leading-snug text-cream sm:text-xl">{title}</h4>
+        <h4 className="font-display text-base font-bold leading-snug text-cream sm:text-lg">{title}</h4>
         <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-marigold">
           {isNepali ? "थिचेर हेर्नुहोस्" : "Tap to reveal"}
         </p>
@@ -49,8 +49,8 @@ export default function PhotoReveal({
         }`}
         aria-hidden={!open}
       >
-        <h4 className="font-display text-lg font-bold text-marigold">{title}</h4>
-        <p className="mt-2 text-sm leading-relaxed text-cream/90">{description}</p>
+        <h4 className="font-display text-base font-bold text-marigold">{title}</h4>
+        <p className="mt-2 text-[13px] leading-relaxed text-cream/90">{description}</p>
       </div>
     </button>
   );

@@ -36,7 +36,7 @@ export default function InteractiveSuite({ siteData, showComparisonNotes = true 
     <section className="relative overflow-hidden rounded-3xl bg-cream/70 p-6 sm:p-10 border border-marigold/30">
       {/* Section Header */}
       <div className="text-center space-y-2">
-        <h2 className="font-display text-3xl font-bold text-brick sm:text-4xl">
+        <h2 className="font-display text-2xl font-bold text-brick sm:text-3xl">
           {isNepali
             ? `${siteData.name.ne} अन्तरक्रियात्मक अन्वेषण`
             : `Explore ${siteData.name.en} Interactively`}

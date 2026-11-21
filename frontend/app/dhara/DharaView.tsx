@@ -15,7 +15,6 @@ import HistoricalTimeline from "@/components/heritage/HistoricalTimeline";
 import ArchitectureDeepDive from "@/components/heritage/ArchitectureDeepDive";
 import Ward16Description from "@/components/heritage/Ward16Description";
 import StreetViewEmbed from "@/components/StreetViewEmbed";
-import PhotoBand from "@/components/heritage/PhotoBand";
 import PhotoGallery from "@/components/heritage/PhotoGallery";
 import Callout from "@/components/heritage/Callout";
 import { mediaFor } from "@/lib/gallery";
@@ -67,13 +66,6 @@ export default function DharaView() {
           <Ward16Description variant="dhara" />
         </PageLayout.Section>
         <PageLayout.Section>
-          <PhotoBand
-            src={`${IMG}/spouts-row.jpg`}
-            alt={isNepali ? "२२ वटा ढुङ्गेधाराको लहर" : "The row of 22 stone spouts"}
-            caption={isNepali ? "२२ वटा ढुङ्गेधाराको लहर" : "The row of 22 stone spouts"}
-          />
-        </PageLayout.Section>
-        <PageLayout.Section>
           <Callout label={isNepali ? "के तपाईंलाई थाहा छ?" : "Did you know?"}>
             {isNepali
               ? "सुरुमा २१ वटा धारा बनेका थिए; २२ औँ धारा पछि थपेर बाइसधारा पूर्ण भयो।"
@@ -103,7 +95,7 @@ export default function DharaView() {
         <PageLayout.Section>
           <div id="gallery" className="scroll-mt-20">
             <Reveal>
-              <h2 className="font-display text-center text-3xl text-brick sm:text-4xl">
+              <h2 className="font-display text-center text-2xl text-brick sm:text-3xl">
                 {isNepali ? "तस्बिरमा २२ धारा" : "22 Dhara in photos"}
               </h2>
               <p className="mb-6 mt-2 text-center text-sm text-wood/75">
@@ -129,14 +121,6 @@ export default function DharaView() {
           <Reveal>
             <HistoricalTimeline timeline={siteData.timeline} />
           </Reveal>
-        </PageLayout.Section>
-
-        <PageLayout.Section>
-          <PhotoBand
-            src={`${IMG}/baisdhara-mela.jpg`}
-            alt={isNepali ? "बाइसधारा मेला" : "Baisdhara Mela gathering"}
-            caption={isNepali ? "बाइसधारा मेलामा श्रद्धालुहरू" : "Pilgrims gather for Baisdhara Mela"}
-          />
         </PageLayout.Section>
 
         {/* Hydraulic & Architectural Deep-Dive */}

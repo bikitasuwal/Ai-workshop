@@ -23,7 +23,7 @@ export default function ArchitectureDeepDive({
   return (
     <section className="space-y-8">
       <div className="text-center space-y-2">
-        <h3 className="font-display text-2xl font-bold text-brick sm:text-3xl">
+        <h3 className="font-display text-xl font-bold text-brick sm:text-2xl">
           {title || (isNepali ? "वास्तुकला तथा भौतिक संरचना" : "Architecture & Spatial Craft")}
         </h3>
         <p className="mx-auto max-w-2xl text-sm leading-relaxed text-wood/80">

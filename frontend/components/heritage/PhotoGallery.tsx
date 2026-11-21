@@ -18,7 +18,7 @@ export default function PhotoGallery({ items }: { items: MediaItem[] }) {
         {photos.map((m, i) => {
           const caption = isNepali ? m.caption.ne : m.caption.en;
           return (
-            <li key={m.id} className="w-[75%] shrink-0 snap-center sm:w-[320px]">
+            <li key={m.id} className="w-[62%] shrink-0 snap-center sm:w-[240px]">
               <button
                 type="button"
                 onClick={() => setOpen(i)}
@@ -30,9 +30,6 @@ export default function PhotoGallery({ items }: { items: MediaItem[] }) {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-wood/85 to-transparent p-3 pt-10 text-xs font-medium text-cream">
-                  {caption}
-                </span>
               </button>
             </li>
           );
