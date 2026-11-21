@@ -1,10 +1,10 @@
-﻿"use client";
+"use client";
 
 /**
  * app/food/FoodView.tsx: where to eat near Ward 16's heritage places.
  * Pick 22 Dhara or Pyatho Ajima from the dropdown; the page shows restaurants around it taken from
  * Google Maps: an embedded Google Maps search centred on the place, a button that opens the same search
- * in Google Maps, and a list of the nearest restaurants and cafÃ©s: Google Places results (ratings, prices,
+ * in Google Maps, and a list of the nearest restaurants and cafés: Google Places results (ratings, prices,
  * photos) when GOOGLE_MAPS_API_KEY is set on the server, otherwise the OpenStreetMap list in lib/discover/foodOsm.ts.
  * Nothing is shown that the source did not return.
  */
@@ -62,7 +62,7 @@ export default function FoodView() {
           <h2 className="font-display text-2xl text-wood">What to look for</h2>
           <p className="mt-1 text-sm text-wood/60">Local dishes worth trying. Tap one to search for it near {spot.name}.</p>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FOOD_GUIDE.filter((d) => d.cuisine !== "CafÃ©s").map((d) => (
+            {FOOD_GUIDE.filter((d) => d.cuisine !== "Cafés").map((d) => (
               <li key={d.id} className="flex flex-col rounded-3xl border border-wood/10 bg-cream p-5 shadow-sm">
                 <span className="w-fit rounded-full bg-paper px-3 py-1 text-[11px] font-semibold text-wood/70">{d.cuisine}</span>
                 <h3 className="font-display mt-3 text-xl text-wood">{d.name}</h3>
