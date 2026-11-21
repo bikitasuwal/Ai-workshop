@@ -3,7 +3,7 @@
 /**
  * components/HomeHero.tsx: the full-screen opening of the home page.
  * A real photograph (public/media/hero.jpeg) under a dark overlay, a small gold eyebrow, a two-line headline,
- * a thin divider, two buttons, and a glass strip of quick links into the rest of the site.
+ * a thin divider and two buttons.
  * The navbar sits transparent over it until the page scrolls.
  */
 
@@ -12,13 +12,6 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import AskButton from "./AskButton";
 import { useLanguage } from "@/i18n/LanguageContext";
-
-const QUICK = [
-  { href: "/places", key: "quickPlaces" },
-  { href: "/stories", key: "quickStories" },
-  { href: "/gallery", key: "quickGallery" },
-  { href: "/festival", key: "quickFestival" },
-] as const;
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } } };
 const item = {
@@ -49,7 +42,7 @@ export default function HomeHero() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 mx-auto max-w-4xl px-5 pb-44 pt-28 sm:pb-40 text-center sm:px-8"
+        className="relative z-10 mx-auto max-w-4xl px-5 pb-32 pt-28 text-center sm:px-8"
       >
         <motion.p variants={item} className="text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold sm:text-xs">
           {t("home.hero.eyebrow")}
@@ -74,24 +67,6 @@ export default function HomeHero() {
         </motion.div>
       </motion.div>
 
-      <nav
-        aria-label={t("home.hero.quickLabel")}
-        className="absolute inset-x-0 bottom-0 z-10 border-t border-marigold/25 bg-wood/55 backdrop-blur-md"
-      >
-        <ul className="mx-auto grid max-w-3xl grid-cols-2 sm:grid-cols-4">
-          {QUICK.map((q, i) => (
-            <li key={q.href} className={`${i % 2 === 1 ? "" : "border-r border-cream/10"} ${i > 1 ? "border-t border-cream/10 sm:border-t-0" : ""} sm:border-r sm:last:border-r-0`}>
-              <Link href={q.href} className="group flex min-h-[64px] flex-col justify-center px-4 py-3 text-left transition-colors hover:bg-cream/10 sm:px-6">
-                <span className="flex items-center justify-between text-[13px] font-semibold uppercase tracking-[0.18em] text-cream group-hover:text-marigold">
-                  {t(`home.hero.${q.key}`)}
-                  <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                </span>
-                <span className="mt-0.5 hidden text-xs text-cream/60 sm:block">{t(`home.hero.${q.key}Sub`)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 }
