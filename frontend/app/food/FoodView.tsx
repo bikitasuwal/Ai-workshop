@@ -41,10 +41,10 @@ export default function FoodView() {
           </div>
           <div className="flex flex-wrap gap-3 sm:ml-auto">
             <a href={mapsSearchUrl(near, spot)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center rounded-full bg-brick px-6 text-sm font-semibold text-cream hover:bg-brick-deep">
-              Open restaurants in Google Maps â†—
+              Open restaurants in Google Maps ↗
             </a>
             <a href={mapsDirectionsUrl(spot)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center rounded-full border border-wood/20 px-6 text-sm font-semibold text-wood hover:border-brick hover:text-brick">
-              Directions to {spot.name} â†—
+              Directions to {spot.name} ↗
             </a>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function FoodView() {
                 <span className="w-fit rounded-full bg-paper px-3 py-1 text-[11px] font-semibold text-wood/70">{d.cuisine}</span>
                 <h3 className="font-display mt-3 text-xl text-wood">{d.name}</h3>
                 <p className="mt-1 flex-1 text-sm leading-relaxed text-wood/75">{d.blurb}</p>
-                <a href={mapsSearchUrl(`${d.name} near ${spot.lat},${spot.lng}`, spot)} target="_blank" rel="noopener noreferrer" className="mt-4 text-[13px] font-semibold text-brick hover:text-brick-deep">Find it near {spot.name} â†—</a>
+                <a href={mapsSearchUrl(`${d.name} near ${spot.lat},${spot.lng}`, spot)} target="_blank" rel="noopener noreferrer" className="mt-4 text-[13px] font-semibold text-brick hover:text-brick-deep">Find it near {spot.name} ↗</a>
               </li>
             ))}
           </ul>
