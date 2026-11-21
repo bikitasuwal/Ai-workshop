@@ -108,7 +108,7 @@ export default function Ward16Description({ variant = "home" }: Ward16Descriptio
         </p>
       </Reveal>
 
-      <div className="mx-auto max-w-5xl">
+      <div className="w-full">
         {/* The article, with the photo inside it */}
         <Reveal>
           <article className="wood-frame flow-root space-y-4 rounded-3xl bg-paper p-6 text-wood shadow-sm sm:p-8">

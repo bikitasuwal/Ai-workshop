@@ -75,9 +75,9 @@ export default function DharaView() {
       </PageLayout>
 
       {/* Full-bleed 360 panorama band */}
-      <section id="panorama" className="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-wood to-teal-deep px-5 py-14 text-cream">
+      <section id="panorama" className="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-wood to-teal-deep px-4 py-14 text-cream sm:px-6 lg:px-8">
         <div className="lattice absolute inset-0 opacity-[0.06]" aria-hidden />
-        <div className="relative mx-auto max-w-3xl">
+        <div className="relative mx-auto max-w-5xl">
           <Reveal>
             <SectionTitle titleKey="lookAround" light />
           </Reveal>
@@ -141,7 +141,7 @@ export default function DharaView() {
             <SectionTitle titleKey="dharaStory" />
             <p className="mx-auto mt-2 max-w-md text-center text-wood/75">{t("pages.dhara.storyIntro")}</p>
           </Reveal>
-          <div className="mt-6 max-w-3xl mx-auto">
+          <div className="mt-6">
             <FactAccordion items={byPlace("dhara")} accent="teal" />
           </div>
         </PageLayout.Section>
