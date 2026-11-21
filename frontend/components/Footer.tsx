@@ -6,6 +6,7 @@
  */
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { places } from "@/lib/places";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -14,7 +15,6 @@ const SITE_LINKS = [
   { href: "/", key: "home" },
   { href: "/places", key: "places" },
   { href: "/gallery", key: "gallery" },
-  { href: "/festival", key: "festival" },
   { href: "/stories", key: "stories" },
   { href: "/sources", key: "sources" },
   { href: "/about", key: "about" },
@@ -40,6 +40,10 @@ export default function Footer() {
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/60">{t("components.footer.intro")}</p>
             <div className="mt-6 h-px w-10 bg-marigold/40" aria-hidden />
+            {/* RatnaInTech logo (white background, so it sits on a white tile) */}
+            <div className="mt-6 inline-flex rounded-xl bg-white px-3 py-2">
+              <Image src="/media/logo-ratnaintech.png" alt="RatnaInTech" width={1132} height={243} className="h-7 w-auto" />
+            </div>
           </div>
 
           <nav aria-label={t("components.footer.explore", "Explore")}>

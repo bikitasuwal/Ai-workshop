@@ -1,13 +1,11 @@
 "use client";
 
-import { ARCHIVE_CATEGORIES } from "@/lib/communityStories";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { Search, X } from "lucide-react";
 
 interface ArchiveFiltersProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  selectedCategory: string;
-  onCategoryChange: (cat: string) => void;
   selectedLocation: string;
   onLocationChange: (loc: string) => void;
   totalResults: number;
@@ -17,8 +15,6 @@ interface ArchiveFiltersProps {
 export default function ArchiveFilters({
   searchQuery,
   onSearchChange,
-  selectedCategory,
-  onCategoryChange,
   selectedLocation,
   onLocationChange,
   totalResults,
@@ -26,17 +22,20 @@ export default function ArchiveFilters({
 }: ArchiveFiltersProps) {
   const { isNepali } = useLanguage();
 
-  const isFiltered = searchQuery.trim() !== "" || selectedCategory !== "all" || selectedLocation !== "all";
-
-  const select =
-    "w-full rounded-full border border-wood/15 bg-cream px-4 py-2.5 text-sm text-wood focus:border-marigold focus:outline-none";
+  const isFiltered = searchQuery.trim() !== "" || selectedLocation !== "all";
+  const places = [
+    { id: "all", en: "All", ne: "सबै" },
+    { id: "22-dhara", en: "22 Dhara", ne: "२२ धारा" },
+    { id: "pyatho-ajima", en: "Pyatho Ajima", ne: "प्याठो अजिमा" },
+    { id: "ward-16", en: "Ward 16", ne: "वडा १६" },
+  ];
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-3 rounded-3xl bg-paper p-3 shadow-sm sm:flex-row sm:items-center sm:rounded-full sm:p-2">
+      <div className="rounded-full bg-paper p-1.5 shadow-sm">
         <div className="relative flex-1">
           <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-wood/45" aria-hidden>
-            🔍
+            <Search className="h-4 w-4" />
           </span>
           <input
             type="text"
@@ -51,47 +50,36 @@ export default function ArchiveFilters({
               type="button"
               onClick={() => onSearchChange("")}
               aria-label={isNepali ? "खोज हटाउनुहोस्" : "Clear search"}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-wood/50 hover:text-wood"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-wood/50 hover:text-wood"
             >
-              ✕
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
 
-        <select
-          value={selectedLocation}
-          onChange={(e) => onLocationChange(e.target.value)}
-          aria-label={isNepali ? "स्थान" : "Place"}
-          className={`${select} sm:w-52`}
-        >
-          <option value="all">{isNepali ? "सबै स्थान" : "All places"}</option>
-          <option value="22-dhara">{isNepali ? "२२ धारा" : "22 Dhara"}</option>
-          <option value="pyatho-ajima">{isNepali ? "प्याठो अजिमा" : "Pyatho Ajima"}</option>
-          <option value="ward-16">{isNepali ? "वडा १६" : "Ward 16"}</option>
-        </select>
-
-        <select
-          value={selectedCategory}
-          onChange={(e) => onCategoryChange(e.target.value)}
-          aria-label={isNepali ? "विधा" : "Category"}
-          className={`${select} sm:w-52`}
-        >
-          <option value="all">{isNepali ? "सबै विधा" : "All categories"}</option>
-          {ARCHIVE_CATEGORIES.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {isNepali ? cat.label.ne : cat.label.en}
-            </option>
-          ))}
-        </select>
       </div>
 
-      <div className="flex items-center justify-between px-3 text-xs text-wood/60">
+      <div className="rail -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label={isNepali ? "स्थान" : "Place"}>
+        {places.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => onLocationChange(p.id)}
+            aria-pressed={selectedLocation === p.id}
+            className={`min-h-[40px] shrink-0 rounded-full border px-4 text-sm font-semibold transition ${selectedLocation === p.id ? "border-brick bg-brick text-cream" : "border-wood/20 bg-cream text-wood hover:border-brick"}`}
+          >
+            {isNepali ? p.ne : p.en}
+          </button>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between px-1 text-xs text-wood/60">
         <span>
           {isNepali ? `${totalResults} कथा` : `${totalResults} ${totalResults === 1 ? "story" : "stories"}`}
         </span>
         {isFiltered && (
           <button type="button" onClick={onClearFilters} className="font-semibold text-vermilion hover:underline">
-            {isNepali ? "फिल्टर हटाउनुहोस् ✕" : "Clear filters ✕"}
+            <span className="inline-flex items-center gap-1">{isNepali ? "फिल्टर हटाउनुहोस्" : "Clear filters"} <X className="h-3.5 w-3.5" aria-hidden /></span>
           </button>
         )}
       </div>

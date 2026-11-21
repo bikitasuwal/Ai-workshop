@@ -7,31 +7,39 @@
  * and the places from the last answer. Location is only sent if the visitor shares it.
  */
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { spotById, type Spot } from "@/lib/discover/catalog";
-import { DEFAULT_START } from "@/lib/discover/itinerary";
-import { mapsRouteUrl } from "@/lib/discover/geo";
 import { useFestivals } from "@/lib/discover/hooks";
 import type { AssistantReply } from "@/lib/discover/assistant";
 import SpotCard from "./SpotCard";
-import SpotMap from "./SpotMap";
-import NearbyServices from "./NearbyServices";
-import ItineraryTimeline from "./ItineraryTimeline";
+import Link from "next/link";
+import { foodNear } from "./OsmFoodList";
+import Icon from "@/components/ui/Icons";
+import { MapPin } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { formatKm, mapsDirectionsUrl, mapsSearchUrl } from "@/lib/discover/geo";
 import FestivalMini from "./FestivalMini";
 
 type Msg = { role: "user" | "assistant"; content: string; reply?: AssistantReply };
 
-const SUGGESTIONS = [
-  "Tell me about Pyatho Ajima",
-  "How can I reach 22 Dhara?",
-  "Where can I eat near 22 Dhara?",
-  "What festivals are happening nearby?",
-  "Show me photos of the heritage places",
-];
-
-export default function Assistant() {
+export default function Assistant({ belowSearch }: { belowSearch?: ReactNode }) {
+  const { t, isNepali } = useLanguage();
+  const placeholders = [
+    t("home.guide.p1", "How can I reach 22 Dhara?"),
+    t("home.guide.p2", "Where can I eat near Pyatho Ajima?"),
+    t("home.guide.p3", "What festivals are happening nearby?"),
+  ];
+  // the question sent is always English (the guide answers from English notes); only the label follows the language
+  const chips = [
+    { label: t("home.guide.c1", "Tell me about Pyatho Ajima"), q: "Tell me about Pyatho Ajima" },
+    { label: t("home.guide.c2", "How can I reach 22 Dhara?"), q: "How can I reach 22 Dhara?" },
+  ];
+  const [phIndex, setPhIndex] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setPhIndex((i) => (i + 1) % 3), 3600);
+    return () => clearInterval(id);
+  }, []);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -55,6 +63,7 @@ export default function Assistant() {
         body: JSON.stringify({
           messages: history.map(({ role, content }) => ({ role, content })),
           location,
+          lang: isNepali ? "ne" : "en",
           context: { spotIds: lastReply ? [...(lastReply.itinerary?.stopIds ?? []), ...lastReply.spotIds].slice(0, 6) : [] },
         }),
       });
@@ -73,33 +82,63 @@ export default function Assistant() {
   }, [msgs, busy, started]);
 
   return (
-    <div className="w-full">
+    <div className="mx-auto w-full max-w-3xl">
+      {/* left column once a question is asked: search bar + conversation, docked beside the map */}
+      <div className="min-w-0">
+      {!started && (
+        <motion.p initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold">
+          {t("home.guide.label", "Ask about Ward 16 Heritage")}
+        </motion.p>
+      )}
       <form
         onSubmit={(e) => { e.preventDefault(); ask(input); }}
-        className="mx-auto flex max-w-3xl items-center gap-2 rounded-full bg-cream p-2 pl-5 shadow-2xl ring-1 ring-marigold/40 focus-within:ring-2 focus-within:ring-marigold"
+        className={`flex items-center gap-2 rounded-full bg-cream p-2 pl-5 ${started ? "" : "mx-auto max-w-3xl"} shadow-2xl ring-1 ring-marigold/40 focus-within:ring-2 focus-within:ring-marigold`}
         role="search"
       >
-        <span aria-hidden className="text-xl text-brick">✦</span>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          maxLength={400}
-          placeholder="Ask your Ward 16 guide: plan a visit, find food, get directions…"
-          aria-label="Ask the AI travel guide"
-          className="min-h-[48px] min-w-0 flex-1 bg-transparent text-[16px] text-wood placeholder:text-wood/45 focus:outline-none"
-        />
+        <Icon name="spark" className="h-5 w-5 shrink-0 text-brick" />
+        <div className="relative min-w-0 flex-1">
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            maxLength={400}
+            placeholder={started ? "Ask a follow-up…" : ""}
+            aria-label={placeholders[0]}
+            className="min-h-[48px] w-full min-w-0 bg-transparent text-[16px] text-wood placeholder:text-wood/45 focus:outline-none"
+          />
+          {/* example questions that cycle while the box is empty: they show what the guide can answer */}
+          {!started && !input && (
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 right-0 flex items-center overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={phIndex}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35 }}
+                  className="truncate text-[16px] text-wood/45"
+                >
+                  {placeholders[phIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          )}
+        </div>
         <button type="submit" disabled={busy || !input.trim()} className="min-h-[48px] rounded-full bg-brick px-6 text-sm font-semibold text-cream transition hover:bg-brick-deep disabled:opacity-50">
-          {busy ? "…" : "Ask"}
+          {busy ? "…" : t("home.guide.ask", "Ask")}
         </button>
       </form>
 
-      <div className="mx-auto mt-4 flex max-w-3xl flex-wrap items-center justify-center gap-2">
-        {SUGGESTIONS.slice(0, started ? 0 : 6).map((s) => (
-          <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-cream/30 bg-cream/10 px-3.5 py-2 text-[13px] text-cream/90 backdrop-blur transition hover:bg-cream hover:text-wood">
-            {s}
+      {/* two quick questions (hidden on phones, where the stories should stay above the fold) */}
+      <div className={`mx-auto mt-4 hidden max-w-3xl flex-wrap justify-center gap-2 sm:flex ${started ? "sm:hidden" : ""}`}>
+        {chips.map((c) => (
+          <button key={c.q} type="button" onClick={() => ask(c.q)} className="rounded-full border border-cream/30 bg-cream/10 px-3.5 py-2 text-[13px] text-cream/90 backdrop-blur transition hover:bg-cream hover:text-wood focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold">
+            {c.label}
           </button>
         ))}
       </div>
+
+      {/* e.g. the community stories: shown under the search bar until a conversation starts */}
+      {!started && belowSearch && <div className="mx-auto mt-8 w-full max-w-4xl">{belowSearch}</div>}
 
       <AnimatePresence>
         {started && (
@@ -107,10 +146,22 @@ export default function Assistant() {
             ref={panelRef}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto mt-8 max-w-5xl rounded-[2rem] bg-cream p-4 text-wood shadow-2xl sm:p-7"
+            exit={{ opacity: 0, y: 12 }}
+            className="mt-4 rounded-[2rem] bg-cream p-4 text-left text-wood shadow-2xl sm:p-6"
             aria-live="polite"
             aria-label="Conversation with the travel guide"
           >
+            {/* close (cross) in the top-right corner; stays visible while the answer scrolls */}
+            <div className="sticky top-0 z-10 -mx-1 -mt-1 mb-2 flex justify-end bg-cream/95 pb-1 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => setMsgs([])}
+                aria-label="Close the conversation"
+                className="grid h-9 w-9 place-items-center rounded-full bg-wood/10 text-base leading-none text-wood transition hover:bg-wood/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+              >
+                <Icon name="close" className="h-4 w-4" strokeWidth={2.2} />
+              </button>
+            </div>
             <div className="space-y-7">
               {msgs.map((m, i) => (
                 <Turn key={i} m={m} location={location} onFollowUp={ask} last={i === msgs.length - 1} />
@@ -125,6 +176,7 @@ export default function Assistant() {
           </motion.section>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -137,8 +189,6 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
   const r = m.reply;
   const spots = (r?.spotIds ?? []).map(spotById).filter((s): s is Spot => !!s);
   const fests = allFests.filter((f) => r?.festivalIds.includes(f.id));
-  const stops = (r?.itinerary?.stopIds ?? []).map(spotById).filter((s): s is Spot => !!s);
-  const plan = r?.itinerary ? { stops: r.itinerary.stopIds, start: DEFAULT_START, lunch: true } : null;
   const foodSpot = r?.foodNear && r.foodNear !== "me" ? spotById(r.foodNear) : undefined;
   const foodAt = foodSpot ?? (r?.foodNear === "me" ? location : null);
 
@@ -146,31 +196,11 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
     <div>
       <p className="max-w-3xl whitespace-pre-line text-[16px] leading-relaxed">{m.content}</p>
 
-      {plan && (
-        <div className="mt-5 grid gap-5 lg:grid-cols-2">
-          <div>
-            <h3 className="font-display text-xl text-wood">{r!.itinerary!.title}</h3>
-            <div className="mt-3"><ItineraryTimeline plan={plan} origin={location} /></div>
-          </div>
-          <div>
-            <SpotMap route className="h-[300px] lg:h-full lg:min-h-[320px]" user={location} pins={stops.map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, label: s.name, note: s.area, numbered: true }))} />
-          </div>
-          <div className="flex flex-wrap gap-3 lg:col-span-2">
-            <a href={mapsRouteUrl(stops, location ?? undefined)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center rounded-full border border-wood/20 px-6 text-sm font-semibold text-wood hover:border-brick hover:text-brick">Open full route in Google Maps ↗</a>
-          </div>
-        </div>
-      )}
-
-      {!plan && spots.length > 0 && (
+      {spots.length > 0 && (
         <div className="mt-5">
-          <div className={`grid gap-4 ${spots.length === 1 ? "max-w-sm" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+          <div className={`grid gap-4 ${spots.length === 1 ? "max-w-sm" : "sm:grid-cols-2"}`}>
             {spots.map((s) => <SpotCard key={s.id} spot={s} from={location} compact />)}
           </div>
-          {spots.length > 0 && (
-            <div className="mt-4">
-              <SpotMap className="h-[260px]" user={location} pins={spots.map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, label: s.name, note: s.area }))} />
-            </div>
-          )}
         </div>
       )}
 
@@ -178,10 +208,18 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
         <div className="mt-5 grid gap-4 sm:grid-cols-2">{fests.map((f) => <FestivalMini key={f.id} f={f} />)}</div>
       )}
 
-      {foodAt && last && (
-        <div className="mt-5 rounded-3xl bg-paper/60 p-4 sm:p-5">
-          <NearbyServices at={foodAt} label={foodSpot?.name ?? "you"} initial={/stay|hotel/i.test(m.content) ? "lodging" : "restaurant"} />
+      {r?.links && r.links.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {r.links.map((l) => (
+            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-brick px-4 text-[13px] font-semibold text-cream transition hover:bg-brick-deep">
+              <MapPin className="h-3.5 w-3.5" aria-hidden /> {l.label}
+            </a>
+          ))}
         </div>
+      )}
+
+      {foodAt && last && (
+        <NearbyEats at={foodAt} label={foodSpot?.name ?? "you"} stay={/stay|hotel|accommodation|lodging/i.test(m.content)} />
       )}
 
       {last && r && r.followUps.length > 0 && (
@@ -193,6 +231,35 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Only for food / stay questions: the five nearest places (OpenStreetMap list) and a link to the Food page. */
+function NearbyEats({ at, label, stay }: { at: { lat: number; lng: number }; label: string; stay: boolean }) {
+  if (stay) {
+    return (
+      <a href={mapsSearchUrl(`hotels near ${label}`, at)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-[46px] items-center rounded-full bg-brick px-6 text-sm font-semibold text-cream hover:bg-brick-deep">
+        Search places to stay near {label} in Google Maps ↗
+      </a>
+    );
+  }
+  const list = foodNear(at, "all").slice(0, 5);
+  return (
+    <div className="mt-5 rounded-3xl bg-paper/60 p-4">
+      <p className="text-xs font-semibold uppercase tracking-widest text-wood/55">Nearest to {label}</p>
+      <ul className="mt-3 divide-y divide-wood/10">
+        {list.map(({ p, km }) => (
+          <li key={p.id} className="flex items-center justify-between gap-3 py-2">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-wood">{p.name}</p>
+              <p className="text-xs text-wood/55">{formatKm(km)}</p>
+            </div>
+            <a href={mapsDirectionsUrl(p)} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[13px] font-semibold text-brick hover:text-brick-deep">Directions ↗</a>
+          </li>
+        ))}
+      </ul>
+      <Link href="/food" className="mt-3 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">See all on the Food page →</Link>
     </div>
   );
 }

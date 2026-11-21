@@ -83,6 +83,17 @@ export const en = {
 
   },
 
+  nudge: {
+    story: "Want to know more about this place?",
+    thenNow: "Curious how this place has changed?",
+    facts: "Which of these is documented, and which is belief?",
+    explore: "Ask about the carving and design you can see",
+    food: "Find restaurants near this heritage site",
+    foodPage: "Not sure what to try? Ask about Newari offerings",
+    festival: "Curious how the festival is celebrated?",
+    dismiss: "Dismiss suggestion",
+  },
+
   home: {
     hero: {
       eyebrow: "Balaju, Kathmandu · Ward 16",
@@ -145,6 +156,32 @@ export const en = {
       ask: "Ask the guide",
     },
 
+    guide: {
+      label: "Ask about Ward 16 Heritage",
+      p1: "How can I reach 22 Dhara?",
+      p2: "Where can I eat near Pyatho Ajima?",
+      p3: "What festivals are happening nearby?",
+      c1: "Tell me about Pyatho Ajima",
+      c2: "How can I reach 22 Dhara?",
+      ask: "Ask",
+    },
+    stories: {
+      title: "Stories from our community",
+      all: "All stories",
+      shareTitle: "Share yours",
+      shareSub: "Add a memory",
+      shared: "shared by the community",
+    },
+    cards: {
+      heading: "Where would you like to begin?",
+      foodTitle: "Foods & Restaurants",
+      foodSub: "Where to eat near the heritage places, with maps and directions.",
+      heritageTitle: "Heritage Sites",
+      heritageSub: "The heritage places of Ward 16, Balaju, with their stories, photographs and maps.",
+      festivalTitle: "Festivals & Events",
+      festivalSub: "Local festivals, recorded dates and venues.",
+      explore: "Explore Now",
+    },
     mapBody:
       "Both places lie inside the Balaju Baisdhara Park complex. Tap a landmark to open its page.",
     festival: {
@@ -202,7 +239,9 @@ export const en = {
       askCta: "Ask the guide about the festival",
     },
     places: {
-      intro: "Two places inside the Balaju Baisdhara Park complex. They are best understood together.",
+      intro: "The heritage places of Ward 16, Balaju. Two are documented here now; more are coming soon.",
+      comingSoon: "Coming soon",
+      comingSoonBody: "Photographs and the story of this place are on the way.",
     },
     gallery: {
       intro: "Photographs and video, shown with the care these living places deserve.",

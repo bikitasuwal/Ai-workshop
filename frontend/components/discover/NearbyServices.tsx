@@ -10,6 +10,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { FOOD_GUIDE } from "@/lib/discover/catalog";
 import { formatKm, mapsDirectionsUrl, mapsSearchUrl, type LL } from "@/lib/discover/geo";
 import type { NearbyPlace } from "@/app/api/nearby/route";
+import { Star } from "lucide-react";
 
 type Tab = "restaurant" | "cafe" | "lodging";
 const TABS: { id: Tab; label: string; search: string }[] = [
@@ -18,7 +19,7 @@ const TABS: { id: Tab; label: string; search: string }[] = [
   { id: "lodging", label: "Hotels & stays", search: "hotels" },
 ];
 
-export default function NearbyServices({ at, label, initial = "restaurant", only, fallback }: { at: LL; label: string; initial?: Tab; only?: Tab; fallback?: ReactNode }) {
+export default function NearbyServices({ at, label, initial = "restaurant", only, fallback, narrow = false }: { at: LL; label: string; initial?: Tab; only?: Tab; fallback?: ReactNode; narrow?: boolean }) {
   const [tab, setTab] = useState<Tab>(only ?? initial);
   const [state, setState] = useState<{ key: string; live: boolean; places: NearbyPlace[] } | null>(null);
   const key = `${tab}:${at.lat.toFixed(4)},${at.lng.toFixed(4)}`;
@@ -56,7 +57,7 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
         <p className="mt-5 text-sm text-wood/60">Looking nearby…</p>
       ) : state.live && state.places.length ? (
         <>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={`mt-5 grid gap-4 sm:grid-cols-2 ${narrow ? "lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-3"}`}>
             {state.places.map((p) => (
               <li key={p.id} className="flex overflow-hidden rounded-2xl border border-wood/10 bg-cream shadow-sm">
                 {p.photo && (
@@ -67,10 +68,10 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
                   <p className="truncate font-semibold text-wood">{p.name}</p>
                   <p className="truncate text-xs text-wood/55">{[p.kind, formatKm(p.km)].filter(Boolean).join(" · ")}</p>
                   <p className="mt-1 text-xs text-wood/70">
-                    {p.rating !== undefined && <>★ {p.rating.toFixed(1)}{p.ratingCount ? ` (${p.ratingCount})` : ""}</>}
+                    {p.rating !== undefined && <span className="inline-flex items-center gap-1"><Star className="h-3 w-3 fill-current text-marigold" aria-hidden />{p.rating.toFixed(1)}{p.ratingCount ? ` (${p.ratingCount})` : ""}</span>}
                     {p.priceLevel && <span className="ml-2">{p.priceLevel}</span>}
                   </p>
-                  <a href={p.mapsUrl ?? mapsDirectionsUrl(p, at)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">
+                  <a href={mapsDirectionsUrl(p)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-[13px] font-semibold text-brick hover:text-brick-deep">
                     Open in Google Maps ↗
                   </a>
                 </div>

@@ -1,16 +1,21 @@
 "use client";
 
 /**
- * The one visitor form on the site. No account needed.
- *  - "A full story"  -> after admin approval it appears on the Stories page.
- *  - "Photos only"   -> after admin approval it appears in the Gallery, in the "From visitors" album.
- * Everything is sent to POST /api/submissions as "pending" and waits for an admin.
+ * The one visitor form on the site. No account needed, and only what is really needed:
+ *   photo (optional) · the story · your name · the place · one agreement.
+ * Everything the server wants but a visitor shouldn't have to type is filled in here:
+ *   - the title is taken from the first sentence of the story,
+ *   - the name is shown unless "keep my name private" is ticked,
+ *   - the single agreement also covers the right to share the photos.
+ * "Share a story" (default) appears on the Stories page after admin approval; "?type=photo" is the photos-only
+ * variant, which appears in the Gallery ("From visitors"). Everything is sent to POST /api/submissions as "pending".
  */
 
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { shrinkImage, type Attribution, type PlaceId, type SubmissionType } from "@/lib/submissions";
+import { shrinkImage, type PlaceId, type SubmissionType } from "@/lib/submissions";
+import { Camera, Check, X } from "lucide-react";
 
 interface ContributionFormProps {
   initialLocation?: PlaceId;
@@ -20,59 +25,50 @@ interface ContributionFormProps {
 const MAX_PHOTOS: Record<SubmissionType, number> = { story: 3, photo: 5 };
 const MAX_BYTES = 6 * 1024 * 1024;
 const VALID = ["image/jpeg", "image/png", "image/webp"];
+const MIN_STORY = 50;
 
 const input =
-  "w-full rounded-xl border border-wood/20 bg-cream px-3.5 py-2.5 text-sm text-wood focus:border-marigold focus:outline-none";
-const label = "block text-xs font-semibold text-wood mb-1";
-const legend = "font-display text-xl font-bold text-brick border-b border-wood/15 pb-2 w-full";
+  "w-full rounded-xl border border-wood/20 bg-cream px-3.5 py-3 text-[15px] text-wood focus:border-marigold focus:outline-none";
+const label = "mb-1.5 block text-xs font-semibold text-wood";
 
 type Picked = { file: File; url: string };
+
+/** A short title from the story itself: its first sentence (cut at a word), never fewer than 5 characters. */
+function titleFrom(body: string) {
+  const text = body.trim().replace(/\s+/g, " ");
+  let t = text.split(/[.!?।\n]/)[0].trim();
+  if (t.length < 5) t = text;
+  if (t.length > 80) t = t.slice(0, 80).replace(/\s+\S*$/, "") + "…";
+  return t;
+}
 
 export default function ContributionForm({ initialLocation = "22-dhara", initialType = "story" }: ContributionFormProps) {
   const { isNepali } = useLanguage();
   const tr = (en: string, ne: string) => (isNepali ? ne : en);
 
-  const [type, setType] = useState<SubmissionType>(initialType);
+  const type = initialType;
+  const isStory = type === "story";
+  const maxPhotos = MAX_PHOTOS[type];
+
   const [place, setPlace] = useState<PlaceId>(initialLocation);
-  const [form, setForm] = useState({
-    name: "",
-    role: "",
-    email: "",
-    age: "",
-    attribution: "real_name" as Attribution,
-    title: "",
-    era: "",
-    body: "",
-    website: "", // honeypot: real visitors never see this
-    ownsPhotos: false,
-    consent: false,
-  });
+  const [form, setForm] = useState({ name: "", body: "", private: false, consent: false, website: "" /* honeypot */ });
   const [picked, setPicked] = useState<Picked[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<SubmissionType | null>(null);
+  const [done, setDone] = useState(false);
+  const [over, setOver] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const isStory = type === "story";
-  const maxPhotos = MAX_PHOTOS[type];
-
-  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const change = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type: t } = e.target;
     const v = t === "checkbox" ? (e.target as HTMLInputElement).checked : value;
     setForm((f) => ({ ...f, [name]: v }));
     if (errors[name]) setErrors((p) => ({ ...p, [name]: "" }));
   };
 
-  const chooseType = (next: SubmissionType) => {
-    setType(next);
-    setPicked((p) => p.slice(0, MAX_PHOTOS[next]));
-    setErrors({});
-  };
-
-  const addFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    e.target.value = "";
+  const addFiles = (list: FileList | File[] | null) => {
+    const files = Array.from(list ?? []);
     let problem = "";
     const ok: Picked[] = [];
     for (const f of files) {
@@ -94,16 +90,10 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
 
   const validate = () => {
     const e: Record<string, string> = {};
+    if (isStory && form.body.trim().length < MIN_STORY) e.body = tr(`Please write a little more (at least ${MIN_STORY} characters).`, `कृपया अलि बढी लेख्नुहोस् (कम्तिमा ${MIN_STORY} अक्षर)।`);
+    if (!isStory && !picked.length) e.photos = tr("Add at least one photo.", "कम्तिमा एउटा तस्बिर थप्नुहोस्।");
     if (form.name.trim().length < 2) e.name = tr("Please enter your name.", "कृपया आफ्नो नाम लेख्नुहोस्।");
-    if (isStory) {
-      if (form.title.trim().length < 5) e.title = tr("Title must be at least 5 characters.", "शीर्षक कम्तिमा ५ अक्षरको हुनुपर्छ।");
-      if (form.body.trim().length < 50) e.body = tr("Story text must be at least 50 characters.", "कथा कम्तिमा ५० अक्षरको हुनुपर्छ।");
-    } else if (!picked.length) {
-      e.photos = tr("Add at least one photo.", "कम्तिमा एउटा तस्बिर थप्नुहोस्।");
-    }
-    if (picked.length && !form.ownsPhotos)
-      e.ownsPhotos = tr("Please confirm you own the photos or have permission.", "कृपया तस्बिरको स्वामित्व वा अनुमति स्वीकार गर्नुहोस्।");
-    if (!form.consent) e.consent = tr("Consent is required.", "सहमति अनिवार्य छ।");
+    if (!form.consent) e.consent = tr("Please tick to agree.", "कृपया सहमति जनाउन टिक गर्नुहोस्।");
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -112,12 +102,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
     ev.preventDefault();
     setServerError("");
     if (!validate()) {
-      // The messages sit next to their fields, which can be far above the Send button, so bring the first one into view.
-      setServerError(tr("Please fix the highlighted fields above.", "कृपया माथि देखाइएका खाली वा गलत ठाउँ सच्याउनुहोस्।"));
-      setTimeout(() => {
-        const first = formRef.current?.querySelector("p.text-vermilion:not([role=alert])");
-        first?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 50);
+      setTimeout(() => formRef.current?.querySelector("p.text-vermilion:not([role=alert])")?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
       return;
     }
     setBusy(true);
@@ -126,18 +111,12 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
       fd.set("type", type);
       fd.set("place", place);
       fd.set("name", form.name);
-      fd.set("role", form.role);
-      fd.set("email", form.email);
-      fd.set("age", form.age);
-      fd.set("attribution", form.attribution);
+      fd.set("attribution", form.private ? "anonymous" : "real_name");
       fd.set("body", form.body);
       fd.set("website", form.website);
       fd.set("consent", String(form.consent));
-      fd.set("ownsPhotos", String(form.ownsPhotos));
-      if (isStory) {
-        fd.set("title", form.title);
-        fd.set("era", form.era);
-      }
+      fd.set("ownsPhotos", String(form.consent)); // the one agreement also covers the photographs
+      if (isStory) fd.set("title", titleFrom(form.body));
       const shrunk = await Promise.all(picked.map((p) => shrinkImage(p.file)));
       shrunk.forEach((f) => fd.append("photos", f));
 
@@ -147,7 +126,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
         setServerError(data.error ?? tr("Could not send. Please try again.", "पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।"));
         return;
       }
-      setDone(type);
+      setDone(true);
     } catch {
       setServerError(tr("No connection. Please try again.", "इन्टरनेट जडान छैन। फेरि प्रयास गर्नुहोस्।"));
     } finally {
@@ -158,37 +137,29 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
   function reset() {
     picked.forEach((p) => URL.revokeObjectURL(p.url));
     setPicked([]);
-    setForm((f) => ({ ...f, title: "", body: "", era: "", website: "", ownsPhotos: false, consent: false }));
+    setForm((f) => ({ ...f, body: "", website: "", consent: false }));
     setErrors({});
-    setDone(null);
+    setDone(false);
   }
 
   if (done) {
     return (
       <div className="wood-frame space-y-5 rounded-3xl bg-paper p-8 text-center text-wood shadow-xl sm:p-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-marigold bg-marigold/30 text-3xl">✓</div>
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-marigold bg-marigold/30 text-wood"><Check className="h-8 w-8" /></div>
         <div className="space-y-2">
-          <h3 className="font-display text-2xl font-bold text-brick sm:text-3xl">
-            {tr("Thank you! धन्यवाद", "धन्यवाद! Thank you")}
-          </h3>
+          <h3 className="font-display text-2xl font-bold text-brick sm:text-3xl">{tr("Thank you! धन्यवाद", "धन्यवाद! Thank you")}</h3>
           <p className="mx-auto max-w-lg text-sm leading-relaxed text-wood/80">
-            {done === "story"
-              ? tr(
-                  "Your story has been sent. An admin will read it first. After approval it will appear on the Stories page.",
-                  "तपाईंको कथा पठाइयो। एडमिनले पहिले पढ्नेछन्। स्वीकृत भएपछि यो कथा पृष्ठमा देखिनेछ।",
-                )
-              : tr(
-                  "Your photos have been sent. An admin will check them first. After approval they will appear in the Gallery, in the \"From visitors\" album.",
-                  "तपाईंका तस्बिर पठाइयो। एडमिनले पहिले हेर्नेछन्। स्वीकृत भएपछि ती ग्यालरीको \"आगन्तुकबाट\" एल्बममा देखिनेछन्।",
-                )}
+            {isStory
+              ? tr("Your story has been sent. An admin will read it first; after approval it will appear on the Stories page.", "तपाईंको कथा पठाइयो। एडमिनले पहिले पढ्नेछन्; स्वीकृत भएपछि यो कथा पृष्ठमा देखिनेछ।")
+              : tr("Your photos have been sent. An admin will check them first; after approval they will appear in the Gallery, in the \"From visitors\" album.", "तपाईंका तस्बिर पठाइयो। एडमिनले पहिले हेर्नेछन्; स्वीकृत भएपछि ती ग्यालरीको \"आगन्तुकबाट\" एल्बममा देखिनेछन्।")}
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link href={done === "story" ? "/stories" : "/gallery"} className="inline-flex min-h-[46px] items-center rounded-full bg-marigold px-6 font-semibold text-wood shadow-md hover:brightness-105 active:scale-95">
-            {done === "story" ? tr("Browse stories", "कथाहरू हेर्नुहोस्") : tr("Open the gallery", "ग्यालरी हेर्नुहोस्")}
+          <Link href={isStory ? "/stories" : "/gallery"} className="inline-flex min-h-[46px] items-center rounded-full bg-marigold px-6 font-semibold text-wood shadow-md hover:brightness-105 active:scale-95">
+            {isStory ? tr("Browse stories", "कथाहरू हेर्नुहोस्") : tr("Open the gallery", "ग्यालरी हेर्नुहोस्")}
           </Link>
           <button type="button" onClick={reset} className="inline-flex min-h-[46px] items-center rounded-full border-2 border-wood/20 bg-cream px-6 font-semibold text-wood hover:bg-wood/5 active:scale-95">
-            {tr("Share something else", "अर्को साझा गर्नुहोस्")}
+            {tr("Share another", "अर्को साझा गर्नुहोस्")}
           </button>
         </div>
       </div>
@@ -196,210 +167,108 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
   }
 
   const placeOptions: [PlaceId, string][] = [
-    ["22-dhara", tr("22 Dhara (Balaju Baisdhara)", "२२ धारा (बालाजु बाइसधारा)")],
+    ["22-dhara", tr("22 Dhara", "२२ धारा")],
     ["pyatho-ajima", tr("Pyatho Ajima", "प्याठो अजिमा")],
-    ["ward-16", tr("Ward 16 (general living heritage)", "बालाजु वडा १६ (समग्र सम्पदा)")],
+    ["ward-16", tr("Ward 16 in general", "वडा १६ समग्र")],
   ];
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="wood-frame space-y-8 rounded-3xl bg-paper p-6 text-wood shadow-xl sm:p-10">
+    <form ref={formRef} onSubmit={submit} noValidate className="wood-frame space-y-6 rounded-3xl bg-paper p-5 text-wood shadow-xl sm:p-8">
       {/* Honeypot: hidden from people, filled in by bots */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label>
-          Website
-          <input name="website" value={form.website} onChange={change} tabIndex={-1} autoComplete="off" />
-        </label>
+        <label>Website<input name="website" value={form.website} onChange={change} tabIndex={-1} autoComplete="off" /></label>
       </div>
 
-      {/* 1. What are you sharing */}
-      <fieldset className="space-y-4">
-        <legend className={legend}>{tr("1. What are you sharing?", "१. तपाईं के साझा गर्दै हुनुहुन्छ?")}</legend>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className={label} htmlFor="type">{tr("I want to share", "म साझा गर्न चाहन्छु")} *</label>
-            <select id="type" value={type} onChange={(e) => chooseType(e.target.value as SubmissionType)} className={input}>
-              <option value="story">{tr("A full story or memory", "पूरा कथा वा सम्झना")}</option>
-              <option value="photo">{tr("Photos only", "तस्बिर मात्र")}</option>
-            </select>
-            <p className="mt-1 text-[11px] text-wood/60">
-              {isStory
-                ? tr("After admin approval it appears on the Stories page.", "एडमिनले स्वीकृत गरेपछि कथा पृष्ठमा देखिन्छ।")
-                : tr("After admin approval it appears in the Gallery, in the \"From visitors\" album.", "एडमिनले स्वीकृत गरेपछि ग्यालरीको \"आगन्तुकबाट\" एल्बममा देखिन्छ।")}
-            </p>
-          </div>
-          <div>
-            <label className={label} htmlFor="place">{tr("About which place?", "कुन स्थानबारे?")} *</label>
-            <select id="place" value={place} onChange={(e) => setPlace(e.target.value as PlaceId)} className={input}>
-              {placeOptions.map(([v, l]) => (
-                <option key={v} value={v}>{l}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-      </fieldset>
-
-      {/* 2. About you */}
-      <fieldset className="space-y-4">
-        <legend className={legend}>{tr("2. About you", "२. तपाईंको परिचय")}</legend>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className={label} htmlFor="name">{tr("Your name", "तपाईंको नाम")} *</label>
-            <input id="name" name="name" value={form.name} onChange={change} maxLength={60} className={input}
-              placeholder={tr("e.g. Ram Krishna Manandhar", "उदा: रामकृष्ण मानन्धर")} />
-            {errors.name && <p className="mt-1 text-xs text-vermilion">{errors.name}</p>}
-          </div>
-          <div>
-            <label className={label} htmlFor="attribution">{tr("How should we show your name?", "तपाईंको नाम कसरी देखाउने?")}</label>
-            <select id="attribution" name="attribution" value={form.attribution} onChange={change} className={input}>
-              <option value="real_name">{tr("Show my name", "मेरो नाम देखाउने")}</option>
-              <option value="anonymous">{tr("Anonymous (Resident)", "गोप्य (स्थानीय बासिन्दा)")}</option>
-              <option value="representative">{tr("On behalf of an elder relative", "अग्रजको तर्फबाट")}</option>
-            </select>
-          </div>
-        </div>
-        {isStory && (
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div>
-              <label className={label} htmlFor="role">{tr("Connection to the place", "स्थानसँगको सम्बन्ध")}</label>
-              <input id="role" name="role" value={form.role} onChange={change} maxLength={100} className={input}
-                placeholder={tr("e.g. Lifelong resident", "उदा: स्थानीय ज्येष्ठ नागरिक")} />
-            </div>
-            <div>
-              <label className={label} htmlFor="age">{tr("Age or era", "उमेर / कालखण्ड")}</label>
-              <input id="age" name="age" value={form.age} onChange={change} maxLength={40} className={input}
-                placeholder={tr("e.g. 72 or 1970s", "उदा: ७२")} />
-            </div>
-            <div>
-              <label className={label} htmlFor="email">{tr("Email (optional, never shown)", "इमेल (ऐच्छिक, देखाइँदैन)")}</label>
-              <input id="email" type="email" name="email" value={form.email} onChange={change} className={input} placeholder="name@example.com" />
-            </div>
-          </div>
+      {/* photo */}
+      <div>
+        <p className={label}>
+          {isStory ? tr("A photograph (optional)", "तस्बिर (ऐच्छिक)") : tr("Your photos", "तपाईंका तस्बिर")}
+          {!isStory && " *"}
+        </p>
+        {picked.length < maxPhotos && (
+          <label
+            onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => { e.preventDefault(); setOver(false); addFiles(e.dataTransfer.files); }}
+            className={`flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-dashed px-4 py-7 text-center transition ${over ? "border-marigold bg-marigold/15" : "border-wood/25 bg-cream/60 hover:border-marigold hover:bg-cream"}`}
+          >
+            <Camera className="h-7 w-7 text-brick" aria-hidden />
+            <span className="text-sm font-semibold">{tr("Tap to add a photo, or drop it here", "तस्बिर थप्न थिच्नुहोस् वा यहाँ छोड्नुहोस्")}</span>
+            <span className="text-[11px] text-wood/60">{tr(`JPEG, PNG or WebP · up to ${maxPhotos} · location data is removed`, `JPEG, PNG वा WebP · बढीमा ${maxPhotos} · स्थान जानकारी हटाइन्छ`)}</span>
+            <input type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" aria-label={tr("Add photos", "तस्बिर थप्नुहोस्")}
+              onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+          </label>
         )}
-        {!isStory && (
-          <div>
-            <label className={label} htmlFor="email">{tr("Email (optional, never shown)", "इमेल (ऐच्छिक, देखाइँदैन)")}</label>
-            <input id="email" type="email" name="email" value={form.email} onChange={change} className={input} placeholder="name@example.com" />
-          </div>
-        )}
-      </fieldset>
-
-      {/* 3. Story details (stories only) */}
-      {isStory && (
-        <fieldset className="space-y-4">
-          <legend className={legend}>{tr("3. Your story", "३. तपाईंको कथा")}</legend>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label className={label} htmlFor="title">{tr("Story title", "कथाको शीर्षक")} *</label>
-              <input id="title" name="title" value={form.title} onChange={change} maxLength={120} className={input}
-                placeholder={tr("e.g. The Vanishing Waters of Balaju", "उदा: बिलाउँदै गएको मूलका सम्झनाहरू")} />
-              {errors.title && <p className="mt-1 text-xs text-vermilion">{errors.title}</p>}
-            </div>
-            <div>
-              <label className={label} htmlFor="era">{tr("Approximate era", "समय / दशक")}</label>
-              <input id="era" name="era" value={form.era} onChange={change} maxLength={60} className={input}
-                placeholder={tr("e.g. 1970s - 1980s", "उदा: विसं २०३०-२०४० को दशक")} />
-            </div>
-          </div>
-          <div>
-            <label className={label} htmlFor="body">{tr("Your recollection or spoken testimony", "तपाईंको अनुभव वा अग्रजको भनाइ")} *</label>
-            <textarea id="body" name="body" rows={7} value={form.body} onChange={change} maxLength={8000}
-              placeholder={tr(
-                "Describe your memory, an elder's recollection, the festival atmosphere, or how the place has changed (at least 50 characters)…",
-                "विगतका चाडपर्व, ढुङ्गेधाराको पानी, अजिमाको पूजा वा टोलको फेरिँदो परिवेशबारे लेख्नुहोस् (कम्तिमा ५० अक्षर)…",
-              )}
-              className="w-full rounded-2xl border border-wood/20 bg-cream p-4 text-sm leading-relaxed text-wood focus:border-marigold focus:outline-none" />
-            <div className="mt-1 flex justify-between text-xs text-wood/60">
-              <span>{tr("Minimum 50 characters", "कम्तिमा ५० अक्षर")}</span>
-              <span>{form.body.length} {tr("characters", "अक्षर")}</span>
-            </div>
-            {errors.body && <p className="mt-1 text-xs text-vermilion">{errors.body}</p>}
-          </div>
-        </fieldset>
-      )}
-
-      {/* Photos */}
-      <fieldset className="space-y-4">
-        <legend className={legend}>
-          {isStory
-            ? tr("4. Photographs (optional)", "४. तस्बिर (ऐच्छिक)")
-            : tr("3. Your photos", "३. तपाईंका तस्बिर")}
-        </legend>
-        <div>
-          {picked.length < maxPhotos && (
-            <input type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={addFiles}
-              aria-label={tr("Add photos", "तस्बिर थप्नुहोस्")}
-              className="block w-full cursor-pointer text-xs text-wood file:mr-4 file:rounded-full file:border-0 file:bg-marigold file:px-4 file:py-2 file:text-xs file:font-semibold file:text-wood hover:file:brightness-105" />
-          )}
-          <p className="mt-1 text-[11px] text-wood/60">
-            {tr(`JPEG, PNG or WebP · up to ${maxPhotos} photos · location data is removed automatically.`, `JPEG, PNG वा WebP · बढीमा ${maxPhotos} तस्बिर · स्थान जानकारी स्वतः हटाइन्छ।`)}
-          </p>
-          {errors.photos && <p className="mt-1 text-xs text-vermilion">{errors.photos}</p>}
-        </div>
-
         {picked.length > 0 && (
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-5">
             {picked.map((p, i) => (
               <div key={p.url} className="relative aspect-square overflow-hidden rounded-xl border border-wood/20">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={p.url} alt={tr("Selected photo", "छानिएको तस्बिर")} className="h-full w-full object-cover" />
-                <button type="button" onClick={() => removePhoto(i)} aria-label={tr("Remove photo", "तस्बिर हटाउनुहोस्")}
-                  className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-wood/80 text-xs text-cream hover:bg-wood">✕</button>
+                <button type="button" onClick={() => removePhoto(i)} aria-label={tr("Remove photo", "तस्बिर हटाउनुहोस्")} className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-wood/80 text-cream hover:bg-wood"><X className="h-3.5 w-3.5" /></button>
               </div>
             ))}
           </div>
         )}
+        {errors.photos && <p className="mt-1 text-xs text-vermilion">{errors.photos}</p>}
+      </div>
 
-        {!isStory && (
-          <div>
-            <label className={label} htmlFor="body">{tr("Caption (optional)", "क्याप्सन (ऐच्छिक)")}</label>
-            <input id="body" name="body" value={form.body} onChange={change} maxLength={300} className={input}
-              placeholder={tr("e.g. Balaju festival, circa 1978", "उदा: बाइसधारा मेला, विसं २०३५")} />
-          </div>
+      {/* the story (or a caption for photos-only) */}
+      <div>
+        <label className={label} htmlFor="body">
+          {isStory ? tr("Your story or memory", "तपाईंको कथा वा सम्झना") : tr("Caption (optional)", "क्याप्सन (ऐच्छिक)")}
+          {isStory && " *"}
+        </label>
+        {isStory ? (
+          <>
+            <textarea id="body" name="body" rows={6} value={form.body} onChange={change} maxLength={8000}
+              placeholder={tr("What do you remember? A festival, the water, a ritual, how the place has changed…", "तपाईंलाई के याद छ? कुनै चाडपर्व, पानी, पूजा वा स्थान कसरी फेरियो…")}
+              className="w-full rounded-2xl border border-wood/20 bg-cream p-4 text-[15px] leading-relaxed text-wood focus:border-marigold focus:outline-none" />
+            <p className={`mt-1 text-right text-[11px] ${form.body.trim().length >= MIN_STORY ? "text-wood/50" : "text-wood/60"}`}>{form.body.trim().length} / {MIN_STORY}+</p>
+          </>
+        ) : (
+          <input id="body" name="body" value={form.body} onChange={change} maxLength={300} className={input} placeholder={tr("e.g. Baisdhara fair, around 1978", "उदा: बाइसधारा मेला, विसं २०३५")} />
         )}
+        {errors.body && <p className="mt-1 text-xs text-vermilion">{errors.body}</p>}
+      </div>
 
-        {picked.length > 0 && (
-          <div>
-            <label className="flex cursor-pointer items-start gap-2 text-xs text-wood">
-              <input type="checkbox" name="ownsPhotos" checked={form.ownsPhotos} onChange={change} className="mt-0.5 accent-brick" />
-              <span>
-                {tr(
-                  "I own these photographs or have permission from my family or community to share them. They show no identifiable worshippers or children without consent, and no restricted rituals.",
-                  "यी तस्बिर मेरा वा मेरो परिवारका हुन् वा साझा गर्ने अनुमति छ। सहमति बिना चिनिने भक्तजन वा बालबालिका र वर्जित अनुष्ठान छैनन्।",
-                )} *
-              </span>
-            </label>
-            {errors.ownsPhotos && <p className="mt-1 text-xs text-vermilion">{errors.ownsPhotos}</p>}
-          </div>
-        )}
-      </fieldset>
-
-      {/* Consent */}
-      <fieldset className="space-y-4">
-        <legend className={legend}>{tr("Consent", "सहमति")}</legend>
-        <div className="rounded-2xl border border-wood/15 bg-cream/70 p-4">
-          <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-wood">
-            <input type="checkbox" name="consent" checked={form.consent} onChange={change} className="mt-0.5 accent-brick" />
-            <span>
-              {tr(
-                "I understand that an admin will review my submission before anything is published, and that once approved it will be shown publicly in the Balaju Living Heritage archive for cultural, educational and non-commercial purposes.",
-                "म बुझ्छु कि प्रकाशन अघि एडमिनले मेरो योगदान जाँच गर्नेछन्, र स्वीकृत भएपछि यो बालाजु जीवित सम्पदा अभिलेखमा गैर-व्यावसायिक, शैक्षिक तथा सांस्कृतिक प्रयोजनका लागि सार्वजनिक रूपमा देखाइनेछ।",
-              )} *
-            </span>
-          </label>
-          {errors.consent && <p className="mt-1 pl-6 text-xs text-vermilion">{errors.consent}</p>}
+      {/* name + place */}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label className={label} htmlFor="name">{tr("Your name", "तपाईंको नाम")} *</label>
+          <input id="name" name="name" value={form.name} onChange={change} maxLength={60} autoComplete="name" className={input} placeholder={tr("e.g. Sita Shrestha", "उदा: सीता श्रेष्ठ")} />
+          {errors.name && <p className="mt-1 text-xs text-vermilion">{errors.name}</p>}
         </div>
-      </fieldset>
+        <div>
+          <label className={label} htmlFor="place">{tr("About which place?", "कुन स्थानबारे?")}</label>
+          <select id="place" value={place} onChange={(e) => setPlace(e.target.value as PlaceId)} className={input}>
+            {placeOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+      </div>
 
-      {serverError && (
-        <p role="alert" className="rounded-xl bg-vermilion/10 px-4 py-3 text-sm font-semibold text-brick-deep">{serverError}</p>
-      )}
+      <div className="space-y-3 rounded-2xl border border-wood/15 bg-cream/70 p-4 text-xs leading-relaxed">
+        <label className="flex cursor-pointer items-center gap-3 text-wood">
+          <input type="checkbox" name="private" checked={form.private} onChange={change} className="accent-brick" />
+          <span>{tr("Keep my name private (show as “Anonymous Resident”)", "मेरो नाम गोप्य राख्नुहोस् (“स्थानीय बासिन्दा” देखाउनुहोस्)")}</span>
+        </label>
+        <label className="flex cursor-pointer items-start gap-3 text-wood">
+          <input type="checkbox" name="consent" checked={form.consent} onChange={change} className="mt-0.5 accent-brick" />
+          <span>
+            {tr(
+              "I agree that an admin will review this before it is published, and that it will then be shown publicly in the Balaju Living Heritage archive. Any photos are mine or I have permission to share them.",
+              "म सहमत छु कि प्रकाशन अघि एडमिनले जाँच्नेछन् र त्यसपछि यो बालाजु जीवित सम्पदा अभिलेखमा सार्वजनिक रूपमा देखाइनेछ। तस्बिरहरू मेरा हुन् वा साझा गर्ने अनुमति छ।",
+            )} *
+          </span>
+        </label>
+        {errors.consent && <p className="pl-7 text-xs text-vermilion">{errors.consent}</p>}
+      </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <Link href={isStory ? "/stories" : "/gallery"} className="text-xs font-semibold text-wood/75 underline hover:text-wood">
-          {tr("← Back", "← फर्कनुहोस्")}
-        </Link>
-        <button type="submit" disabled={busy}
-          className="inline-flex min-h-[48px] items-center rounded-full bg-brick px-8 font-semibold text-cream shadow-md transition-all hover:bg-brick-deep active:scale-95 disabled:opacity-50">
+      {serverError && <p role="alert" className="rounded-xl bg-vermilion/10 px-4 py-3 text-sm font-semibold text-brick-deep">{serverError}</p>}
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <Link href={isStory ? "/stories" : "/gallery"} className="text-xs font-semibold text-wood/75 underline hover:text-wood">{tr("← Back", "← फर्कनुहोस्")}</Link>
+        <button type="submit" disabled={busy} className="inline-flex min-h-[48px] items-center rounded-full bg-brick px-8 font-semibold text-cream shadow-md transition-all hover:bg-brick-deep active:scale-95 disabled:opacity-50">
           {busy ? tr("Sending…", "पठाउँदै…") : tr("Send for review", "समीक्षाका लागि पठाउनुहोस्")}
         </button>
       </div>

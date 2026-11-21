@@ -49,7 +49,7 @@ export function festivalCards(now?: Date): FestivalCard[] {
     description: f.description.en,
     category: f.category,
     image: IMAGES[f.category],
-    href: f.link ?? "/festival",
+    href: f.link ? `${f.link}#festivals` : "/dhara#festivals",
     spot: spotById(f.category === "ajima" ? "ajima" : "dhara"),
     status: statusOf(f, now),
     major: f.isMajor,

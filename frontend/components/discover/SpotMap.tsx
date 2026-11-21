@@ -9,9 +9,18 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type * as LeafletNS from "leaflet";
+import { ICON_MARKUP } from "@/components/ui/Icons";
 import { mapsDirectionsUrl, type LL } from "@/lib/discover/geo";
 
-export type MapPin = LL & { id: string; label: string; note?: string; color?: string; numbered?: boolean };
+export type MapPin = LL & {
+  id: string; label: string; note?: string; color?: string; numbered?: boolean;
+  /** text or emoji drawn inside the pin (overrides the number) */
+  glyph?: string;
+  /** built-in icon drawn inside the pin (overrides glyph and number) */
+  icon?: "food" | "star";
+  /** popup link; defaults to Google Maps directions */
+  href?: string; hrefLabel?: string;
+};
 
 const loadLeaflet = async () => {
   const mod = await import("leaflet");
@@ -62,7 +71,8 @@ export default function SpotMap({
         const el = document.createElement("div");
         el.className = "spot-pin";
         el.style.cssText = `--c:${p.color ?? "#8b2e1f"};${on ? "transform:scale(1.2);" : ""}`;
-        el.textContent = p.numbered ? String(i + 1) : "";
+        if (p.icon) el.innerHTML = ICON_MARKUP[p.icon];
+        else el.textContent = p.glyph ?? (p.numbered ? String(i + 1) : "");
         const icon = L.divIcon({ html: el, className: "spot-pin-wrap", iconSize: [34, 34], iconAnchor: [17, 17] });
         const m = L.marker([p.lat, p.lng], { icon, title: p.label, keyboard: true }).addTo(map!);
 
@@ -77,10 +87,10 @@ export default function SpotMap({
           pop.appendChild(n);
         }
         const a = document.createElement("a");
-        a.href = mapsDirectionsUrl(p, user ?? undefined);
+        a.href = p.href ?? mapsDirectionsUrl(p, user ?? undefined);
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = "Directions in Google Maps →";
+        a.textContent = p.hrefLabel ?? "Directions in Google Maps →";
         a.style.cssText = "display:block;margin-top:6px;color:#8b2e1f;font-weight:600";
         pop.appendChild(a);
         m.bindPopup(pop);

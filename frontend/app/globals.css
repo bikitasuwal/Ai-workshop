@@ -29,6 +29,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* no visible page scrollbar (the page still scrolls with wheel, touch and keys) */
+  scrollbar-width: none;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -170,3 +172,23 @@ body::before {
   width: 18px; height: 18px; border-radius: 50%; background: #2563eb; border: 3px solid #fff;
   box-shadow: 0 0 0 6px rgb(37 99 235 / 0.25);
 }
+
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+/* ---------- Immersive heritage pages ---------- */
+/* numbered hotspot on the 360 explorer */
+.pano-hs {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--brick); color: var(--cream); font-weight: 700; font-size: 13px;
+  border: 2px solid var(--marigold); box-shadow: 0 4px 14px rgb(0 0 0 / 0.5); cursor: pointer;
+  animation: hs-pulse 2.4s ease-out infinite;
+}
+@keyframes hs-pulse {
+  0% { box-shadow: 0 4px 14px rgb(0 0 0 / 0.5), 0 0 0 0 rgb(232 163 23 / 0.55); }
+  70% { box-shadow: 0 4px 14px rgb(0 0 0 / 0.5), 0 0 0 16px rgb(232 163 23 / 0); }
+  100% { box-shadow: 0 4px 14px rgb(0 0 0 / 0.5), 0 0 0 0 rgb(232 163 23 / 0); }
+}
+/* video seek / volume sliders */
+.video-range { -webkit-appearance: none; appearance: none; background: linear-gradient(to right, var(--marigold) var(--p, 0%), rgb(250 243 227 / 0.25) var(--p, 0%)); border-radius: 999px; outline: none; }
+.video-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }
+.video-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }

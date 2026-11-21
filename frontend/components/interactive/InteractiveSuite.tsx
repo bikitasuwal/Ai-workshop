@@ -6,6 +6,7 @@ import QuizCard from "@/components/ui/QuizCard";
 import { quizFor } from "@/lib/quizzes";
 import { HeritageSiteDetail } from "@/lib/heritageDetailData";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { Lightbulb, Scale } from "lucide-react";
 
 interface InteractiveSuiteProps {
   siteData: HeritageSiteDetail;
@@ -21,12 +22,12 @@ export default function InteractiveSuite({ siteData, showComparisonNotes = true 
     {
       id: "quiz" as const,
       label: isNepali ? "सम्पदा क्विज" : "Heritage Quiz",
-      icon: "💡",
+      icon: Lightbulb,
     },
     {
       id: "comparison" as const,
       label: isNepali ? "विगत र वर्तमान" : "Then & Now",
-      icon: "⚖️",
+      icon: Scale,
     },
   ];
 
@@ -65,7 +66,7 @@ export default function InteractiveSuite({ siteData, showComparisonNotes = true 
                     : "text-wood/75 hover:bg-cream hover:text-wood"
                 }`}
               >
-                <span>{tab.icon}</span>
+                <tab.icon className="h-4 w-4" aria-hidden />
                 <span>{tab.label}</span>
               </button>
             );

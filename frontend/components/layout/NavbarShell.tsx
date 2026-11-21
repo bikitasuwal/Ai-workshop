@@ -20,7 +20,7 @@ import MobileMenu from "./MobileMenu";
 import { useUser } from "@/lib/useUser";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 import { useLanguage } from "@/i18n/LanguageContext";
-import PagodaLogo from "@/components/ui/PagodaLogo";
+import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 export type NavLink = {
@@ -31,7 +31,7 @@ export type NavLink = {
 };
 
 /** Routes whose first screen is a dark hero, so the navbar may start transparent. */
-const DARK_HERO_ROUTES = ["/", "/dhara", "/ajima", "/festival", "/quiz"];
+const DARK_HERO_ROUTES = ["/", "/dhara", "/ajima", "/quiz"];
 
 export default function NavbarShell({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
@@ -71,8 +71,9 @@ export default function NavbarShell({ links }: { links: NavLink[] }) {
           aria-label={t("nav.homeLink", "Balaju Living Heritage — go to the homepage")}
           className="group flex shrink-0 items-center gap-2.5 leading-none"
         >
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-wood/40 border border-marigold/40 shadow-inner transition-all duration-200 group-hover:border-marigold group-hover:bg-wood/60">
-            <PagodaLogo className="h-6 w-6 transition-transform duration-200 group-hover:scale-105" />
+          {/* Kathmandu Metropolitan City, Ward 16 emblem (the logo file has a white background, so it sits on a white tile) */}
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-marigold/50 bg-white p-0.5 shadow-inner transition-all duration-200 group-hover:border-marigold">
+            <Image src="/media/logo-ward16.png" alt="" width={359} height={409} priority className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105" />
           </div>
           <div className="flex flex-col">
             <span className="font-display text-xl text-marigold transition-colors duration-200 group-hover:text-cream">

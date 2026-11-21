@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { CommunityStory, ARCHIVE_CATEGORIES } from "@/lib/communityStories";
+import { CommunityStory } from "@/lib/communityStories";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 interface StoryCardProps {
@@ -16,9 +16,6 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
   const summary = isNepali ? story.summary.ne || story.summary.en : story.summary.en || story.summary.ne;
   const contributor = isNepali ? story.contributor.nameNepali || story.contributor.name : story.contributor.name;
   const locationName = isNepali ? story.heritageLocation.name.ne : story.heritageLocation.name.en;
-
-  const catObj = ARCHIVE_CATEGORIES.find((c) => c.id === story.category);
-  const categoryLabel = catObj ? (isNepali ? catObj.label.ne : catObj.label.en) : story.category;
 
   const firstPhoto = story.photographs && story.photographs.length > 0 ? story.photographs[0] : null;
 
@@ -39,20 +36,20 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
         <div className="h-1.5 w-full bg-gradient-to-r from-marigold via-brick to-teal" aria-hidden />
       )}
 
-      <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-semibold text-teal">
-          {locationName}
-          <span className="font-normal text-wood/50"> · {categoryLabel}</span>
-        </p>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs font-semibold text-teal">{locationName}</p>
 
         <h3 className="mt-2 font-display text-xl font-bold leading-snug text-brick transition-colors group-hover:text-vermilion">
           {title}
         </h3>
 
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-wood/75">{summary}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-wood/75">{summary}</p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <p className="min-w-0 truncate text-xs font-semibold text-wood">{contributor}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <p className="flex min-w-0 items-center gap-2 text-xs font-semibold text-wood">
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brick text-[10px] text-cream" aria-hidden>{contributor.trim().charAt(0).toUpperCase()}</span>
+            <span className="truncate">{contributor}</span>
+          </p>
           <button
             type="button"
             onClick={() => onReadMore?.(story)}

@@ -16,7 +16,8 @@ export async function POST(req: NextRequest) {
   const spotIds = Array.isArray(body?.context?.spotIds) ? body.context.spotIds.filter((s: unknown) => typeof s === "string").slice(0, 8) : [];
 
   try {
-    return NextResponse.json(await answer({ messages, location, context: { spotIds } }));
+    const lang = body?.lang === "ne" ? "ne" : "en";
+    return NextResponse.json(await answer({ messages, location, context: { spotIds }, lang }));
   } catch (e) {
     console.error("[assistant]", e);
     return NextResponse.json({ error: "The guide is unavailable right now." }, { status: 500 });

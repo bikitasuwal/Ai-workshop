@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Yatra_One, Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-import ChatWidget from "@/components/ChatWidget";
+import ChatProvider from "@/components/chat/ChatProvider";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -24,6 +24,14 @@ export const metadata: Metadata = {
   title: "Balaju Living Heritage | 22 Dhara & Pyatho Ajima",
   description:
     "A living archive of 22 Dhara (Baisdhara) and Pyatho Ajima in Balaju, Kathmandu: water, worship, Newar art and community.",
+  // link previews (WhatsApp, Facebook, X) use the hero photograph
+  openGraph: {
+    title: "Balaju Living Heritage | 22 Dhara & Pyatho Ajima",
+    description: "A living archive of 22 Dhara (Baisdhara) and Pyatho Ajima in Balaju, Kathmandu.",
+    images: [{ url: "/images/22-dhara/architecture-overview.jpg", alt: "Balaju Living Heritage" }],
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", images: ["/images/22-dhara/architecture-overview.jpg"] },
 };
 
 export const viewport: Viewport = {
@@ -37,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${yatra.variable} ${body.variable} ${deva.variable}`}>
       <body>
         <LanguageProvider>
+          <ChatProvider>
           {/* Accessibility: skip the navbar and land on the page content */}
           <SkipLink />
           <Navbar />
@@ -44,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          <ChatWidget />
+          </ChatProvider>
         </LanguageProvider>
       </body>
     </html>
