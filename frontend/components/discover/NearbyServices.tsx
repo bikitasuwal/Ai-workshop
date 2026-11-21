@@ -18,8 +18,8 @@ const TABS: { id: Tab; label: string; search: string }[] = [
   { id: "lodging", label: "Hotels & stays", search: "hotels" },
 ];
 
-export default function NearbyServices({ at, label, initial = "restaurant" }: { at: LL; label: string; initial?: Tab }) {
-  const [tab, setTab] = useState<Tab>(initial);
+export default function NearbyServices({ at, label, initial = "restaurant", only }: { at: LL; label: string; initial?: Tab; only?: Tab }) {
+  const [tab, setTab] = useState<Tab>(only ?? initial);
   const [state, setState] = useState<{ key: string; live: boolean; places: NearbyPlace[] } | null>(null);
   const key = `${tab}:${at.lat.toFixed(4)},${at.lng.toFixed(4)}`;
 
@@ -38,7 +38,7 @@ export default function NearbyServices({ at, label, initial = "restaurant" }: { 
 
   return (
     <div>
-      <div role="tablist" aria-label="Nearby services" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Nearby services" className={`flex flex-wrap gap-2 ${only ? "hidden" : ""}`}>
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -88,7 +88,7 @@ export default function NearbyServices({ at, label, initial = "restaurant" }: { 
           <a href={searchHref} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-brick px-5 text-sm font-semibold text-cream hover:bg-brick-deep">
             Search {current.search} near {label} ↗
           </a>
-          {tab !== "lodging" && (
+          {tab !== "lodging" && !only && (
             <>
               <p className="mt-5 text-xs font-semibold uppercase tracking-widest text-wood/55">What to look for</p>
               <ul className="mt-2 flex flex-wrap gap-2">
