@@ -6,7 +6,7 @@
  * Google Maps search. Ratings and prices only ever appear when Google supplied them.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { FOOD_GUIDE } from "@/lib/discover/catalog";
 import { formatKm, mapsDirectionsUrl, mapsSearchUrl, type LL } from "@/lib/discover/geo";
 import type { NearbyPlace } from "@/app/api/nearby/route";
@@ -18,7 +18,7 @@ const TABS: { id: Tab; label: string; search: string }[] = [
   { id: "lodging", label: "Hotels & stays", search: "hotels" },
 ];
 
-export default function NearbyServices({ at, label, initial = "restaurant", only }: { at: LL; label: string; initial?: Tab; only?: Tab }) {
+export default function NearbyServices({ at, label, initial = "restaurant", only, fallback }: { at: LL; label: string; initial?: Tab; only?: Tab; fallback?: ReactNode }) {
   const [tab, setTab] = useState<Tab>(only ?? initial);
   const [state, setState] = useState<{ key: string; live: boolean; places: NearbyPlace[] } | null>(null);
   const key = `${tab}:${at.lat.toFixed(4)},${at.lng.toFixed(4)}`;
@@ -79,6 +79,8 @@ export default function NearbyServices({ at, label, initial = "restaurant", only
           </ul>
           <p className="mt-3 text-xs text-wood/50">Results, ratings and prices from Google Places.</p>
         </>
+      ) : fallback ? (
+        <div className="mt-5">{fallback}</div>
       ) : (
         <div className="mt-5 rounded-3xl border border-dashed border-marigold/60 bg-paper/60 p-5">
           <p className="text-sm text-wood/80">
