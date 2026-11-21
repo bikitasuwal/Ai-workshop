@@ -24,7 +24,6 @@ import FestivalMini from "./FestivalMini";
 type Msg = { role: "user" | "assistant"; content: string; reply?: AssistantReply };
 
 const SUGGESTIONS = [
-  "Plan a half-day trip in Balaju",
   "Tell me about Pyatho Ajima",
   "How can I reach 22 Dhara?",
   "Where can I eat near 22 Dhara?",

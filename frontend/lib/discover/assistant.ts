@@ -63,17 +63,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
     return {
       answer: "This guide focuses on the heritage places of Ward 16, Balaju: 22 Dhara and Pyatho Ajima, and the park and forest around them. I can't advise on places outside the ward, but I can help with these two.",
       spotIds: sites, festivalIds: [],
-      followUps: follow("How can I reach 22 Dhara?", "Plan a half-day trip in Balaju", "What festivals are happening nearby?"), mode: "guide",
-    };
-  }
-
-  if (/\b(plan|itinerary|schedule|trip|one[- ]day|day trip|full day|half day)\b/.test(q)) {
-    const stops = [...HOME_SPOTS].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
-    return {
-      answer: `Here is a half-day plan around Ward 16's two heritage places in Balaju, starting ${req.location ? "from your location" : "at " + BASE.name}. Both sit inside the Baisdhara Park complex, so the walk between them is short. A lunch break is included. Travel times are estimates; open the route in Google Maps for live times. You can reorder or change it.`,
-      spotIds: stops.map((s) => s.id), festivalIds: [],
-      itinerary: { title: "A half day in Balaju, Ward 16", stopIds: stops.map((s) => s.id) },
-      followUps: follow("Where can I eat nearby?", "What festivals are happening nearby?", "Show me photos of these places"), mode: "guide",
+      followUps: follow("How can I reach 22 Dhara?", "Tell me about Pyatho Ajima", "What festivals are happening nearby?"), mode: "guide",
     };
   }
 
@@ -84,7 +74,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
         ? "These are the festivals in this archive's calendar for Balaju and Ward 16. Dates are shown as recorded and follow the lunar calendar, so please confirm with the local committee before travelling."
         : "I have no upcoming festival dates recorded right now. The festival page lists the recurring ones.",
       spotIds: [], festivalIds: cards.slice(0, 4).map((f) => f.id),
-      followUps: follow("How do I reach 22 Dhara?", "Plan a half-day trip in Balaju"), mode: "guide",
+      followUps: follow("How do I reach 22 Dhara?", "Tell me about Pyatho Ajima"), mode: "guide",
     };
   }
 
@@ -94,7 +84,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
     return {
       answer: `For food ${where}, look for Newari dishes like bara, chatamari, choila and samay baji, plus momo and dal bhat. I don't have a verified restaurant list, so below you'll get live Google Places results when they are enabled, and otherwise a Google Maps search ${where}.`,
       spotIds: near ? [near.id] : [], festivalIds: [], foodNear: near ? near.id : "me",
-      followUps: follow(near ? `How do I reach ${near.name}?` : "What is near me?", "Plan a half-day trip in Balaju"), mode: "guide",
+      followUps: follow(near ? `How do I reach ${near.name}?` : "Tell me about 22 Dhara", "What festivals are happening nearby?"), mode: "guide",
     };
   }
 
@@ -103,7 +93,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
     return {
       answer: `I don't keep a verified hotel list. Below is a Google Maps search for places to stay near ${near.name} in Balaju.`,
       spotIds: [near.id], festivalIds: [], foodNear: near.id,
-      followUps: follow("Show me restaurants nearby", "Plan a half-day trip in Balaju"), mode: "guide",
+      followUps: follow("Show me restaurants nearby", "How do I reach 22 Dhara?"), mode: "guide",
     };
   }
 
@@ -112,7 +102,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
     return {
       answer: `${s.name} is about ${formatKm(haversineKm(from, s))} in a straight line from ${req.location ? "you" : BASE.name}, inside the Baisdhara Park complex in Balaju. Use the Directions button for the live route, travel time and public transport options in Google Maps.`,
       spotIds: [s.id], festivalIds: [],
-      followUps: follow(`Restaurants near ${s.name}`, "Plan a half-day trip in Balaju"), mode: "guide",
+      followUps: follow(`Restaurants near ${s.name}`, "What festivals are happening nearby?"), mode: "guide",
     };
   }
 
@@ -138,7 +128,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
   return {
     answer: `Ward 16's two heritage places are both in Balaju: ${list.map((s) => `${s.name} (${formatKm(haversineKm(from, s))} from ${req.location ? "you" : BASE.name})`).join(" and ")}. Distances are straight-line.`,
     spotIds: list.map((s) => s.id), festivalIds: [],
-    followUps: follow("Plan a half-day trip in Balaju", "What festivals are happening nearby?", "Show me restaurants near 22 Dhara"), mode: "guide",
+    followUps: follow("Tell me about 22 Dhara", "What festivals are happening nearby?", "Show me restaurants near 22 Dhara"), mode: "guide",
   };
 }
 
@@ -158,7 +148,7 @@ HARD RULES
 - Never invent or quote ratings, prices, opening hours, ticket costs, phone numbers, travel times, or festival dates. Festival dates may only be the recorded_date given, and must be described as recorded and to be confirmed with the local committee.
 - Never name a specific restaurant or hotel. For food or stays, give cuisine or dish advice from FOOD_GUIDE and set "foodNear" to the relevant spot id (or "me" if the user shares their location and no spot applies); the app shows live results or a Google Maps search.
 - For distances use km_from_user only when present. Otherwise do not state numbers.
-- Itineraries: set itinerary.stopIds to the catalog ids in a sensible visiting order (a lunch break is added by the app). Do not write times; the app calculates them.
+- Do not build itineraries or trip plans; leave itinerary empty. Offer directions, history or food nearby instead.
 - Use the conversation and CONTEXT to resolve follow-ups like "how do I get there?".
 - Reply in the user's language.
 
