@@ -91,10 +91,10 @@ export default function NavbarShell({ links }: { links: NavLink[] }) {
               <Link
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`rounded-sm px-3 py-2 text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold ${
+                className={`relative px-3.5 py-2 text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-150 after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-marigold after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold ${
                   isActive(link.href)
-                    ? "text-marigold"
-                    : "text-cream/90 hover:bg-cream/10 hover:text-marigold"
+                    ? "text-marigold after:scale-x-100"
+                    : "text-cream/90 hover:text-marigold"
                 }`}
               >
                 {link.key ? t(`nav.${link.key}`, link.label) : link.label}

@@ -17,6 +17,7 @@ const SITE_LINKS = [
   { href: "/festival", key: "festival" },
   { href: "/stories", key: "stories" },
   { href: "/sources", key: "sources" },
+  { href: "/about", key: "about" },
 ] as const;
 
 const head = "text-[11px] font-semibold uppercase tracking-[0.25em] text-marigold";
@@ -73,11 +74,15 @@ export default function Footer() {
           </nav>
 
           <div>
-            <p className={head}>ABOUT</p>
+            <p className={head}>{t("components.footer.aboutCol", "About")}</p>
             <p className="mt-4 text-sm leading-relaxed text-cream/75">
-              Please do not photograph or share restricted rituals without the permission of the Guthi and the community. Beliefs on this site are recorded as beliefs, not as medical or historical fact.
+              {t("components.footer.respect")}
             </p>
-            <Link href="/sources" className="mt-3 inline-flex min-h-[32px] items-center text-sm text-marigold underline decoration-marigold/50 underline-offset-4 hover:decoration-marigold">
+            <Link href="/about" className="mt-3 inline-flex min-h-[32px] items-center text-sm font-semibold text-cream transition-colors hover:text-marigold">
+              {t("nav.about", "About us")} <span aria-hidden className="ml-1">→</span>
+            </Link>
+            <br />
+            <Link href="/sources" className="mt-1 inline-flex min-h-[32px] items-center text-sm text-marigold underline decoration-marigold/50 underline-offset-4 hover:decoration-marigold">
               {t("components.footer.sourcesLink")}
             </Link>
           </div>
