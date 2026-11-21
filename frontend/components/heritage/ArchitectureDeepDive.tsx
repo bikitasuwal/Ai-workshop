@@ -31,7 +31,7 @@ export default function ArchitectureDeepDive({
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {features.map((feature) =>
           images?.[feature.id] ? (
             <PhotoReveal
