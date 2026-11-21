@@ -1,7 +1,7 @@
 "use client";
 
 import { ArchitectureFeature } from "@/lib/heritageDetailData";
-import PhotoCard from "./PhotoCard";
+import PhotoReveal from "./PhotoReveal";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 interface ArchitectureDeepDiveProps {
@@ -34,7 +34,7 @@ export default function ArchitectureDeepDive({
       <div className="grid gap-6 sm:grid-cols-2">
         {features.map((feature) =>
           images?.[feature.id] ? (
-            <PhotoCard
+            <PhotoReveal
               key={feature.id}
               image={images[feature.id]}
               title={isNepali ? feature.title.ne : feature.title.en}
