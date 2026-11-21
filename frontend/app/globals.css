@@ -158,3 +158,15 @@ body::before {
 .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 
 :focus-visible { outline: 3px solid var(--marigold); outline-offset: 2px; }
+
+/* ---------- Discovery map pins (SpotMap) ---------- */
+.spot-pin-wrap { background: none !important; border: 0 !important; }
+.spot-pin {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--c); border: 3px solid var(--cream);
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.45); color: var(--cream); font-weight: 700; font-size: 13px;
+}
+.spot-user {
+  width: 18px; height: 18px; border-radius: 50%; background: #2563eb; border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(37 99 235 / 0.25);
+}

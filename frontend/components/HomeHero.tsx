@@ -1,31 +1,21 @@
 "use client";
 
 /**
- * components/HomeHero.tsx: the full-screen opening of the home page.
- * A real photograph (public/media/hero.jpeg) under a dark overlay, a small gold eyebrow, a two-line headline,
- * a thin divider and two buttons.
+ * components/HomeHero.tsx: the opening of the home page.
+ * The hero photograph under a dark overlay, a short headline, and the AI travel assistant search bar
+ * (components/discover/Assistant.tsx). When a conversation starts, the hero grows to hold it.
  * The navbar sits transparent over it until the page scrolls.
  */
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
-import AskButton from "./AskButton";
-import { useLanguage } from "@/i18n/LanguageContext";
-
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } } };
-const item = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } },
-};
+import Assistant from "@/components/discover/Assistant";
 
 export default function HomeHero() {
-  const { t } = useLanguage();
-
   return (
-    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-wood text-cream">
+    <section className="relative flex min-h-[78svh] items-center justify-center overflow-hidden bg-wood text-cream">
       <Image src="/media/hero.jpeg" alt="" fill priority sizes="100vw" className="object-cover object-center" />
-      <div className="absolute inset-0 bg-gradient-to-b from-wood/85 via-wood/60 to-wood/95" aria-hidden />
+      <div className="absolute inset-0 bg-gradient-to-b from-wood/85 via-wood/65 to-wood/95" aria-hidden />
       <div
         className="absolute inset-0"
         style={{
@@ -35,38 +25,21 @@ export default function HomeHero() {
         aria-hidden
       />
       <div className="lattice absolute inset-0 opacity-[0.06]" aria-hidden />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-marigold/50 to-transparent" aria-hidden />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-marigold/30 to-transparent" aria-hidden />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 mx-auto max-w-4xl px-5 pb-32 pt-28 text-center sm:px-8"
-      >
-        <motion.p variants={item} className="text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold sm:text-xs">
-          {t("home.hero.eyebrow")}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-28 text-center sm:px-6 sm:pb-20 sm:pt-32">
+        <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold sm:text-xs">
+          Balaju · Kathmandu · Ward 16
         </motion.p>
-        <motion.h1 variants={item} className="font-display mt-6 text-[1.45rem] leading-[1.15] sm:mt-7 sm:text-5xl lg:text-6xl">
-          {t("home.hero.line1")}
-          <span className="block">
-            <span className="gold-shine inline-block whitespace-nowrap text-[1.45rem] min-[400px]:text-[1.7rem] sm:text-5xl lg:text-6xl">{t("home.hero.line2")}</span>
-          </span>
+        <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="font-display mx-auto mt-5 max-w-3xl text-3xl leading-[1.15] sm:text-5xl lg:text-6xl">
+          Your local guide to <span className="gold-shine">heritage, food &amp; festivals</span>
         </motion.h1>
-        <motion.div variants={item} className="mx-auto mb-9 mt-8 h-px w-16 bg-marigold sm:mb-10 sm:mt-9" aria-hidden />
-        <motion.div variants={item} className="mx-auto flex max-w-xs flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
-          <Link
-            href="/places"
-            className="inline-flex min-h-[52px] w-full items-center justify-center border border-brick bg-brick px-8 text-[13px] font-semibold uppercase tracking-[0.15em] text-cream transition hover:bg-brick-deep active:scale-95 sm:w-auto"
-          >
-            {t("home.hero.exploreCta")}
-          </Link>
-          <AskButton className="inline-flex min-h-[52px] w-full items-center justify-center border border-marigold/70 px-8 text-[13px] font-semibold uppercase tracking-[0.15em] text-marigold transition hover:bg-marigold hover:text-wood active:scale-95 sm:w-auto">
-            {t("home.hero.askCta")}
-          </AskButton>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mx-auto mb-9 mt-5 max-w-xl text-base text-cream/80 sm:text-lg">
+          Ask anything: plan a day, find where to eat, learn how to get there.
+        </motion.p>
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.28 }}>
+          <Assistant />
         </motion.div>
-      </motion.div>
-
+      </div>
     </section>
   );
 }
