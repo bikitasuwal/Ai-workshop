@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { Reveal, SectionTitle } from "@/components/ui";
 import { places } from "@/lib/places";
@@ -25,12 +24,16 @@ export default function FeaturedLandmarks() {
               <Reveal key={p.id} delay={i * 0.08}>
                 <article className="group relative grid overflow-hidden border border-wood/10 bg-cream shadow-sm transition-shadow hover:shadow-lg lg:grid-cols-2">
                   <div className={`relative aspect-[4/3] overflow-hidden bg-wood lg:aspect-auto lg:min-h-[440px] ${flip ? "lg:order-2" : ""}`}>
-                    <Image
-                      src={p.photo}
-                      alt={t(`placeCopy.${p.id}.photoAlt`, p.photoAlt)}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 560px"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    <video
+                      src={p.video}
+                      poster={p.photo}
+                      aria-label={t(`placeCopy.${p.id}.photoAlt`, p.photoAlt)}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-wood/70 via-transparent to-wood/20" aria-hidden />
                     <span className="absolute left-4 top-4 bg-wood/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
