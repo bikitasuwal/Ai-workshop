@@ -2,7 +2,7 @@
 
 /**
  * components/discover/ItineraryTimeline.tsx: the day schedule as a vertical timeline.
- * With `onChange`, each stop can be moved or removed (used on /plan). Visit lengths and travel
+ * With `onChange`, each stop can be moved or removed. Visit lengths and travel
  * times are labelled as estimates.
  */
 

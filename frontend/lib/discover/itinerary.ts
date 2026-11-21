@@ -50,10 +50,3 @@ export function buildSchedule(plan: PlanState, origin?: LL | null): ScheduleEntr
   });
   return out;
 }
-
-export const planToQuery = (p: PlanState) => `stops=${p.stops.join(",")}&start=${p.start}&lunch=${p.lunch ? 1 : 0}`;
-
-export function planFromParams(sp: URLSearchParams): PlanState {
-  const stops = (sp.get("stops") ?? "").split(",").filter((id) => !!spotById(id));
-  return { stops, start: /^\d{2}:\d{2}$/.test(sp.get("start") ?? "") ? sp.get("start")! : DEFAULT_START, lunch: sp.get("lunch") !== "0" };
-}

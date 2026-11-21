@@ -46,9 +46,6 @@ export default function SpotDetail({ spot }: { spot: Spot }) {
             <a href={mapsDirectionsUrl(spot, location ?? undefined)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center rounded-full bg-marigold px-6 text-sm font-semibold text-wood hover:brightness-110">
               Get directions ↗
             </a>
-            <Link href={`/plan?stops=${spot.id}`} className="inline-flex min-h-[48px] items-center rounded-full border border-cream/60 px-6 text-sm font-semibold hover:bg-cream hover:text-wood">
-              Plan a day here
-            </Link>
             {spot.href && (
               <Link href={spot.href} className="inline-flex min-h-[48px] items-center rounded-full border border-cream/60 px-6 text-sm font-semibold hover:bg-cream hover:text-wood">
                 Full heritage story →

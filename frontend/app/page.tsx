@@ -2,13 +2,12 @@
 
 /**
  * app/page.tsx: the home page.
- * AI travel assistant hero, community stories (user-submitted photos), the three category doors, and "near you".
+ * AI travel assistant hero, community stories (user-submitted photos), the three category doors.
  */
 
 import HomeHero from "@/components/HomeHero";
 import UserStories from "@/components/discover/UserStories";
 import CategoryCards from "@/components/discover/CategoryCards";
-import NearYou from "@/components/discover/NearYou";
 import { Reveal } from "@/components/ui";
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -31,12 +30,6 @@ export default function Home() {
             <h2 className="font-display mb-8 mt-2 text-3xl text-wood sm:text-4xl">Start with what you love</h2>
           </Reveal>
           <CategoryCards />
-        </div>
-      </section>
-
-      <section className="bg-paper py-14 lg:py-20">
-        <div className={wrap}>
-          <NearYou />
         </div>
       </section>
     </>

@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { spotById, type Spot } from "@/lib/discover/catalog";
-import { DEFAULT_START, planToQuery } from "@/lib/discover/itinerary";
+import { DEFAULT_START } from "@/lib/discover/itinerary";
 import { mapsRouteUrl } from "@/lib/discover/geo";
 import { useFestivals, useLocation } from "@/lib/discover/hooks";
 import type { AssistantReply } from "@/lib/discover/assistant";
@@ -170,7 +170,6 @@ function Turn({ m, location, onFollowUp, last }: { m: Msg; location: { lat: numb
             <SpotMap route className="h-[300px] lg:h-full lg:min-h-[320px]" user={location} pins={stops.map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, label: s.name, note: s.area, numbered: true }))} />
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-2">
-            <Link href={`/plan?${planToQuery(plan)}`} className="inline-flex min-h-[46px] items-center rounded-full bg-brick px-6 text-sm font-semibold text-cream hover:bg-brick-deep">Customize this plan →</Link>
             <a href={mapsRouteUrl(stops, location ?? undefined)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[46px] items-center rounded-full border border-wood/20 px-6 text-sm font-semibold text-wood hover:border-brick hover:text-brick">Open full route in Google Maps ↗</a>
           </div>
         </div>
