@@ -13,7 +13,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { spotById, type Spot } from "@/lib/discover/catalog";
 import { DEFAULT_START } from "@/lib/discover/itinerary";
 import { mapsRouteUrl } from "@/lib/discover/geo";
-import { useFestivals, useLocation } from "@/lib/discover/hooks";
+import { useFestivals } from "@/lib/discover/hooks";
 import type { AssistantReply } from "@/lib/discover/assistant";
 import SpotCard from "./SpotCard";
 import SpotMap from "./SpotMap";
@@ -25,9 +25,9 @@ type Msg = { role: "user" | "assistant"; content: string; reply?: AssistantReply
 
 const SUGGESTIONS = [
   "Plan a half-day trip in Balaju",
-  "Which heritage places are near me?",
+  "Tell me about Pyatho Ajima",
   "How can I reach 22 Dhara?",
-  "Show me restaurants near Pyatho Ajima",
+  "Where can I eat near 22 Dhara?",
   "What festivals are happening nearby?",
   "Show me photos of the heritage places",
 ];
@@ -36,7 +36,7 @@ export default function Assistant() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const { location, status, request, clear } = useLocation();
+  const location = null; // the home guide does not use the visitor's location
   const endRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const started = msgs.length > 0;
@@ -100,19 +100,6 @@ export default function Assistant() {
             {s}
           </button>
         ))}
-      </div>
-
-      <div className="mx-auto mt-3 flex max-w-3xl items-center justify-center gap-3 text-xs text-cream/75">
-        {status === "granted" ? (
-          <>
-            <span>📍 Using your location for distances</span>
-            <button type="button" onClick={clear} className="underline underline-offset-2 hover:text-marigold">Stop</button>
-          </>
-        ) : (
-          <button type="button" onClick={request} disabled={status === "asking"} className="underline underline-offset-2 hover:text-marigold">
-            {status === "asking" ? "Waiting for permission…" : status === "denied" ? "Location blocked: allow it in your browser to use “near me”" : status === "unsupported" ? "Location isn't available on this device" : "📍 Use my location for “near me”"}
-          </button>
-        )}
       </div>
 
       <AnimatePresence>

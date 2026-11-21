@@ -110,7 +110,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
   if (/\b(reach|get to|getting to|directions?|route|how (do|can) i (get|go)|way to|navigate)\b/.test(q)) {
     const s = focus ?? spotById("dhara")!;
     return {
-      answer: `${s.name} is about ${formatKm(haversineKm(from, s))} in a straight line from ${req.location ? "you" : BASE.name}, inside the Baisdhara Park complex in Balaju. Use the Directions button for the live route, travel time and public transport options in Google Maps.${req.location ? "" : " Allow location access and I can start the route from where you are."}`,
+      answer: `${s.name} is about ${formatKm(haversineKm(from, s))} in a straight line from ${req.location ? "you" : BASE.name}, inside the Baisdhara Park complex in Balaju. Use the Directions button for the live route, travel time and public transport options in Google Maps.`,
       spotIds: [s.id], festivalIds: [],
       followUps: follow(`Restaurants near ${s.name}`, "Plan a half-day trip in Balaju"), mode: "guide",
     };
@@ -136,7 +136,7 @@ function guideReply(req: AssistantRequest): AssistantReply {
 
   const list = [...HOME_SPOTS].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
   return {
-    answer: `Ward 16's two heritage places are both in Balaju: ${list.map((s) => `${s.name} (${formatKm(haversineKm(from, s))} from ${req.location ? "you" : BASE.name})`).join(" and ")}. Distances are straight-line.${req.location ? "" : " Share your location and I'll measure from where you are."}`,
+    answer: `Ward 16's two heritage places are both in Balaju: ${list.map((s) => `${s.name} (${formatKm(haversineKm(from, s))} from ${req.location ? "you" : BASE.name})`).join(" and ")}. Distances are straight-line.`,
     spotIds: list.map((s) => s.id), festivalIds: [],
     followUps: follow("Plan a half-day trip in Balaju", "What festivals are happening nearby?", "Show me restaurants near 22 Dhara"), mode: "guide",
   };
@@ -151,7 +151,7 @@ function systemPrompt(req: AssistantRequest, festivals: FestivalCard[]) {
     lat: s.lat, lng: s.lng, km_from_user: req.location ? Number(haversineKm(from, s).toFixed(1)) : undefined,
   }));
   const fest = festivals.map((f) => ({ id: f.id, name: f.name, place: f.place, recorded_date: f.gregorian, status: f.status }));
-  return `You are the local guide for the heritage places of Ward 16, Balaju, Kathmandu on a heritage archive website. You cover ONLY the places in CATALOG and their surrounding local area (Baisdhara Park, the Nagarjun forest edge, Balaju). If asked about anywhere else, say politely that you focus on Ward 16 and offer the catalog places instead; never discuss other destinations. Be warm, concise and practical (2-5 sentences).
+  return `You are the local guide for the heritage places of Ward 16, Balaju, Kathmandu on a heritage archive website. You cover ONLY the places in CATALOG and their surrounding local area (Baisdhara Park, the Nagarjun forest edge, Balaju). If the question is not about Ward 16, its heritage places, their history, festivals, food or directions nearby, say you can only help with those topics. If asked about anywhere else, say politely that you focus on Ward 16 and offer the catalog places instead; never discuss other destinations. Be warm, concise and practical (2-5 sentences).
 
 HARD RULES
 - Recommend ONLY places from CATALOG and festivals from FESTIVALS, using their exact ids.
