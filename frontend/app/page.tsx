@@ -20,6 +20,7 @@ export default function Home() {
 
   return (
     <>
+      <h1 className="sr-only">{t("common.siteTitle", "Balaju Living Heritage")}</h1>
       <HomeHero />
 
       <section className="bg-cream py-14 lg:py-20">

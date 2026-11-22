@@ -41,7 +41,7 @@ export default function LanguageSwitcher({
           onClick={() => setLanguage("en")}
           aria-pressed={language === "en"}
           className={[
-            "rounded px-2.5 py-1 text-sm font-medium transition-colors",
+            "relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] rounded px-2.5 py-1 text-sm font-medium transition-colors",
             language === "en"
               ? "bg-brick font-semibold text-cream shadow-xs"
               : "text-wood/70 hover:bg-paper/40 hover:text-wood",
@@ -55,7 +55,7 @@ export default function LanguageSwitcher({
           onClick={() => setLanguage("ne")}
           aria-pressed={language === "ne"}
           className={[
-            "font-deva rounded px-2.5 py-1 text-sm transition-colors",
+            "relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] font-deva rounded px-2.5 py-1 text-sm transition-colors",
             language === "ne"
               ? "bg-brick font-semibold text-cream shadow-xs"
               : "text-wood/70 hover:bg-paper/40 hover:text-wood",
@@ -87,7 +87,7 @@ export default function LanguageSwitcher({
         aria-pressed={language === "en"}
         title={t("nav.switchToEn", "Switch to English")}
         className={[
-          "rounded-l-sm px-2.5 py-1.5 transition-all duration-150 focus-visible:ring-1 focus-visible:ring-marigold focus-visible:outline-none",
+          "relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] rounded-l-sm px-2.5 py-1.5 transition-all duration-150 focus-visible:ring-1 focus-visible:ring-marigold focus-visible:outline-none",
           language === "en"
             ? "bg-marigold font-semibold text-wood"
             : "hover:bg-cream/10 hover:text-marigold",
@@ -106,7 +106,7 @@ export default function LanguageSwitcher({
         aria-pressed={language === "ne"}
         title={t("nav.switchToNe", "नेपाली भाषामा हेर्नुहोस्")}
         className={[
-          "font-deva rounded-r-sm px-2.5 py-1.5 transition-all duration-150 focus-visible:ring-1 focus-visible:ring-marigold focus-visible:outline-none",
+          "relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] font-deva rounded-r-sm px-2.5 py-1.5 transition-all duration-150 focus-visible:ring-1 focus-visible:ring-marigold focus-visible:outline-none",
           language === "ne"
             ? "bg-marigold font-semibold text-wood"
             : "hover:bg-cream/10 hover:text-marigold",

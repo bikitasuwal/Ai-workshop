@@ -119,7 +119,7 @@ export default function StoriesView() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filteredStories.map((story, i) => (
                 <Reveal key={story.id} delay={Math.min(i, 5) * 0.05}>
-                  <StoryCard story={story} onReadMore={(s) => setSelectedStory(s)} />
+                  <StoryCard story={story} priority={i < 3} onReadMore={(s) => setSelectedStory(s)} />
                 </Reveal>
               ))}
             </div>

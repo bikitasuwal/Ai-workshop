@@ -63,8 +63,8 @@ export default function OsmFoodList({ at, label, filter, ratings, ratingsEnabled
             )}
             {p.phone && <p className="mt-1 flex items-center gap-1 text-xs text-wood/65"><Phone className="h-3 w-3" aria-hidden />{p.phone}</p>}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[13px] font-semibold">
-              <a href={ratings[p.id]?.url ?? mapsSearchUrl(p.name, p)} target="_blank" rel="noopener noreferrer" className="text-brick hover:text-brick-deep">{ui.viewOnMaps} ↗</a>
-              <a href={mapsDirectionsUrl(p) /* no origin: Google Maps then starts from the visitor's own current location */} target="_blank" rel="noopener noreferrer" className="text-wood/70 hover:text-brick">{ui.directions} ↗</a>
+              <a href={ratings[p.id]?.url ?? mapsSearchUrl(p.name, p)} target="_blank" rel="noopener noreferrer" className="relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] text-brick hover:text-brick-deep">{ui.viewOnMaps} ↗</a>
+              <a href={mapsDirectionsUrl(p) /* no origin: Google Maps then starts from the visitor's own current location */} target="_blank" rel="noopener noreferrer" className="relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] text-wood/70 hover:text-brick">{ui.directions} ↗</a>
             </div>
           </li>
         ))}

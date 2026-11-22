@@ -6,10 +6,12 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 interface StoryCardProps {
   story: CommunityStory;
+  /** the card is above the fold: load its photo right away */
+  priority?: boolean;
   onReadMore?: (story: CommunityStory) => void;
 }
 
-export default function StoryCard({ story, onReadMore }: StoryCardProps) {
+export default function StoryCard({ story, onReadMore, priority = false }: StoryCardProps) {
   const { isNepali } = useLanguage();
 
   const title = isNepali ? story.title.ne || story.title.en : story.title.en || story.title.ne;
@@ -28,6 +30,7 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
             unoptimized={firstPhoto.url.startsWith("/api/")}
             alt={firstPhoto.caption ? (isNepali ? firstPhoto.caption.ne : firstPhoto.caption.en) : title}
             fill
+            priority={priority}
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
@@ -56,7 +59,7 @@ export default function StoryCard({ story, onReadMore }: StoryCardProps) {
           <button
             type="button"
             onClick={() => onReadMore?.(story)}
-            className="shrink-0 text-xs font-bold uppercase tracking-wider text-brick transition-colors hover:text-vermilion"
+            className="relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] shrink-0 text-xs font-bold uppercase tracking-wider text-brick transition-colors hover:text-vermilion"
           >
             {isNepali ? "पढ्नुहोस्" : "Read"} →
           </button>

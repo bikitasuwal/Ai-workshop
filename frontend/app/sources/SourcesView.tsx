@@ -16,7 +16,7 @@ export default function SourcesView() {
   return (
     <PageLayout variant="narrow">
       <Reveal>
-        <SectionTitle titleKey="sources" />
+        <SectionTitle titleKey="sources" as="h1" />
         <p className="mx-auto mt-3 max-w-md text-center text-wood/80">
           {t("pages.sources.intro")}
         </p>

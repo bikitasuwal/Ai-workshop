@@ -268,7 +268,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
       {serverError && <p role="alert" className="rounded-xl bg-vermilion/10 px-4 py-3 text-sm font-semibold text-brick-deep">{serverError}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <Link href={isStory ? "/stories" : "/gallery"} className="text-xs font-semibold text-wood/75 underline hover:text-wood">{tr("← Back", "← फर्कनुहोस्")}</Link>
+        <Link href={isStory ? "/stories" : "/gallery"} className="relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] text-xs font-semibold text-wood/75 underline hover:text-wood">{tr("← Back", "← फर्कनुहोस्")}</Link>
         <button type="submit" disabled={busy} className="inline-flex min-h-[48px] items-center rounded-full bg-brick px-8 font-semibold text-cream shadow-md transition-all hover:bg-brick-deep active:scale-95 disabled:opacity-50">
           {busy ? tr("Sending…", "पठाउँदै…") : tr("Send for review", "समीक्षाका लागि पठाउनुहोस्")}
         </button>

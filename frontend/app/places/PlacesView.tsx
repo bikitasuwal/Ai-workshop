@@ -27,6 +27,7 @@ export default function PlacesView() {
 
   return (
     <PageLayout variant="default">
+      <h1 className="sr-only">{isNepali ? "सम्पदा स्थलहरू" : "Heritage places of Ward 16"}</h1>
       <Reveal>
         <p className="mx-auto max-w-xl text-center text-wood/80">{t("pages.places.intro")}</p>
       </Reveal>
@@ -44,6 +45,7 @@ export default function PlacesView() {
                   src={p.photo}
                   alt={t(`placeCopy.${p.id}.photoAlt`, p.photoAlt)}
                   fill
+                  priority
                   sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />

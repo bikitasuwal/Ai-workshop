@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { INITIAL_APPROVED_STORIES } from "@/lib/communityStories";
 import StoryPageView from "./StoryPageView";
@@ -22,7 +23,15 @@ export async function generateMetadata({
   };
 }
 
-export default async function StoryDetailPage({
+export default function StoryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<div className="min-h-[60vh]" aria-hidden />}>
+      <StoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function StoryContent({
   params,
 }: {
   params: Promise<{ slug: string }>;

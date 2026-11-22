@@ -49,25 +49,22 @@ export default function UserStories({ dark = false }: { dark?: boolean }) {
     <section aria-label={t("home.stories.title", "Stories from our community")} className={`text-left ${dark ? "rounded-[1.75rem] bg-wood/50 p-5 ring-1 ring-cream/15 backdrop-blur-md sm:p-6" : ""}`}>
       <div className="mb-5 flex items-end justify-between gap-4">
         <h2 className={`text-xs font-semibold uppercase tracking-[0.25em] ${dark ? "text-marigold" : "text-wood/55"}`}>{t("home.stories.title", "Stories from our community")}</h2>
-        <Link href="/stories" className={`shrink-0 text-[13px] font-semibold ${dark ? "text-cream/80 hover:text-marigold" : "text-brick hover:text-brick-deep"}`}>{t("home.stories.all", "All stories")} →</Link>
+        <Link href="/stories" className={`relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] shrink-0 text-[13px] font-semibold ${dark ? "text-cream/80 hover:text-marigold" : "text-brick hover:text-brick-deep"}`}>{t("home.stories.all", "All stories")} →</Link>
       </div>
 
       {stories === null ? (
-        <div className="flex gap-5" aria-hidden>
+        <div className="flex gap-4" aria-hidden>
           {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex w-[96px] shrink-0 flex-col items-center gap-2">
-              <span className={`h-[92px] w-[92px] animate-pulse rounded-full ${dark ? "bg-cream/15" : "bg-wood/10"}`} />
-              <span className={`h-3 w-16 animate-pulse rounded ${dark ? "bg-cream/15" : "bg-wood/10"}`} />
-            </div>
+            <div key={i} className={`h-[190px] w-[132px] shrink-0 animate-pulse rounded-2xl sm:h-[220px] sm:w-[156px] ${dark ? "bg-cream/15" : "bg-wood/10"}`} />
           ))}
         </div>
       ) : (
         <div className="relative">
-          <div className="rail -mx-5 flex gap-5 overflow-x-auto px-5 pb-2 pt-1 sm:-mx-6 sm:gap-6 sm:px-6">
-            {/* first circle: invite a new story (like "your story" on Instagram) */}
-            <Link href="/stories/submit" className="group flex w-[104px] shrink-0 flex-col items-center gap-2 text-center sm:w-[124px]" aria-label={t("home.stories.shareTitle", "Share yours")}>
-              <span className="grid h-[92px] w-[92px] place-items-center rounded-full border-2 border-dashed border-marigold/80 text-3xl text-marigold transition group-hover:scale-105 group-hover:bg-marigold/15 sm:h-[112px] sm:w-[112px]" aria-hidden>+</span>
-              <span className={`text-[13.5px] font-semibold ${dark ? "text-cream" : "text-wood"}`}>{t("home.stories.shareTitle", "Share yours")}</span>
+          <div className="rail -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 pt-1 sm:-mx-6 sm:px-6">
+            {/* first card: invite a new story */}
+            <Link href="/stories/submit" className="group flex h-[190px] w-[132px] shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-marigold/70 p-3 text-center transition duration-300 hover:-translate-y-1 hover:bg-marigold/10 sm:h-[220px] sm:w-[156px]" aria-label={t("home.stories.shareTitle", "Share yours")}>
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-marigold text-2xl leading-none text-wood transition-transform duration-300 group-hover:rotate-90" aria-hidden>+</span>
+              <span className={`text-[14px] font-semibold ${dark ? "text-cream" : "text-wood"}`}>{t("home.stories.shareTitle", "Share yours")}</span>
               <span className={`text-[12px] leading-snug ${dark ? "text-cream/65" : "text-wood/60"}`}>{t("home.stories.shareSub", "Add a memory")}</span>
             </Link>
             {stories.map((s, i) => (
@@ -75,22 +72,23 @@ export default function UserStories({ dark = false }: { dark?: boolean }) {
                 key={s.id}
                 type="button"
                 onClick={() => show(s)}
-                initial={{ opacity: 0, y: 16, scale: 0.92 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(i, 8) * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -4 }}
-                whileTap={{ scale: 0.95 }}
-                className="group flex w-[104px] shrink-0 flex-col items-center gap-2 text-center sm:w-[124px]"
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.97 }}
+                className="group relative h-[190px] w-[132px] shrink-0 overflow-hidden rounded-2xl bg-wood text-left shadow-lg ring-1 ring-cream/15 transition-shadow duration-300 hover:shadow-[0_18px_36px_-14px_rgba(232,163,23,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:h-[220px] sm:w-[156px]"
                 aria-label={`${isNepali ? "पढ्नुहोस्" : "Read"}: ${nameOf(s)}`}
               >
-                <span className={`relative rounded-full p-[3px] ${seen.has(s.id) ? (dark ? "bg-cream/30" : "bg-wood/20") : "bg-[conic-gradient(from_200deg,#f3b53a,#d8421e,#8b2e1f,#f3b53a)] shadow-[0_6px_20px_-6px_rgba(232,163,23,0.55)] transition-shadow duration-300 group-hover:shadow-[0_10px_28px_-6px_rgba(232,163,23,0.85)]"}`}>
-                  <span className={`relative block overflow-hidden rounded-full p-[3px] ${dark ? "bg-wood/60" : "bg-cream"}`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.photographs?.[0]?.url ?? PLACEHOLDER} alt="" loading="lazy" className="h-[88px] w-[88px] rounded-full object-cover transition-transform duration-500 group-hover:scale-110 sm:h-[106px] sm:w-[106px]" />
-                  </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.photographs?.[0]?.url ?? PLACEHOLDER} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <span className="absolute inset-0 bg-gradient-to-t from-wood via-wood/35 to-transparent" aria-hidden />
+                {/* a small gold bar marks a story you haven't opened yet */}
+                {!seen.has(s.id) && <span className="absolute left-0 top-4 h-6 w-1 rounded-r bg-marigold" aria-hidden />}
+                <span className="absolute inset-x-0 bottom-0 p-3">
+                  <span className="block truncate text-[13.5px] font-semibold text-cream">{nameOf(s)}</span>
+                  <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-snug text-cream/75">{previewOf(s)}</span>
                 </span>
-                <span className={`w-full truncate text-[13.5px] font-semibold ${dark ? "text-cream" : "text-wood"}`}>{nameOf(s)}</span>
-                <span className={`line-clamp-2 w-full text-[12px] leading-snug ${dark ? "text-cream/65" : "text-wood/60"}`}>{previewOf(s)}</span>
               </motion.button>
             ))}
           </div>
