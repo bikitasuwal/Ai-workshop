@@ -8,12 +8,25 @@
  * inert while closed, so its links never take keyboard focus.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { NavLink } from "./NavbarShell";
+
+const subscribe = () => () => {};
+
+/**
+ * Renders children into document.body. The navbar has a backdrop-filter,
+ * which turns it into the containing block for `position: fixed` children —
+ * so the drawer and scrim must live outside the header to cover the viewport.
+ */
+function BodyPortal({ children }: { children: ReactNode }) {
+  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
+  return isClient ? createPortal(children, document.body) : null;
+}
 
 export default function MobileMenu({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
@@ -80,6 +93,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
         </span>
       </button>
 
+      <BodyPortal>
       {/* Scrim behind the drawer */}
       {open && (
         <button
@@ -149,6 +163,7 @@ export default function MobileMenu({ links }: { links: NavLink[] }) {
           </div>
         </div>
       </div>
+      </BodyPortal>
     </>
   );
 }

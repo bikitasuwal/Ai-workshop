@@ -266,7 +266,7 @@ export const QUIZ_QUESTIONS: Question[] = [
       ne: "यस उत्सवलाई नेवार संस्कृतिमा 'ल्हुति पुन्हि' (बैसधारा मेला) भनिन्छ, जहाँ हजारौँ भक्तजनहरू पवित्र स्नान र आराधनाका लागि उपस्थित हुन्छन्।",
     },
     sourceKey: "A",
-    relatedUrl: "/festival",
+    relatedUrl: "/dhara#festivals",
   },
   {
     id: "q-diya-lamps",
@@ -296,7 +296,7 @@ export const QUIZ_QUESTIONS: Question[] = [
       ne: "भक्तजनहरूले दिवंगत पितृहरूको चीरशान्तिका लागि धारा परिसरमा श्रद्धापूर्वक दियो बालेर बगाउने गर्दछन्।",
     },
     sourceKey: "A",
-    relatedUrl: "/festival",
+    relatedUrl: "/dhara#festivals",
   },
 ];
 

@@ -18,7 +18,6 @@ export default function StoriesView() {
   const stories = useMemo<CommunityStory[]>(() => [...submitted, ...INITIAL_APPROVED_STORIES], [submitted]);
   const [selectedStory, setSelectedStory] = useState<CommunityStory | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedLocation, setSelectedLocation] = useState("all");
 
   useEffect(() => {
@@ -34,10 +33,6 @@ export default function StoriesView() {
 
   const filteredStories = useMemo(() => {
     return stories.filter((story) => {
-      // 1. Category
-      if (selectedCategory !== "all" && story.category !== selectedCategory) {
-        return false;
-      }
       // 2. Location
       if (selectedLocation !== "all" && story.heritageLocation.id !== selectedLocation) {
         return false;
@@ -70,18 +65,17 @@ export default function StoriesView() {
       }
       return true;
     });
-  }, [stories, selectedCategory, selectedLocation, searchQuery]);
+  }, [stories, selectedLocation, searchQuery]);
 
   const handleClearFilters = () => {
     setSearchQuery("");
-    setSelectedCategory("all");
     setSelectedLocation("all");
   };
 
   return (
     <>
       {/* Hero: kept short on purpose */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-wood via-brick-deep to-brick px-5 pb-16 pt-28 text-center text-cream">
+      <section className="relative overflow-hidden bg-gradient-to-b from-wood via-brick-deep to-brick px-5 pb-12 pt-24 text-center text-cream">
         <div className="lattice absolute inset-0 opacity-[0.07]" aria-hidden />
         <Reveal className="relative mx-auto max-w-xl">
           <h1 className="font-display text-4xl sm:text-5xl">
@@ -114,20 +108,18 @@ export default function StoriesView() {
         <ArchiveFilters
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
-          selectedCategory={selectedCategory}
-          onCategoryChange={setSelectedCategory}
           selectedLocation={selectedLocation}
           onLocationChange={setSelectedLocation}
           totalResults={filteredStories.length}
           onClearFilters={handleClearFilters}
         />
 
-        <div className="mt-10">
+        <div className="mt-8">
           {filteredStories.length > 0 ? (
-            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filteredStories.map((story, i) => (
                 <Reveal key={story.id} delay={Math.min(i, 5) * 0.05}>
-                  <StoryCard story={story} onReadMore={(s) => setSelectedStory(s)} />
+                  <StoryCard story={story} priority={i < 3} onReadMore={(s) => setSelectedStory(s)} />
                 </Reveal>
               ))}
             </div>
@@ -152,7 +144,7 @@ export default function StoriesView() {
           )}
         </div>
 
-        <p className="mx-auto mt-14 max-w-xl text-center text-xs leading-relaxed text-wood/60">
+        <p className="mx-auto mt-12 max-w-xl text-center text-xs leading-relaxed text-wood/60">
           {isNepali
             ? "यहाँका कथाहरू मौखिक सम्झना र व्यक्तिगत अनुभव हुन्; ती ऐतिहासिक अभिलेखको विकल्प होइनन्। सबै योगदान प्रकाशन अघि एडमिनले जाँच्छन्।"
             : "These are spoken memories and personal accounts, not a substitute for historical records. Every contribution is reviewed by an admin before it is published."}

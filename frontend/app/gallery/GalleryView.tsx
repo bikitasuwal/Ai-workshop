@@ -19,7 +19,7 @@ export default function GalleryView() {
   return (
     <PageLayout variant="default">
       <Reveal>
-        <SectionTitle titleKey="gallery" />
+        <SectionTitle titleKey="gallery" as="h1" />
         <p className="mx-auto mt-3 max-w-md text-center text-wood/80">
           {t("pages.gallery.intro")}
         </p>

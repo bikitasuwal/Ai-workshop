@@ -14,19 +14,19 @@ export default function SubmitStoryView() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-wood via-brick-deep to-brick px-5 pb-16 pt-24 text-center text-cream">
+      <section className="relative overflow-hidden bg-gradient-to-b from-wood via-brick-deep to-brick px-5 pb-12 pt-24 text-center text-cream">
         <div className="lattice absolute inset-0 opacity-[0.07]" aria-hidden />
         <Reveal className="relative mx-auto max-w-2xl">
           <p className="font-deva text-xs font-semibold uppercase tracking-widest text-marigold">
             {isNepali ? "वडा नं. १६ जीवित सम्पदा" : "Balaju Ward 16 Living Heritage"}
           </p>
           <h1 className="font-display mt-2 text-3xl sm:text-5xl">
-            {isNepali ? "आफ्नो कथा वा तस्बिर साझा गर्नुहोस्" : "Share a Story or Photos"}
+            {isNepali ? (type === "photo" ? "तस्बिर साझा गर्नुहोस्" : "आफ्नो कथा साझा गर्नुहोस्") : (type === "photo" ? "Share Photos" : "Share Your Story")}
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-sm sm:text-base text-cream/85 leading-relaxed">
             {isNepali
-              ? "खाता चाहिँदैन। कथा वा तस्बिर पठाउनुहोस्; एडमिनले जाँचेपछि कथा 'कथा' पृष्ठमा र तस्बिर ग्यालरीमा देखिन्छ।"
-              : "No account needed. Send a story or photos below. After an admin approves them, stories appear on the Stories page and photos appear in the Gallery."}
+              ? "खाता चाहिँदैन। केही मिनेट मात्र लाग्छ।"
+              : "No account needed. It takes about a minute."}
           </p>
         </Reveal>
 

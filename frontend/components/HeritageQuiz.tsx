@@ -14,6 +14,7 @@ import {
 } from "@/lib/quizData";
 import { soundEffects } from "@/lib/soundEffects";
 import type { Evidence } from "@/lib/content";
+import { BookOpen, Check, Droplet, Droplets, Flame, GraduationCap, Link2, Medal, ScrollText, Search, Sparkles, Sprout, Trophy, Volume2, VolumeX, Waves, X } from "lucide-react";
 
 type ActiveTab = "quiz" | "detective" | "spouts";
 
@@ -48,7 +49,7 @@ export default function HeritageQuiz({
                 : "border border-wood/25 bg-cream/70 text-wood hover:bg-cream"
             }`}
           >
-            {isNepali ? "🎓 ज्ञान प्रश्नोत्तरी" : "🎓 Knowledge Quiz"}
+            <GraduationCap className="mr-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />{isNepali ? "ज्ञान प्रश्नोत्तरी" : "Knowledge Quiz"}
           </button>
           <button
             type="button"
@@ -59,7 +60,7 @@ export default function HeritageQuiz({
                 : "border border-wood/25 bg-cream/70 text-wood hover:bg-cream"
             }`}
           >
-            {isNepali ? "🔍 इतिहास कि विश्वास?" : "🔍 Fact or Lore?"}
+            <Search className="mr-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />{isNepali ? "इतिहास कि विश्वास?" : "Fact or Lore?"}
           </button>
           <button
             type="button"
@@ -70,7 +71,7 @@ export default function HeritageQuiz({
                 : "border border-wood/25 bg-cream/70 text-wood hover:bg-cream"
             }`}
           >
-            {isNepali ? "💧 २२ धारा अन्वेषक" : "💧 22 Spouts Explorer"}
+            <Droplets className="mr-1.5 inline h-4 w-4 align-[-3px]" aria-hidden />{isNepali ? "२२ धारा अन्वेषक" : "22 Spouts Explorer"}
           </button>
         </div>
 
@@ -78,10 +79,10 @@ export default function HeritageQuiz({
         <button
           type="button"
           onClick={toggleSound}
-          title={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+          title={soundEnabled ? (isNepali ? "ध्वनि प्रभाव बन्द गर्नुहोस्" : "Mute sound effects") : (isNepali ? "ध्वनि प्रभाव खोल्नुहोस्" : "Enable sound effects")}
           className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-wood/25 bg-paper/60 px-4 text-xs font-semibold text-wood transition hover:bg-paper"
         >
-          <span>{soundEnabled ? "🔊" : "🔇"}</span>
+          {soundEnabled ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4" aria-hidden />}
           <span>{soundEnabled ? (isNepali ? "ध्वनि चालु" : "Sound On") : (isNepali ? "ध्वनि बन्द" : "Muted")}</span>
         </button>
       </div>
@@ -239,27 +240,31 @@ function MultipleChoiceQuiz({
   const rank =
     percentage >= 90
       ? {
-          title: isNepali ? "🏆 सम्पदा संरक्षक (Heritage Guardian)" : "🏆 Heritage Guardian",
+          icon: Trophy,
+          title: isNepali ? "सम्पदा संरक्षक (Heritage Guardian)" : "Heritage Guardian",
           desc: isNepali
             ? "उत्कृष्ट! तपाईंले बालाजुका २२ धारा, अजिमा र पर्वबारे गहिरो ज्ञान देखाउनुभयो।"
             : "Outstanding! You possess exceptional understanding of Balaju's architecture, living rituals, and history.",
         }
       : percentage >= 70
         ? {
-            title: isNepali ? "📜 सम्पदा अन्वेषक (Heritage Scholar)" : "📜 Heritage Scholar",
+            icon: ScrollText,
+            title: isNepali ? "सम्पदा अन्वेषक (Heritage Scholar)" : "Heritage Scholar",
             desc: isNepali
               ? "धेरै राम्रो! तपाईंले धेरैजसो ऐतिहासिक विवरण र धार्मिक आस्था स्पष्ट बुझ्नुभएको छ।"
               : "Great job! You clearly distinguish between documented evidence, oral heritage, and local belief.",
           }
         : percentage >= 45
           ? {
-              title: isNepali ? "🔍 जिज्ञासु यात्री (Curious Pilgrim)" : "🔍 Curious Pilgrim",
+              icon: Search,
+              title: isNepali ? "जिज्ञासु यात्री (Curious Pilgrim)" : "Curious Pilgrim",
               desc: isNepali
                 ? "राम्रो प्रयास! सम्पदा स्थलहरू र स्रोतहरूको अध्ययन गरेर अझै धेरै सिक्न सक्नुहुन्छ।"
                 : "Good attempt! Explore our place guides and research notes to deepen your heritage knowledge.",
             }
           : {
-              title: isNepali ? "🌱 सम्पदा नवप्रवेशी (Heritage Novice)" : "🌱 Heritage Novice",
+              icon: Sprout,
+              title: isNepali ? "सम्पदा नवप्रवेशी (Heritage Novice)" : "Heritage Novice",
               desc: isNepali
                 ? "सुरुवात राम्रो छ! २२ धारा र अजिमा मन्दिरको यात्रा गरी फेरि प्रयास गर्नुहोस्।"
                 : "A good first step! Browse the photo galleries, map, and facts before trying again.",
@@ -299,7 +304,7 @@ function MultipleChoiceQuiz({
               animate={{ scale: 1, opacity: 1 }}
               className="flex items-center gap-1.5 rounded-full bg-vermilion/15 px-3 py-1 text-xs font-bold text-vermilion"
             >
-              <span>🔥</span>
+              <Flame className="h-4 w-4" aria-hidden />
               <span>
                 {streak} {isNepali ? "लगातार सही!" : "streak!"}
               </span>
@@ -316,10 +321,10 @@ function MultipleChoiceQuiz({
           className="wood-frame mx-auto max-w-xl rounded-3xl bg-cream p-6 text-center sm:p-8"
         >
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-marigold/20 text-4xl">
-            {percentage >= 70 ? "🏅" : "📖"}
+            {percentage >= 70 ? <Medal className="h-10 w-10 text-brick" aria-hidden /> : <BookOpen className="h-10 w-10 text-brick" aria-hidden />}
           </div>
 
-          <h3 className="font-display mt-4 text-3xl text-brick">{rank.title}</h3>
+          <h3 className="font-display mt-4 inline-flex items-center justify-center gap-2 text-3xl text-brick"><rank.icon className="h-7 w-7 shrink-0" aria-hidden />{rank.title}</h3>
           <p className="mt-2 text-wood/80">{rank.desc}</p>
 
           <div className="my-6 rounded-2xl border-2 border-wood/15 bg-paper/60 p-5">
@@ -356,7 +361,7 @@ function MultipleChoiceQuiz({
               onClick={handleShare}
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-marigold bg-marigold/20 px-6 font-semibold text-wood transition active:scale-95 hover:bg-marigold/30"
             >
-              <span>{copied ? "✓" : "🔗"}</span>
+              {copied ? <Check className="h-4 w-4" aria-hidden /> : <Link2 className="h-4 w-4" aria-hidden />}
               <span>
                 {copied
                   ? isNepali
@@ -435,7 +440,7 @@ function MultipleChoiceQuiz({
                   <span>{optText}</span>
                   {isAnswered && (
                     <span className="shrink-0 font-bold">
-                      {isCorrectAnswer ? "✓" : isSelected ? "✗" : ""}
+                      {isCorrectAnswer ? <Check className="h-4 w-4" aria-label="Correct" /> : isSelected ? <X className="h-4 w-4" aria-label="Incorrect" /> : null}
                     </span>
                   )}
                 </button>
@@ -491,8 +496,8 @@ function MultipleChoiceQuiz({
                         ? "अर्को प्रश्न →"
                         : "Next Question →"
                       : isNepali
-                        ? "नतिजा हेर्नुहोस् 🎉"
-                        : "Finish Quiz 🎉"}
+                        ? "नतिजा हेर्नुहोस्"
+                        : "Finish Quiz"}
                   </button>
                 </div>
               </motion.div>
@@ -628,8 +633,8 @@ function HeritageDetective({ isNepali }: { isNepali: boolean }) {
               <span className="text-base font-bold text-brick">
                 {selectedEvidence === card.correctEvidence
                   ? isNepali
-                    ? "✓ उत्कृष्ट विश्लेषण!"
-                    : "✓ Excellent analysis!"
+                    ? "उत्कृष्ट विश्लेषण!"
+                    : "Excellent analysis!"
                   : isNepali
                     ? "ध्यान दिनुहोस्:"
                     : "Note:"}
@@ -705,7 +710,7 @@ function SpoutsExplorer({ isNepali }: { isNepali: boolean }) {
           onClick={handleFlowAll}
           className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-teal px-5 text-sm font-semibold text-cream shadow transition active:scale-95 hover:bg-teal-deep"
         >
-          <span>🌊</span>
+          <Waves className="h-4 w-4" aria-hidden />
           <span>{isNepali ? "सबै धाराबाट जल बगाउनुहोस्" : "Flow All Spouts"}</span>
         </button>
       </div>
@@ -743,7 +748,7 @@ function SpoutsExplorer({ isNepali }: { isNepali: boolean }) {
                 </span>
 
                 {/* Spout Icon with Water Drips */}
-                <span className="mt-0.5 text-base sm:text-lg">🚰</span>
+                <Droplet className="mt-0.5 h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
 
                 {/* Animated Water Droplet on click / flow */}
                 {(isSelected || isWaterFlowing) && (
@@ -753,7 +758,7 @@ function SpoutsExplorer({ isNepali }: { isNepali: boolean }) {
                     transition={{ repeat: Infinity, duration: 0.7 }}
                     className="pointer-events-none absolute -bottom-2 text-xs text-sky-500"
                   >
-                    💧
+                    <Droplet className="h-3 w-3 fill-current" aria-hidden />
                   </motion.span>
                 )}
               </button>
@@ -790,7 +795,7 @@ function SpoutsExplorer({ isNepali }: { isNepali: boolean }) {
         </p>
 
         <div className="mt-3 flex items-start gap-2 rounded-xl bg-paper/70 p-3 text-xs text-wood/80">
-          <span className="font-bold text-brick">✦</span>
+          <Sparkles className="h-4 w-4 shrink-0 text-brick" aria-hidden />
           <span>{isNepali ? currentGroup.note.ne : currentGroup.note.en}</span>
         </div>
 

@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next", // lets a second copy run for testing without clashing
   cacheComponents: true,
   partialPrefetching: true,
+  // the old /heritage pages were removed: send them (and any old links) to /places
+  async redirects() {
+    return [
+      // the festival page was folded into the place pages
+      { source: "/festival", destination: "/dhara#festivals", permanent: true },
+      { source: "/heritage", destination: "/places", permanent: true },
+      { source: "/heritage/:path*", destination: "/places", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [],

@@ -38,12 +38,15 @@ export const en = {
   nav: {
     home: "Home",
     places: "Places",
+    heritage: "Heritage",
+    food: "Food",
     stories: "Stories",
     gallery: "Gallery",
     festival: "Festival",
     quiz: "Quiz",
     voices: "Voices",
     sources: "Sources",
+    about: "About us",
     language: "Language",
     switchLanguage: "Switch language to Nepali",
     openMenu: "Open navigation menu",
@@ -82,6 +85,17 @@ export const en = {
 
   },
 
+  nudge: {
+    story: "Ask our guide about this place",
+    thenNow: "Ask our guide how this place has changed",
+    facts: "Ask our guide what is documented and what is belief",
+    explore: "Ask our guide about the carving and design",
+    food: "Find restaurants near this heritage site",
+    foodPage: "Ask our guide about Newari offerings",
+    festival: "Ask our guide how the festival is celebrated",
+    dismiss: "Dismiss",
+  },
+
   home: {
     hero: {
       eyebrow: "Balaju, Kathmandu · Ward 16",
@@ -94,6 +108,15 @@ export const en = {
       exploreCta: "Explore our heritage",
       askCta: "Ask the guide",
       tagline: "A living archive, with every fact labelled",
+      quickLabel: "Where to next",
+      quickPlaces: "Places",
+      quickPlacesSub: "22 Dhara & Pyatho Ajima",
+      quickStories: "Stories",
+      quickStoriesSub: "Memories from the community",
+      quickGallery: "Gallery",
+      quickGallerySub: "Photographs & albums",
+      quickFestival: "Festival",
+      quickFestivalSub: "Lamps, water & worship",
       scroll: "Scroll",
     },
     intro: {
@@ -107,6 +130,16 @@ export const en = {
       headingAccent: "A living story of culture, community, and heritage.",
       p1: "Ward 16 of Kathmandu Metropolitan City is located in the northern-central part of Kathmandu and includes areas such as Balaju, Sorakhutte, and Mhepi. The ward is home to several culturally and historically significant sites, including Mhepi Temple, Siddhi Ganesh Temple, Balaju Baisdhara (22 Dhara), and other traditional religious and community spaces. Its heritage reflects the cultural, religious, and social traditions of the Kathmandu Valley, particularly Newar culture. Alongside its historical identity, Ward 16 is a growing urban area where heritage conservation, urban development, and community participation are important concerns.",
       place: "Balaju · Kathmandu",
+    },
+    about: {
+      title: "About us",
+      lede: "A community archive of Ward 16, Balaju, built to record, respect and pass on what its people already keep alive.",
+      photoCaption: "Ward 16, Balaju · Kathmandu",
+      highlightsTitle: "In and around the ward",
+      areas: "Balaju · Sorakhutte · Mhepi",
+      sites: "Mhepi Temple · Siddhi Ganesh Temple · Balaju Baisdhara",
+      culture: "Newar culture of the Kathmandu Valley",
+      explore: "Explore the places",
     },
     landmarks: {
       sub: "The water and the shrine are two parts of one tradition. Each page separates what is documented from what is belief.",
@@ -125,6 +158,32 @@ export const en = {
       ask: "Ask the guide",
     },
 
+    guide: {
+      label: "Ask about Ward 16 Heritage",
+      p1: "How can I reach 22 Dhara?",
+      p2: "Where can I eat near Pyatho Ajima?",
+      p3: "What festivals are happening nearby?",
+      c1: "Tell me about Pyatho Ajima",
+      c2: "How can I reach 22 Dhara?",
+      ask: "Ask",
+    },
+    stories: {
+      title: "Stories from our community",
+      all: "All stories",
+      shareTitle: "Share yours",
+      shareSub: "Add a memory",
+      shared: "shared by the community",
+    },
+    cards: {
+      heading: "Where would you like to begin?",
+      foodTitle: "Foods & Restaurants",
+      foodSub: "Where to eat near the heritage places, with maps and directions.",
+      heritageTitle: "Heritage Sites",
+      heritageSub: "The heritage places of Ward 16, Balaju, with their stories, photographs and maps.",
+      festivalTitle: "Festivals & Events",
+      festivalSub: "Local festivals, recorded dates and venues.",
+      explore: "Explore Now",
+    },
     mapBody:
       "Both places lie inside the Balaju Baisdhara Park complex. Tap a landmark to open its page.",
     festival: {
@@ -182,7 +241,9 @@ export const en = {
       askCta: "Ask the guide about the festival",
     },
     places: {
-      intro: "Two places inside the Balaju Baisdhara Park complex. They are best understood together.",
+      intro: "The heritage places of Ward 16, Balaju. Two are documented here now; more are coming soon.",
+      comingSoon: "Coming soon",
+      comingSoonBody: "Photographs and the story of this place are on the way.",
     },
     gallery: {
       intro: "Photographs and video, shown with the care these living places deserve.",
@@ -224,10 +285,12 @@ export const en = {
       explore: "Explore",
       sites: "Heritage sites",
       aboutCol: "About",
+      label: "Site footer",
       allPhotos: "All photographs",
       copyright: "© Balaju Living Heritage. A community archive.",
       backToTop: "Back to top",
-
+      respectShort:
+        "Please do not photograph or share restricted rituals without the community's permission. Beliefs on this site are recorded as beliefs, not as fact.",
     },
     account: {
       signIn: "Sign in",
@@ -267,6 +330,8 @@ export const en = {
       closeLabel: "Close chat",
       headerNe: "सम्पदा मार्गदर्शक",
       headerEn: "Heritage Guide",
+      restoreLabel: "Open the Heritage Guide conversation",
+      minimizeLabel: "Minimise chat",
       sourceLabel: "Source",
       typingLabel: "Typing",
       placeholder: "Ask in English or नेपाली…",

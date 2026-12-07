@@ -44,6 +44,8 @@ export interface CommunityStory {
   tags?: string[];
   status?: "approved" | "pending_review";
   referenceId?: string;
+  /** a placeholder written to show how a story looks; it is labelled "Sample story" and should be replaced by real ones */
+  sample?: boolean;
 }
 
 export const ARCHIVE_CATEGORIES: ArchiveCategory[] = [
@@ -326,6 +328,66 @@ The elders watched us from the surrounding patis. If any child misbehaved, an el
       },
     ],
     tags: ["childhood", "swimming", "hiti rules", "elders", "memory"],
+    status: "approved",
+  },
+  // ---- Sample stories (no photographs: the pages show a default placeholder image). They describe only things the
+  // archive already documents, carry the "sample" flag so they are labelled on screen, and can be deleted once real
+  // stories have been approved.
+  {
+    id: "sample-cold-water",
+    slug: "sample-cold-water",
+    sample: true,
+    title: { en: "Cold water on a warm morning", ne: "न्यानो बिहानीमा चिसो पानी" },
+    contributor: { name: "A neighbour from Balaju", nameNepali: "बालाजुकी एक छिमेकी", attributionPreference: "anonymous" },
+    heritageLocation: { id: "22-dhara", name: { en: "22 Dhara (Balaju Baisdhara)", ne: "बाइस धारा (बालाजु बाइसधारा)" }, slug: "22-dhara" },
+    category: "user",
+    publicationDate: "2026-11-01",
+    summary: {
+      en: "Twenty-two stone spouts, each with its own carved head. Stand by the wall and listen: the sound of the water is the first thing you notice, and the cold is the second.",
+      ne: "बाईस वटा ढुङ्गेधारा, हरेकको आफ्नै कुँदिएको टाउको। भित्ताछेउ उभिएर सुन्नुहोस्: पहिले पानीको आवाज सुनिन्छ, त्यसपछि चिसो महसुस हुन्छ।",
+    },
+    content: {
+      en: "Twenty-two stone spouts, each with its own carved head. Stand by the wall and listen: the sound of the water is the first thing you notice, and the cold is the second.",
+      ne: "बाईस वटा ढुङ्गेधारा, हरेकको आफ्नै कुँदिएको टाउको। भित्ताछेउ उभिएर सुन्नुहोस्: पहिले पानीको आवाज सुनिन्छ, त्यसपछि चिसो महसुस हुन्छ।",
+    },
+    status: "approved",
+  },
+  {
+    id: "sample-evening-dafa",
+    slug: "sample-evening-dafa",
+    sample: true,
+    title: { en: "Evenings of dafa bhajan", ne: "दाफा भजनका साँझहरू" },
+    contributor: { name: "A visitor", nameNepali: "एक आगन्तुक", attributionPreference: "anonymous" },
+    heritageLocation: { id: "pyatho-ajima", name: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" }, slug: "pyatho-ajima" },
+    category: "user",
+    publicationDate: "2026-11-02",
+    summary: {
+      en: "After dusk the neighbourhood singers gather in the wooden pati near the shrine, with the khin drum and small bronze cymbals. If you stop to listen, please ask before you record.",
+      ne: "साँझपछि टोलका गायकहरू मन्दिर नजिकैको काठको पाटीमा खिं बाजा र साना काँसाका ताः लिएर भेला हुन्छन्। रोकिएर सुन्नुभयो भने रेकर्ड गर्नुअघि अनुमति लिनुहोस्।",
+    },
+    content: {
+      en: "After dusk the neighbourhood singers gather in the wooden pati near the shrine, with the khin drum and small bronze cymbals. If you stop to listen, please ask before you record.",
+      ne: "साँझपछि टोलका गायकहरू मन्दिर नजिकैको काठको पाटीमा खिं बाजा र साना काँसाका ताः लिएर भेला हुन्छन्। रोकिएर सुन्नुभयो भने रेकर्ड गर्नुअघि अनुमति लिनुहोस्।",
+    },
+    status: "approved",
+  },
+  {
+    id: "sample-neighbours-keep-it",
+    slug: "sample-neighbours-keep-it",
+    sample: true,
+    title: { en: "Neighbours keep it alive", ne: "छिमेकीले जीवित राख्छन्" },
+    contributor: { name: "A local", nameNepali: "एक स्थानीय", attributionPreference: "anonymous" },
+    heritageLocation: { id: "ward-16", name: { en: "Balaju Ward 16 Heritage", ne: "बालाजु वडा १६ सम्पदा" }, slug: "ward-16" },
+    category: "user",
+    publicationDate: "2026-11-03",
+    summary: {
+      en: "None of this is kept up by a museum. The shrine, the spouts and the festivals carry on because people in the ward turn up, clean, cook, sing and pass it on to their children.",
+      ne: "यी कुनै पनि संग्रहालयले जोगाएको होइन। मन्दिर, धारा र चाडपर्व चलिरहेका छन् किनकि वडाका मानिसहरू आउँछन्, सरसफाइ गर्छन्, पकाउँछन्, गाउँछन् र छोराछोरीलाई हस्तान्तरण गर्छन्।",
+    },
+    content: {
+      en: "None of this is kept up by a museum. The shrine, the spouts and the festivals carry on because people in the ward turn up, clean, cook, sing and pass it on to their children.",
+      ne: "यी कुनै पनि संग्रहालयले जोगाएको होइन। मन्दिर, धारा र चाडपर्व चलिरहेका छन् किनकि वडाका मानिसहरू आउँछन्, सरसफाइ गर्छन्, पकाउँछन्, गाउँछन् र छोराछोरीलाई हस्तान्तरण गर्छन्।",
+    },
     status: "approved",
   },
 ];

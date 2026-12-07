@@ -13,7 +13,7 @@ export default function HistoricalTimeline({ timeline }: HistoricalTimelineProps
   return (
     <section className="space-y-10">
       <div className="text-center space-y-2">
-        <h3 className="font-display text-2xl font-bold text-brick sm:text-3xl">
+        <h3 className="font-display text-xl font-bold text-brick sm:text-2xl">
           {isNepali ? "ऐतिहासिक कालक्रम" : "Historical Timeline"}
         </h3>
         <p className="mx-auto max-w-xl text-sm text-wood/80">

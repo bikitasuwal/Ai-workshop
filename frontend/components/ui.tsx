@@ -169,10 +169,13 @@ export function SectionTitle({
   titleKey,
   center = true,
   light = false,
+  as: Heading = "h2",
 }: {
   titleKey: SectionTitleKey;
   center?: boolean;
   light?: boolean;
+  /** use "h1" when this is the page's main title */
+  as?: "h1" | "h2";
 }) {
   const { t, isNepali } = useLanguage();
   const neLine = t(`titles.${titleKey}.ne`);
@@ -183,7 +186,7 @@ export function SectionTitle({
   return (
     <div className={center ? "text-center" : ""}>
       <p className={`font-deva text-sm font-semibold tracking-wide ${light ? "text-marigold" : "text-vermilion"}`}>{eyebrow}</p>
-       <h2 className={`font-display mt-1 text-3xl leading-tight sm:text-4xl lg:text-5xl ${light ? "text-cream" : "text-wood"}`}>{heading}</h2>
+       <Heading className={`font-display mt-1 text-3xl leading-tight sm:text-4xl lg:text-5xl ${light ? "text-cream" : "text-wood"}`}>{heading}</Heading>
       {/* thin gold rule under the heading */}
       <div className={`mt-4 h-px w-12 bg-marigold ${center ? "mx-auto" : ""}`} aria-hidden />
     </div>

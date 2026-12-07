@@ -20,6 +20,8 @@ export type Place = {
   /** map pin colour */
   color: string;
   photo: string;
+  /** looping clip from /public/videos, used on the home cards */
+  video: string;
   photoAlt: string;
   /** one-line summary on cards */
   summary: string;
@@ -42,6 +44,7 @@ export const places: Place[] = [
     tone: "teal",
     color: "#1f4e5f",
     photo: "/media/spouts.jpg",
+    video: "/videos/22dhara.mp4",
     photoAlt: "Carved stone spouts along the wall at 22 Dhara",
     summary: "Twenty-two stone water spouts beside the Nagarjun forest, a place of bathing, blessing and festival.",
     mapBlurb: "Twenty-two stone water spouts",
@@ -59,6 +62,7 @@ export const places: Place[] = [
     tone: "brick",
     color: "#8b2e1f",
     photo: "/media/shrine1.jpg",
+    video: "/videos/ajima.mp4",
     photoAlt: "A brick shrine with a tiered red roof in the Baisdhara Park complex",
     summary: "A protective mother-goddess shrine, home of the Dristi Lekhan eye-painting ritual.",
     mapBlurb: "Protective mother-goddess shrine",
