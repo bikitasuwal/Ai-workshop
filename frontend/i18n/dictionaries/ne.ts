@@ -33,6 +33,7 @@ export const ne: Dictionary = {
     food: "खाना",
     stories: "कथाहरू",
     gallery: "ग्यालरी",
+    map: "नक्सा हेर्नुहोस्",
     festival: "पर्व",
     quiz: "प्रश्नोत्तरी",
     voices: "आवाजहरू",
