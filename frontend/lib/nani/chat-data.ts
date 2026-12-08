@@ -1,0 +1,163 @@
+/**
+ * lib/nani/chat-data.ts
+ *
+ * Builds the tap-only chatbot's topics, questions and answers for one language.
+ * Ported from ward-16-heritage/src/lib/faq.ts: same content/faq.json, same topic
+ * generation ("Visiting {site}" / "About {site}" per site, then the fixed topics),
+ * same answer placeholders ({sites} {address} {phone} {email} {team}).
+ *
+ * Differences from the original: no zod validation, no draft-site filtering,
+ * no cover photos and no embedded map (this site has no photo viewer or map
+ * for chat answers), and links keep their raw paths (this site has no /en|ne
+ * prefix).
+ */
+
+import faqFile from "./faq.json";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries/en";
+
+export interface ChatLink {
+  href: string;
+  label: string;
+  external: boolean;
+}
+
+export interface ChatTopic {
+  id: string;
+  label: string;
+}
+
+export interface ChatEntry {
+  id: string;
+  topic: string | null;
+  site: string | null;
+  question: string;
+  answer: string;
+  note: string | null;
+  links: ChatLink[];
+}
+
+export interface ChatData {
+  topics: ChatTopic[];
+  entries: ChatEntry[];
+  suggestions: string[];
+}
+
+/** The two heritage sites the answers are about, in the original site's order. */
+const SITES: { slug: string; name: Record<Locale, string> }[] = [
+  { slug: "mhepi-ajima", name: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" } },
+  {
+    slug: "nanak-math",
+    name: {
+      en: "Living Bhu-Samadhi Site of Mahayogi Shri Brahmaharidas Maharaj",
+      ne: "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासिन नानक मठ)",
+    },
+  },
+];
+
+/** Ward 16 office details used by {address} {phone} {email} {team} placeholders. */
+const OFFICE = {
+  address: { en: "Balaju, Kathmandu", ne: "बालाजु, काठमाडौं" } as Record<Locale, string>,
+  phone: "01-4981653",
+  phoneHref: "tel:+97714981653",
+  email: "ward16@kathmandu.gov.np",
+};
+const TEAM: Record<Locale, string> = { en: "Samyojan", ne: "संयोजन" };
+const AND_WORD: Record<Locale, string> = { en: "and", ne: "र" };
+
+/** "A, B and C" (or "A, B र C"). */
+function joinList(items: string[], and: string): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} ${and} ${items.at(-1)}`;
+}
+
+/** Devanagari digits on Nepali pages; tel: links keep Latin digits. */
+function toDevanagariDigits(text: string): string {
+  return text.replace(/[0-9]/g, (digit) => String.fromCharCode(0x0966 + Number(digit)));
+}
+
+interface FaqFile {
+  siteTopics: { kind: string; label: Record<Locale, string> }[];
+  topics: { id: string; label: Record<Locale, string> }[];
+  suggestions: string[];
+  entries: {
+    id: string;
+    site: string | null;
+    topic: string | null;
+    priority: number;
+    directions?: boolean;
+    q_en: string;
+    q_ne: string;
+    a_en: string;
+    a_ne: string;
+    link?: string | null;
+  }[];
+}
+
+const faq = faqFile as FaqFile;
+const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
+
+export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["nani"]): ChatData {
+  const fill = (text: string) =>
+    text
+      .replaceAll("{sites}", joinList(SITES.map((site) => site.name[lang]), AND_WORD[lang]))
+      .replaceAll("{address}", OFFICE.address[lang])
+      .replaceAll("{phone}", lang === "ne" ? toDevanagariDigits(OFFICE.phone) : OFFICE.phone)
+      .replaceAll("{email}", OFFICE.email)
+      .replaceAll("{team}", TEAM[lang]);
+
+  // Topic order: each site's own topics (in site order), then the fixed ones.
+  const allTopics: ChatTopic[] = [
+    ...SITES.flatMap((site) =>
+      faq.siteTopics.map((topic) => ({
+        id: `${site.slug}-${topic.kind}`,
+        label: topic.label[lang].replace("{site}", site.name[lang]),
+      })),
+    ),
+    ...faq.topics.map((topic) => ({ id: topic.id, label: topic.label[lang] })),
+  ];
+  const topicIdOf = (site: string | null, topic: string | null) =>
+    topic === null ? null : SITE_KINDS.has(topic) ? `${site}-${topic}` : topic;
+  const topicOrder = (id: string | null) =>
+    id === null ? allTopics.length : allTopics.findIndex((topic) => topic.id === id);
+
+  const entries: ChatEntry[] = faq.entries.map((entry) => {
+    const links: ChatLink[] = [];
+    if (entry.directions && entry.site) {
+      // The original links to its own 3D map; this site has none, so the href is
+      // kept in the same shape and simply has no page behind it yet.
+      links.push({ href: `/map/?site=${entry.site}`, label: labels.viewOnMap, external: false });
+    }
+    if (entry.link) {
+      links.push({ href: entry.link, label: labels.readMore, external: false });
+    }
+    const topic = topicIdOf(entry.site, entry.topic);
+    return {
+      id: entry.id,
+      topic,
+      site: entry.site,
+      question: lang === "ne" ? entry.q_ne : entry.q_en,
+      answer: fill(lang === "ne" ? entry.a_ne : entry.a_en),
+      note: null,
+      links,
+    };
+  });
+  const priority = new Map(faq.entries.map((entry) => [entry.id, entry.priority]));
+  entries.sort(
+    (a, b) => topicOrder(a.topic) - topicOrder(b.topic) || (priority.get(a.id) ?? 0) - (priority.get(b.id) ?? 0),
+  );
+
+  const topics = allTopics.filter((topic) => entries.some((entry) => entry.topic === topic.id));
+  const suggestions = faq.suggestions.filter((id) => entries.some((entry) => entry.id === id));
+
+  return { topics, entries, suggestions };
+}
+
+/** Ward office contact for the "My question isn't here" reply. */
+export function getNaniContact(lang: Locale) {
+  return {
+    phone: lang === "ne" ? toDevanagariDigits(OFFICE.phone) : OFFICE.phone,
+    phoneHref: OFFICE.phoneHref,
+    email: OFFICE.email,
+  };
+}

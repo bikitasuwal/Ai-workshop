@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Yatra_One, Noto_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-import ChatProvider from "@/components/chat/ChatProvider";
+import Chatbot from "@/components/nani/Chatbot";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
 import { LanguageProvider } from "@/i18n/LanguageContext";
@@ -45,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning className={`${yatra.variable} ${body.variable} ${deva.variable}`}>
       <body>
         <LanguageProvider>
-          <ChatProvider>
           {/* Accessibility: skip the navbar and land on the page content */}
           <SkipLink />
           <Navbar />
@@ -53,7 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
-          </ChatProvider>
+          {/* Nani: the tap-only heritage guide, bottom-right on every page. */}
+          <Chatbot />
         </LanguageProvider>
       </body>
     </html>
