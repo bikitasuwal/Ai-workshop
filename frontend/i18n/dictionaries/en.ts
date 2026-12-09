@@ -241,9 +241,7 @@ export const en = {
       askCta: "Ask the guide about the festival",
     },
     places: {
-      intro: "The heritage places of Ward 16, Balaju. Two are documented here now; more are coming soon.",
-      comingSoon: "Coming soon",
-      comingSoonBody: "Photographs and the story of this place are on the way.",
+      intro: "Explore six documented heritage places in Ward 16, Balaju.",
     },
     gallery: {
       intro: "Photographs and video, shown with the care these living places deserve.",
