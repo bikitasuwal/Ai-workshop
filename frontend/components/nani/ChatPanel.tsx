@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 
 import NaniAvatar from "@/components/nani/NaniAvatar";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import type { ChatData, ChatEntry, ChatLink } from "@/lib/nani/chat-data";
+import type { ChatData, ChatEntry } from "@/lib/nani/chat-data";
 import { NANI_GUIDE_SITES } from "@/lib/nani/chat-data";
 import type { Locale } from "@/i18n/config";
 
@@ -27,9 +27,12 @@ export interface ChatPanelProps {
 
 interface Message {
   from: "user" | "bot";
-  text: string;
-  note?: string | null;
-  links?: ChatLink[];
+  /** A faq entry — resolved to its question/answer in the current language at render time. */
+  entryId?: string;
+  /** A site slug — resolved to its name in the current language. */
+  siteSlug?: string;
+  /** A built-in line (greeting, prompts, "isn't here"). */
+  preset?: "greeting" | "sitesPrompt" | "topicPrompt" | "didntFind" | "didntFindAnswer";
   /** Show the ward office phone and email links under the text. */
   contact?: boolean;
 }
@@ -40,7 +43,7 @@ type View =
   | { kind: "not-here" };
 
 export default function ChatPanel({ data, labels, lang, contact, onClose }: ChatPanelProps) {
-  const greeting: Message = { from: "bot", text: labels.greeting };
+  const greeting: Message = { from: "bot", preset: "greeting" };
   const [messages, setMessages] = useState<Message[]>([greeting]);
   const [view, setView] = useState<View>({ kind: "topics" });
   /** The last question tapped — its button hides until another question is tapped. */
@@ -70,34 +73,25 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
   const say = (...added: Message[]) => setMessages((current) => [...current, ...added]);
 
   function chooseSite(site: (typeof NANI_GUIDE_SITES)[number]) {
-    const label = site.label[lang];
-    say({ from: "user", text: label }, { from: "bot", text: labels.topicPrompt.replace("{topic}", label) });
+    say({ from: "user", siteSlug: site.slug }, { from: "bot", preset: "topicPrompt", siteSlug: site.slug });
     setAskedId(null);
     setView({ kind: "site", site: site.slug });
   }
 
   function chooseQuestion(entry: ChatEntry) {
     // Show the answer in the chat but stay on the current view (site questions stay visible).
-    say(
-      { from: "user", text: entry.question },
-      {
-        from: "bot",
-        text: entry.answer,
-        note: entry.note,
-        links: entry.links,
-      },
-    );
+    say({ from: "user", entryId: entry.id }, { from: "bot", entryId: entry.id });
     // Hide this question's button; the previously hidden one reappears.
     setAskedId(entry.id);
   }
 
   function showTopics() {
-    say({ from: "bot", text: labels.sitesPrompt });
+    say({ from: "bot", preset: "sitesPrompt" });
     setView({ kind: "topics" });
   }
 
   function notHere() {
-    say({ from: "user", text: labels.didntFind }, { from: "bot", text: labels.didntFindAnswer, contact: true });
+    say({ from: "user", preset: "didntFind" }, { from: "bot", preset: "didntFindAnswer", contact: true });
     setView({ kind: "not-here" });
   }
 
@@ -146,6 +140,26 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
           ? "cursor-pointer w-full whitespace-nowrap rounded-xl bg-sand px-3 py-2 text-left text-sm font-bold text-brick ring-1 ring-gold/60 hover:bg-white"
           : "cursor-pointer w-full rounded-xl bg-white px-3 py-2 text-left text-sm text-ink ring-1 ring-gold/60 hover:bg-sand";
 
+  // Messages store references, not text, so a language switch re-translates the whole chat.
+  const entryFor = (m: Message) => (m.entryId ? data.entries.find((e) => e.id === m.entryId) : undefined);
+  const textFor = (m: Message): string => {
+    const entry = entryFor(m);
+    if (entry) return m.from === "user" ? entry.question : entry.answer;
+    if (m.siteSlug) {
+      const site = NANI_GUIDE_SITES.find((s) => s.slug === m.siteSlug);
+      if (!site) return "";
+      const name = site.label[lang];
+      return m.preset === "topicPrompt" ? labels.topicPrompt.replace("{topic}", name) : name;
+    }
+    switch (m.preset) {
+      case "greeting": return labels.greeting;
+      case "sitesPrompt": return labels.sitesPrompt;
+      case "didntFind": return labels.didntFind;
+      case "didntFindAnswer": return labels.didntFindAnswer;
+      default: return "";
+    }
+  };
+
   return (
     <section
       role="dialog"
@@ -179,7 +193,9 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
 
       {/* aria-live: screen readers announce each new message. */}
       <div aria-live="polite" className="min-h-0 flex-[7] space-y-3 overflow-y-auto px-4 py-3">
-        {messages.map((message, index) => (
+        {messages.map((message, index) => {
+          const entry = entryFor(message);
+          return (
           <div key={index} className={message.from === "user" ? "flex justify-end" : "flex items-end justify-start gap-2"}>
             {/* Small static Nani beside her messages. alt="": the sr-only "Nani:" prefix below already names her. */}
             {message.from === "bot" && <NaniAvatar size={28} alt="" className="size-7" />}
@@ -189,7 +205,7 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
               }`}
             >
               <span className="sr-only">{message.from === "user" ? labels.you : labels.bot}: </span>
-              {message.text}
+              {textFor(message)}
               {message.contact && (
                 <span className="mt-2 block space-y-1 whitespace-normal">
                   <span className="block">
@@ -206,8 +222,8 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                   </span>
                 </span>
               )}
-              {message.note && <span className="mt-1 block text-sm text-ink/80 italic">{message.note}</span>}
-              {message.links?.map((link) =>
+              {entry?.note && <span className="mt-1 block text-sm text-ink/80 italic">{entry.note}</span>}
+              {entry?.links?.map((link) =>
                 link.external ? (
                   <a
                     key={link.href}
@@ -232,7 +248,8 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
               )}
             </div>
           </div>
-        ))}
+          );
+        })}
         <div ref={endRef} />
       </div>
 
@@ -272,12 +289,15 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
           </>
         ) : view.kind === "site" ? (
           <>
-            {/* Questions: 2 per row on desktop, 1 per row on mobile; an odd last one spans the row. */}
+            {/* Questions: 2 per row on desktop, 1 per row on mobile; long or odd-last ones span the row. */}
             <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
               {options
                 .filter((o) => !o.style)
                 .map((option, i, arr) => (
-                  <li key={option.key} className={arr.length % 2 === 1 && i === arr.length - 1 ? "md:col-span-2" : undefined}>
+                  <li
+                    key={option.key}
+                    className={option.label.length > 60 || (arr.length % 2 === 1 && i === arr.length - 1) ? "md:col-span-2" : undefined}
+                  >
                     <button type="button" onClick={option.onClick} disabled={option.disabled} className={optionClass(option.style)}>
                       {option.label}
                     </button>

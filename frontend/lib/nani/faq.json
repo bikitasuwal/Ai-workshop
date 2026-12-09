@@ -44,10 +44,10 @@
       "topic": "visit",
       "priority": 1,
       "directions": true,
-      "q_en": "Where is Nanak matha?",
-      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (नानक मठ) कहाँ छ?",
-      "a_en": "Nanak matha is on the bank of the Bishnumati in Naya Bazar, next to the Bishnumati bridge, in the Balaju area of Ward No. 16, Kathmandu Metropolitan City.",
-      "a_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (नानक मठ) काठमाडौं महानगरपालिका वडा नं. १६, बालाजु क्षेत्रको नयाँ बजारमा विष्णुमती पुलछेउ विष्णुमती किनारमा छ ।",
+      "q_en": "Where is The Living Bhu-Samadhi site of Mahayogi Shrri Brahmaharidas Maharaj (Prachin Udasin Nanak Matha)?",
+      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासीन नानक मठ) कहाँ छ?",
+      "a_en": "The Living Bhu-Samadhi site of Mahayogi Shrri Brahmaharidas Maharaj (Prachin Udasin Nanak Matha) is on the bank of the Bishnumati in Naya Bazar, next to the Bishnumati bridge, in the Balaju area of Ward No. 16, Kathmandu Metropolitan City.",
+      "a_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासीन नानक मठ) काठमाडौं महानगरपालिका वडा नं. १६, बालाजु क्षेत्रको नयाँ बजारमा विष्णुमती पुलछेउ विष्णुमती किनारमा छ ।",
       "link": "/heritage/nanak-math/#how-to-visit"
     },
     {
@@ -69,8 +69,8 @@
       "priority": 3,
       "q_en": "When is it open?",
       "q_ne": "कति बजे खुल्छ?",
-      "a_en": "Nanak matha is open from 7:00 am to 6:00 pm, to everyone, for darshan, seva and worship.",
-      "a_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (नानक मठ) बिहान ७ बजेदेखि बेलुका ६ बजेसम्म दर्शन, सेवा र पूजाका लागि सबैका लागि खुला रहन्छ ।",
+      "a_en": "It is open from 7:00 am to 6:00 pm, to everyone, for darshan, seva and worship.",
+      "a_ne": "प्राचिन उदासिन नानक मठ बिहान ७ बजेदेखि बेलुका ६ बजेसम्म दर्शन, सेवा र पूजाका लागि सबैका लागि खुला रहन्छ ।",
       "link": "/heritage/nanak-math/#how-to-visit"
     },
     {
@@ -80,8 +80,8 @@
       "priority": 4,
       "q_en": "Is there an entry fee?",
       "q_ne": "प्रवेश शुल्क लाग्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन । कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "No, there is no entry fee.",
+      "a_ne": "होइन, प्रवेश शुल्क लाग्दैन ।",
       "link": "/contact/"
     },
     {
@@ -91,8 +91,8 @@
       "priority": 5,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "We don't have this information yet. Please ask at the matha before taking photos, especially of the shrines and of people, or contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। फोटो खिच्नुअघि, विशेषगरी देवस्थल र मानिसहरूको, मठमा सोध्नुहोस् वा वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "Yes, you can take photos, but not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा मिल्दैन । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/contact/"
     },
     {
@@ -102,7 +102,7 @@
       "priority": 6,
       "q_en": "Any tips before visiting?",
       "q_ne": "जानुअघि के थाहा पाउनुपर्छ?",
-      "a_en": "The matha is open to everyone from 7:00 am to 6:00 pm for darshan, seva and worship. The entrance is the gate below the signboard, with stone steps up. If you want to feed the cows at the gaushala, bring green fodder, straw, maize flour, bran, husk, oil cake, jaggery or salt; never stale, rotten or leftover food.",
+      "a_en": "It is open to everyone from 7:00 am to 6:00 pm for darshan, seva and worship. The entrance is the gate below the signboard, with stone steps up. If you want to feed the cows at the gaushala, bring green fodder, straw, maize flour, bran, husk, oil cake, jaggery or salt; never stale, rotten or leftover food.",
       "a_ne": "मठ बिहान ७ बजेदेखि बेलुका ६ बजेसम्म दर्शन, सेवा र पूजाका लागि सबैका लागि खुला छ । प्रवेशद्वार साइनबोर्डमुनिको ढोका हो, जहाँबाट ढुङ्गे सिँढी उक्लिनुपर्छ । गौशालाका गाईलाई खुवाउन चाहनुहुन्छ भने हरियो घाँसपात, पराल, मकैको पिठो, चोकर, दुटो, पिना, शख्खर वा नुन लानुहोस्; जुठो, सडेको वा कुहिएको कुरा नदिनुहोस् ।",
       "link": "/heritage/nanak-math/#how-to-visit"
     },
@@ -123,10 +123,10 @@
       "topic": "about",
       "priority": 1,
       "photo": true,
-      "q_en": "What is Nanak matha?",
-      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (नानक मठ) के हो?",
-      "a_en": "Nanak matha is an ancient Udasin matha on the bank of the Bishnumati in Naya Bazar, Balaju. It is known as the place where Mahayogi Shri Brahmaharidas Maharaj entered living bhu-samadhi, and it has always been run by mahants of the Nepali guru–disciple tradition.",
-      "a_ne": "यस मठमा वि.सं. १४५० देखि १६६४ सम्म रहनुभएका तपस्यारत समाधि सिद्ध महायोगी श्री ब्रह्महरिदासजी महाराजले महायोग साधनाको माध्यमबाट आत्मा र परमात्माको साक्षात्कार गर्नुभएको हुनाले यसै मठमा उहाँले समाधि लिनुभयो। त्यसैले यस मठलाई महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधिस्थल भनिएको हो ।",
+      "q_en": "What is The Living Bhu-Samadhi site of Mahayogi Shrri Brahmaharidas Maharaj (Prachin Udasin Nanak Matha)?",
+      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासीन नानक मठ) के हो?",
+      "a_en": "It is an ancient Udasin matha on the bank of the Bishnumati in Naya Bazar, Balaju. It is known as the place where Mahayogi Shri Brahmaharidas Maharaj entered living bhu-samadhi, and it has always been run by mahants of the Nepali guru–disciple tradition.",
+      "a_ne": "यो बालाजुको नयाँ बजारस्थित विष्णुमती नदीको किनारमा रहेको एक प्राचीन उदासीन मठ हो । यो महायोगी श्री ब्रह्महरिदास महाराजले जीवित भू-समाधि लिनुभएको स्थानका रूपमा परिचित छ, र यस मठ नेपाली गुरु-शिष्य परम्पराका महन्तहरूले सञ्चालन गर्दै आएका छन् ।",
       "link": "/heritage/nanak-math/#history"
     },
     {
@@ -178,10 +178,10 @@
       "site": "nanak-math",
       "topic": "about",
       "priority": 6,
-      "q_en": "What is the living bhu-samadhi?",
+      "q_en": "What is the Living bhu-samadhi?",
       "q_ne": "जीवित भू-समाधि भनेको के हो?",
-      "a_en": "Nanak matha is known as the place where Mahayogi Shri Brahmaharidas Maharaj entered living bhu-samadhi in VS 1664, together with his disciples Gothalramdas and Yathiramdas. The samadhi temple built in VS 1664 marks the spot.",
-      "a_ne": "नानक मठ महायोगी श्री ब्रह्महरिदास महाराजले आफ्ना शिष्य गोथलरामदास र यथिरामदाससहित वि.सं. १६६४ मा जीवित भू-समाधि लिनुभएको स्थलका रूपमा परिचित छ। त्यहाँ वि.सं. १६६४ मा बनेको समाधि मन्दिर छ।",
+      "a_en": "The Living bhu-samadhi is an ancient spiritual practice in which an accomplished yogi or saint voluntarily leaves their physical body underground while deeply absorbed in meditation.",
+      "a_ne": "जीवित भू-समाधि भनेको कुनै पनि योगी वा सन्तले जीवित अवस्थामै गहिरो ध्यान र योग साधनामा लीन भएर स्वेच्छाले जमिनमुनि (भू-गर्भमा) शरीर त्याग गर्ने एक प्राचीन आध्यात्मिक प्रक्रिया हो ।",
       "link": "/heritage/nanak-math/#brahmaharidas"
     },
     {
@@ -189,10 +189,10 @@
       "site": "nanak-math",
       "topic": "about",
       "priority": 7,
-      "q_en": "Who was Brahmaharidas Maharaj?",
-      "q_ne": "ब्रह्महरिदास महाराज को हुनुहुन्थ्यो?",
-      "a_en": "Mahayogi Shri Brahmaharidas Maharaj was born in VS 1432 on Baishakh Purnima. His guru was Jagatguru Shri Narharyanandacharya. According to the matha, he lived on air alone until the age of 232 and entered living bhu-samadhi here in VS 1664.",
-      "a_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जन्म वि.सं. १४३२ वैशाख पूर्णिमामा भएको हो। उहाँका सद्गुरु जगतगुरु श्री नरहर्यानन्दाचार्यजी हुनुहुन्थ्यो। मठका अनुसार उहाँ हावा मात्र लिएर २३२ वर्षसम्म बस्नुभयो र वि.सं. १६६४ मा यहीँ जीवित भू-समाधि लिनुभयो।",
+      "q_en": "Who was Mahayogi Shri Brahmaharidas Maharaj?",
+      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराज को हुनुहुन्थ्यो?",
+      "a_en": "Mahayogi Shri Brahmaharidas Maharaj was born in B.S. 1432 on Baishakh Purnima. His guru was Jagatguru Shri Narharyanandacharya. According to the matha, he lived on air alone until 232 years and entered living bhu-samadhi here in B.S. 1664.",
+      "a_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जन्म वि.सं. १४३२ वैशाख पूर्णिमामा भएको हो । उहाँका सद्गुरु जगतगुरु श्री नरहर्यानन्दाचार्यजी हुनुहुन्थ्यो । मठका अनुसार उहाँ हावा मात्र लिएर २३२ वर्षसम्म बस्नुभयो र वि.सं. १६६४ मा यहीँ जीवित भू-समाधि लिनुभयो।",
       "link": "/heritage/nanak-math/#brahmaharidas"
     },
     {
@@ -201,9 +201,9 @@
       "topic": "about",
       "priority": 8,
       "q_en": "Who runs it today?",
-      "q_ne": "अहिले यसलाई कसले चलाउँछ?",
-      "a_en": "The matha is run by its mahant, Shri Naval Kishor Das Ji Maharaj, the 23rd in the line of mahants.",
-      "a_ne": "मठको सञ्चालन तेइसौँ महन्त श्री नवल किशोर दासजी महाराजले गर्नुहुन्छ।",
+      "q_ne": "अहिले यस मठलाई कसले चलाउँछ?",
+      "a_en": "The matha is run by its current mahanta, Shri Naval Kishor Das Ji Maharaj, the 23rd in the line of mahantas.",
+      "a_ne": "मठको सञ्चालन तेइसौँ महन्त श्री नवल किशोर दासजी महाराजले गर्नुहुन्छ ।",
       "link": "/heritage/nanak-math/#mahants"
     },
     {
@@ -216,17 +216,6 @@
       "a_en": "The akhanda dhuni is a sacred fire said to have burned without a break for about 700 years. It is kept alive with dry, fallen wood from the trees in the matha grounds.",
       "a_ne": "अखण्ड धुनी करिब ७०० वर्षदेखि निरन्तर बलिरहेको मानिने पवित्र आगो हो। मठ परिसरका सुकेका, लडेका रूखको दाउराले यसलाई बालिराखिन्छ।",
       "link": "/heritage/nanak-math/#architecture"
-    },
-    {
-      "id": "nanak-akshaya-tritiya",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 10,
-      "q_en": "What happens on Akshaya Tritiya?",
-      "q_ne": "अक्षय तृतीयामा के हुन्छ?",
-      "a_en": "On Akshaya Tritiya (Baishakh) an annual puja is held at the samadhi temple. The living bhu-samadhi took place on Baishakh Akshaya Tritiya in VS 1664.",
-      "a_ne": "अक्षय तृतीया (वैशाख) मा समाधि मन्दिरमा वार्षिक पूजा हुन्छ। जीवित भू-समाधि वि.सं. १६६४ वैशाख अक्षय तृतीयामा भएको थियो।",
-      "link": "/heritage/nanak-math/#festivals"
     },
     {
       "id": "nanak-tradition",
@@ -323,7 +312,7 @@
       "directions": true,
       "q_en": "Where is Mhepi Ajima?",
       "q_ne": "म्हेपी अजिमा कहाँ छ?",
-      "a_en": "The temple of Yogambar Jnaneshwari Mhepi Ajima is in Naya Bazar, Ward No. 16 of Kathmandu Metropolitan City.",
+      "a_en": "The temple of Yogambar Gyaneshwari Mhepi Ajima is in Naya Bazar, Ward No. 16 of Kathmandu Metropolitan City.",
       "a_ne": "योगाम्बर ज्ञानेश्वरी म्हेपी अजिमाको मन्दिर काठमाडौं महानगरपालिका वडा नं. १६, नयाँ बजारमा छ।",
       "link": "/heritage/mhepi-ajima/#how-to-visit"
     },
@@ -357,8 +346,8 @@
       "priority": 4,
       "q_en": "Is there an entry fee?",
       "q_ne": "प्रवेश शुल्क लाग्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "No, there is no entry fee.",
+      "a_ne": "होइन, प्रवेश शुल्क लाग्दैन ।",
       "link": "/contact/"
     },
     {
@@ -368,8 +357,8 @@
       "priority": 5,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "We don't have this information yet. Please ask at the temple before taking photos, especially of the shrine and of people, or contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। फोटो खिच्नुअघि, विशेषगरी देवस्थल र मानिसहरूको, मन्दिरमा सोध्नुहोस् वा वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "Yes, you can take photos, but not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा मिल्दैन । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/contact/"
     },
     {
@@ -391,7 +380,7 @@
       "photo": true,
       "q_en": "What is Mhepi Ajima?",
       "q_ne": "म्हेपी अजिमा के हो?",
-      "a_en": "Mhepi Ajima is the temple of the goddess Yogambar Jnaneshwari Mhepi Ajima in Naya Bazar, Ward No. 16. It is looked after by the Mhepi Conservation and Management Committee.",
+      "a_en": "Mhepi Ajima is the temple of the goddess Yogambar Gyaneshwari Mhepi Ajima in Naya Bazar, Ward No. 16. It is looked after by the Mhepi Conservation and Management Committee.",
       "a_ne": "म्हेपी अजिमा वडा नं. १६, नयाँ बजारमा रहेको योगाम्बर ज्ञानेश्वरी म्हेपी अजिमाको मन्दिर हो। यसको हेरचाह म्हेयपि संरक्षण तथा व्यवस्थापन समितिले गर्छ।",
       "link": "/heritage/mhepi-ajima/#history"
     },
@@ -402,7 +391,7 @@
       "priority": 2,
       "q_en": "How old is it?",
       "q_ne": "यो कति पुरानो हो?",
-      "a_en": "We don't know when the temple was founded yet. Its inscriptions record donations between Nepal Sambat 1120 and 1134 (about VS 2056–2070), and its bhajan house was built in VS 2029.",
+      "a_en": "We don't know when the temple was founded yet. Its inscriptions record donations between Nepal Sambat 1120 and 1134 (about VS 2056–2070), and its bhajan house was built in B.S. 2029.",
       "a_ne": "मन्दिर कहिले स्थापना भयो भन्ने हामीलाई अझै थाहा छैन। यहाँका अभिलेखमा नेपाल संवत् ११२० देखि ११३४ (करिब वि.सं. २०५६–२०७०) सम्मका दानको विवरण छ, र भजन घर वि.सं. २०२९ मा बनेको थियो।",
       "link": "/heritage/mhepi-ajima/#inscriptions"
     },
@@ -413,8 +402,8 @@
       "priority": 4,
       "q_en": "What festivals are held there?",
       "q_ne": "यहाँ कुन कुन चाड मनाइन्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "Two main events are held at this temple: Charhe and the yearly jatra. Charhe is the main puja, celebrated on the fourteenth day of the dark fortnight (Krishna Paksha Chaturdashi). The yearly jatra takes place around the full moon of Chaitra, where images of the Ashtamatrika goddesses are brought on a palanquin (khat) for worship, a fair (mela), and prasad distribution.",
+      "a_ne": "यस मन्दिरमा मुख्यतया चह्रे र वार्षिक जात्रा मनाइन्छ। चह्रे यहाँको मुख्य पूजा हो, जुन कृष्ण पक्ष चतुर्दशीका दिन गरिन्छ । वार्षिक जात्रा चैत शुक्ल चतुर्दशी र पूर्णिमाको अवसरमा मनाइन्छ, जसमा अष्टमातृका देवीका मूर्तिहरूलाई खटमा राखेर ल्याई पूजा, मेला र प्रसाद वितरण गर्ने गरिन्छ ।",
       "link": "/contact/"
     },
     {
@@ -435,7 +424,7 @@
       "priority": 6,
       "q_en": "What do the inscriptions record?",
       "q_ne": "अभिलेखमा के लेखिएको छ?",
-      "a_en": "They record donations between Nepal Sambat 1120 and 1134, including a two-tiered brass roof offered in NS 1120 (VS 2056) and metal-sheet work on the main temple.",
+      "a_en": "They record donations between Nepal Sambat 1120 and 1134, including a two-tiered brass roof offered in NS 1120 (B.S. 2056) and metal-sheet work on the main temple.",
       "a_ne": "तिनमा नेपाल संवत् ११२० देखि ११३४ सम्मका दानको विवरण छ, जसमा ने.सं. ११२० (वि.सं. २०५६) मा चढाइएको पित्तलको दुईतह छाना र मूल मन्दिरमा छाइएको धातुको पाता पर्छन्।",
       "link": "/heritage/mhepi-ajima/#inscriptions"
     },
