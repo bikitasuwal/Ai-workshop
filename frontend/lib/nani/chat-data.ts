@@ -53,6 +53,7 @@ const SITES: { slug: string; name: Record<Locale, string> }[] = [
       ne: "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासिन नानक मठ)",
     },
   },
+  { slug: "koncha-dyo", name: { en: "Koncha Dyo", ne: "कोंचा द्यो" } },
 ];
 
 /** Ward 16 office details used by {address} {phone} {email} {team} placeholders. */
@@ -108,7 +109,7 @@ export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; ac
   { slug: "22-dhara", label: { en: "22 Dhara", ne: "२२ धारा" }, active: false },
   { slug: "pyatho-ajima", label: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" }, active: false },
   { slug: "siddhi-ganesh", label: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" }, active: false },
-  { slug: "koncha-dyo", label: { en: "Koncha Dyo", ne: "कोंचा द्यो" }, active: false },
+  { slug: "koncha-dyo", label: { en: "Koncha Dyo", ne: "कोंचा द्यो" }, active: true },
 ];
 
 export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["nani"]): ChatData {
