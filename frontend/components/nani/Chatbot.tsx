@@ -11,16 +11,14 @@ import { getNaniChatData, getNaniContact } from "@/lib/nani/chat-data";
 const loadPanel = () => import("@/components/nani/ChatPanel");
 const LazyChatPanel = lazy(loadPanel);
 
-/** Half-body cut-out (scripts/optimize-images.ts): 130 px tall below 768 px, 260 px from 768 px. */
-const FIGURE_SRCSET =
-  "/images/nani/nani-figure-130.webp 104w, /images/nani/nani-figure-260.webp 207w, /images/nani/nani-figure-520.webp 414w";
-const FIGURE_SIZES = "(min-width: 48rem) 207px, 104px";
+/** Nani's full picture, shown on hover at a moderate size above her face. */
+const FIGURE_SRC = "/images/nani/nani.png";
 
 /**
  * Floating "How can I help?" button, bottom-right, on every page.
  * Side offsets use max(gap, safe-area inset) so they stay clear of a notch.
- * Also opens on the site's "open-chat" event, so the existing AskButton/AskNudge
- * entry points keep working and bring up Nani instead of the old AI guide.
+ * The site's AskButton/AskNudge icons still open the separate AI guide
+ * (components/chat/ChatProvider.tsx); Nani opens only from her own button.
  *
  * Nani is her round face; hovering over her with a mouse shows the big half-body figure
  * and her speech bubble. Touch screens have no hover (Tailwind's hover: variant only
@@ -30,6 +28,7 @@ export default function Chatbot() {
   const { language, dict } = useLanguage();
   const labels = dict.components.nani;
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const data = getNaniChatData(language, labels);
@@ -44,9 +43,7 @@ export default function Chatbot() {
       const scale = window.devicePixelRatio > 1 ? 2 : 1;
       for (const size of [28, 40]) new Image().src = `/images/nani/nani-${size * scale}.webp`;
       if (window.matchMedia("(hover: hover)").matches) {
-        const figure = new Image();
-        figure.sizes = FIGURE_SIZES;
-        figure.srcset = FIGURE_SRCSET;
+        new Image().src = FIGURE_SRC;
       }
     };
     if ("requestIdleCallback" in window) {
@@ -57,20 +54,15 @@ export default function Chatbot() {
     return () => clearTimeout(timer);
   }, []);
 
-  // AskButton/AskNudge fire this event; Nani is the guide now, so it opens her chat.
-  useEffect(() => {
-    const onOpenChat = () => setOpen(true);
-    window.addEventListener("open-chat", onOpenChat);
-    return () => window.removeEventListener("open-chat", onOpenChat);
-  }, []);
-
   function close() {
     setOpen(false);
     buttonRef.current?.focus(); // give focus back to the button that opened the chat
   }
 
-  // While the chat is open, hovering does not bring up the big figure or the bubble.
-  const onHover = open ? "" : "group-hover:block";
+  // JS hover state (not CSS group-hover): some machines report (hover: none)
+  // even with a mouse, which would keep the picture and bubble hidden forever.
+  // While the chat is open, hovering does not bring up the picture or the bubble.
+  const showHover = hovered && !open;
 
   return (
     <>
@@ -82,7 +74,9 @@ export default function Chatbot() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => (open ? close() : setOpen(true))}
-        className="nani-fab group fixed right-[max(1rem,env(safe-area-inset-right))] bottom-4 z-[90] block text-left md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-6"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        className="nani-fab fixed right-[max(1rem,env(safe-area-inset-right))] bottom-4 z-[90] block cursor-pointer text-left md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-6"
         style={{ marginBottom: "env(safe-area-inset-bottom)" }}
       >
         {/* invisible (not hidden) on hover: the face keeps its box, so the pointer stays over the button. */}
@@ -90,29 +84,27 @@ export default function Chatbot() {
           size={56}
           alt=""
           animated
-          className={`size-14 shadow-lg ring-4 ring-crimson ${open ? "" : "group-hover:invisible"}`}
+          className={`size-14 shadow-lg ring-4 ring-crimson ${showHover ? "invisible" : ""}`}
         />
-        {/* The big figure stands on the bottom edge of the screen, over the face. display:none until
+        {/* Nani's picture stands on the bottom edge of the screen, over the face. display:none until
             hovered, so phones never download it. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- static export: no image server */}
         <img
-          src="/images/nani/nani-figure-260.webp"
-          srcSet={FIGURE_SRCSET}
-          sizes={FIGURE_SIZES}
-          width={207}
-          height={260}
+          src={FIGURE_SRC}
+          width={320}
+          height={477}
           alt=""
           loading="lazy"
           decoding="async"
-          className={`nani-figure-animated absolute -right-2 -bottom-4 hidden h-[130px] w-auto max-w-none drop-shadow-lg md:-right-2 md:-bottom-6 md:h-[260px] ${onHover}`}
+          className={`nani-figure-animated absolute -right-2 -bottom-4 h-[180px] w-auto max-w-none rounded-2xl object-cover drop-shadow-lg md:-right-2 md:-bottom-6 md:h-[220px] ${showHover ? "block" : "hidden"}`}
         />
         <span className="sr-only">{labels.bubble}</span>
         {/* The speech bubble, shown with the big figure: above her below 768 px, to the left of her face (into the page) from 768 px. */}
         <span
           aria-hidden="true"
-          className={`absolute right-0 bottom-[7.5rem] hidden w-52 rounded-2xl rounded-br-sm bg-brick px-3 py-2 text-sm leading-snug font-bold text-white shadow-lg ring-2 ring-white md:right-[11.5rem] md:bottom-[8rem] md:w-60 md:text-base ${onHover}`}
+          className={`absolute right-0 bottom-[12rem] w-52 rounded-2xl rounded-br-sm bg-brick px-3 py-2 text-sm leading-snug font-bold text-white shadow-lg ring-2 ring-white md:right-[7rem] md:bottom-[8rem] md:w-60 md:text-base ${showHover ? "block" : "hidden"}`}
         >
-          {labels.bubble}
+          {labels.hover}
         </span>
       </button>
 

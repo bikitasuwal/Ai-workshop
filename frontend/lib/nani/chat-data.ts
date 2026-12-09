@@ -97,6 +97,20 @@ interface FaqFile {
 const faq = faqFile as FaqFile;
 const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
 
+/**
+ * The six places shown on the chat's opening screen ("What do you want to know
+ * about"). `active` sites have prepared answers in faq.json (`site` slug); the
+ * rest are placeholders — their buttons render but do nothing for now.
+ */
+export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; active: boolean }[] = [
+  { slug: "mhepi-ajima", label: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" }, active: true },
+  { slug: "nanak-math", label: { en: "Nanak Math", ne: "नानक मठ" }, active: true },
+  { slug: "22-dhara", label: { en: "22 Dhara", ne: "२२ धारा" }, active: false },
+  { slug: "pyatho-ajima", label: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" }, active: false },
+  { slug: "siddhi-ganesh", label: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" }, active: false },
+  { slug: "koncha-dyo", label: { en: "Koncha Dyo", ne: "कोंचा द्यो" }, active: false },
+];
+
 export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["nani"]): ChatData {
   const fill = (text: string) =>
     text
