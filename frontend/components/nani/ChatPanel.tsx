@@ -106,14 +106,20 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
   // The options for the current step.
   let options: { key: string; label: string; onClick: () => void; style?: "nav" | "site" | "full"; disabled?: boolean }[] = [];
   if (view.kind === "topics") {
-    // The opening screen: the six places. Only the two with prepared answers are live.
-    options = NANI_GUIDE_SITES.map((site) => ({
-      key: site.slug,
-      label: site.label[lang],
-      onClick: site.active ? () => chooseSite(site) : () => {},
-      style: "site" as const,
-      disabled: !site.active,
-    }));
+    // The opening screen: the six places, then the site-less questions. Only the
+    // two places with prepared answers are live.
+    options = [
+      ...NANI_GUIDE_SITES.map((site) => ({
+        key: site.slug,
+        label: site.label[lang],
+        onClick: site.active ? () => chooseSite(site) : () => {},
+        style: "site" as const,
+        disabled: !site.active,
+      })),
+      ...data.entries
+        .filter((entry) => entry.site === null && entry.id !== askedId)
+        .map((entry) => ({ key: entry.id, label: entry.question, onClick: () => chooseQuestion(entry) })),
+    ];
   } else if (view.kind === "site") {
     options = [
       ...data.entries
@@ -260,7 +266,7 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
           <>
             {/* The six places: 1 per row on mobile, 2 per row on desktop, sized by content. */}
             <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
-              {options.filter((o) => o.key !== "not-here").map((option) => (
+              {options.filter((o) => o.style === "site").map((option) => (
                 <li key={option.key}>
                   <button
                     type="button"
@@ -273,6 +279,23 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                 </li>
               ))}
             </ul>
+            {/* Site-less questions (contact, website info…) as normal question buttons. */}
+            {options.some((o) => !o.style && o.key !== "not-here") && (
+              <ul className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
+                {options
+                  .filter((o) => !o.style && o.key !== "not-here")
+                  .map((option, i, arr) => (
+                    <li
+                      key={option.key}
+                      className={option.label.length > 60 || (arr.length % 2 === 1 && i === arr.length - 1) ? "md:col-span-2" : undefined}
+                    >
+                      <button type="button" onClick={option.onClick} disabled={option.disabled} className={optionClass(option.style)}>
+                        {option.label}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            )}
             {options
               .filter((o) => o.key === "not-here")
               .map((option) => (

@@ -1,0 +1,125 @@
+{
+  "site": "koncha-dyo",
+  "entries": [
+    {
+      "id": "koncha-where",
+      "site": "koncha-dyo",
+      "topic": "visit",
+      "priority": 1,
+      "directions": false,
+      "q_en": "Where is Koncha Dyo?",
+      "q_ne": "कोचा द्यः कहाँ छ?",
+      "a_en": "Koncha Dyo, also known as Ghyampethan, is a religious and cultural heritage site in Ward 16, Balaju. The surrounding locality was historically known as Sallaghari.",
+      "a_ne": "कोचा द्यः, जुनलाई घ्याम्पेठन पनि भनिन्छ, वाडा नं. १६, बालाजुमास्थित एउटा धार्मिक र सांस्कृतिक सम्पदा स्थल हो। वरिपरिको क्षेत्रलाई ऐतिहासिक रूपमा सल्लाघरी भनिन्थ्यो।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-open",
+      "site": "koncha-dyo",
+      "topic": "visit",
+      "priority": 2,
+      "directions": false,
+      "q_en": "When is it open?",
+      "q_ne": "कति बजे खुल्छ?",
+      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
+      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वाडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-fee",
+      "site": "koncha-dyo",
+      "topic": "visit",
+      "priority": 3,
+      "directions": false,
+      "q_en": "Is there an entry fee?",
+      "q_ne": "प्रवेश शुल्क लाग्छ?",
+      "a_en": "No, there is no entry fee.",
+      "a_ne": "होइन, प्रवेश शुल्क लाग्दैन ।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-photos",
+      "site": "koncha-dyo",
+      "topic": "visit",
+      "priority": 4,
+      "directions": false,
+      "q_en": "Can I take photos?",
+      "q_ne": "फोटो खिच्न मिल्छ?",
+      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
+      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वाडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-what",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 1,
+      "directions": false,
+      "q_en": "What is Koncha Dyo?",
+      "q_ne": "कोचा द्यः के हो?",
+      "a_en": "Koncha Dyo is a religious and cultural heritage site in Ward 16, Balaju, closely associated with the traditional practices of the local Newar community. Its unusual vessel-like form and connection with traditional offerings make it distinctive.",
+      "a_ne": "कोचा द्यः वाडा नं. १६, बालाजुमा अवस्थित एउटा धार्मिक र सांस्कृतिक सम्पदा स्थल हो, जुन स्थानीय नेवार समुदायको परम्परागत चलनसँग नजिक सम्बन्धित छ।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-names",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 2,
+      "directions": false,
+      "q_en": "What other names does Koncha Dyo have?",
+      "q_ne": "कोचा द्यःका अरू नाम के के हुन्?",
+      "a_en": "Koncha Dyo is also known as Ghyampethan. The surrounding locality was historically known as Sallaghari.",
+      "a_ne": "कोचा द्योलाई घ्याम्पेठन पनि भनिन्छ। वरिपरिको क्षेत्रलाई ऐतिहासिक रूपमा सल्लाघरी भनिन्थ्यो।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-vessel",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 3,
+      "directions": false,
+      "q_en": "Why does Koncha Dyo look like a vessel?",
+      "q_ne": "कोचा द्यः किन भाँडोजस्तो देखिन्छ?",
+      "a_en": "The structure of Koncha Dyo resembles a traditional Gagro, a vessel historically used in Newar households for storing liquids. Within traditional Newar practices, certain objects held religious significance through their use in offerings and ceremonies.",
+      "a_ne": "कोचा द्यःको संरचना परम्परागत गाग्रोसँग मिल्दो छ। गाग्रो नेवार घरहरूमा तरल पदार्थ राख्न प्रयोग हुने भाँडो हो।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-offerings",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 4,
+      "directions": false,
+      "q_en": "What offerings are made at Koncha Dyo?",
+      "q_ne": "कोचा द्यःमा कस्तो अर्पण गरिन्छ?",
+      "a_en": "According to local belief, jaad is considered an appropriate offering at Koncha Dyo. The site also has a traditional connection with Samay Baje, an important Newar food offering and cultural practice associated with religious ceremonies and community celebrations.",
+      "a_ne": "स्थानीय विश्वासअनुसार जाड कोचा द्यःमा उपयुक्त अर्पण मानिन्छ। स्थलको परम्परागत सम्बन्ध समय बाजेसँग पनि छ, जुन धार्मिक चाड र सामुदायिक उत्सवसँग सम्बन्धित नेवार खाद्य अर्पण र सांस्कृतिक चलन हो।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-marriage",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 5,
+      "directions": false,
+      "q_en": "Is Koncha Dyo connected to marriage?",
+      "q_ne": "कोचा द्यःको विवाहसँग के सम्बन्ध छ?",
+      "a_en": "Yes. According to local accounts, newly married couples visit Koncha Dyo to seek blessings for a happy, prosperous and successful married life.",
+      "a_ne": "हो। स्थानीय विवरणअनुसार नवविवाहित जोडीहरूले सुखी र सफल वैवाहिक जीवनको आशीर्वाद माग्न कोचा द्यः घुम्न जान्छन्।",
+      "link": "/places"
+    },
+    {
+      "id": "koncha-care",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 6,
+      "directions": false,
+      "q_en": "Who looks after Koncha Dyo?",
+      "q_ne": "कोचा द्यःको हेरचाह कसले गर्छ?",
+      "a_en": "The continued maintenance of Koncha Dyo depends largely on the involvement of the local community. Religious activities and the general upkeep of the site are supported through the participation of residents and the local Puja Samiti.",
+      "a_ne": "कोचा द्यःको निरन्तर मर्मत अझै धेरै हदसम्म स्थानीय समुदायको सहभागितामै निर्भर छ। धार्मिक गतिविधि र स्थलको हेरचाह बासिन्दा र स्थानीय पूजा समितिले सहयोग गर्छन्।",
+      "link": "/places"
+    }
+  ]
+}

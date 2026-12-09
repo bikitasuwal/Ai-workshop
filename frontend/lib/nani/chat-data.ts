@@ -13,6 +13,9 @@
  */
 
 import faqFile from "./faq.json";
+import mhepiAjimaFaq from "./faq-mhepi-ajima.json";
+import nanakMathFaq from "./faq-nanak-math.json";
+import konchaDyoFaq from "./faq-koncha-dyo.json";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -95,7 +98,17 @@ interface FaqFile {
   }[];
 }
 
-const faq = faqFile as FaqFile;
+// faq.json holds the shared topics/suggestions and site-less entries; each
+// site's questions and answers live in their own faq-<site>.json file.
+const faq = {
+  ...faqFile,
+  entries: [
+    ...(faqFile as FaqFile).entries,
+    ...(mhepiAjimaFaq as { entries: FaqFile["entries"] }).entries,
+    ...(nanakMathFaq as { entries: FaqFile["entries"] }).entries,
+    ...(konchaDyoFaq as { entries: FaqFile["entries"] }).entries,
+  ],
+} as FaqFile;
 const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
 
 /**
