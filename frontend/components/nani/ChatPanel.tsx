@@ -8,12 +8,13 @@
  * The chat's links do not prefetch.
  */
 import Link from "next/link";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 import NaniAvatar from "@/components/nani/NaniAvatar";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import type { ChatData, ChatEntry, ChatMapPoint } from "@/lib/nani/chat-data";
+import type { ChatData, ChatEntry, ChatMapPoint, ChatPhoto } from "@/lib/nani/chat-data";
 import { NANI_GUIDE_SITES } from "@/lib/nani/chat-data";
 import type { Locale } from "@/i18n/config";
 import { GPS_DESTINATIONS, type GpsDestination } from "@/lib/map/destinations";
@@ -40,6 +41,11 @@ function mapPointFor(entry: ChatEntry | undefined): ChatMapPoint | null {
   return dest
     ? { lat: dest.lat, lng: dest.lng, name: dest.name, nameNe: dest.nameNe, order: dest.routeOrder }
     : null;
+}
+
+/** The cover photo to show above the "Read more" link. */
+function photoFor(entry: ChatEntry | undefined): ChatPhoto | null {
+  return entry?.photo ?? null;
 }
 
 export interface ChatPanelProps {
@@ -228,6 +234,7 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
         {messages.map((message, index) => {
           const entry = entryFor(message);
           const mapPoint = message.from === "bot" ? mapPointFor(entry) : null;
+          const photo = message.from === "bot" ? photoFor(entry) : null;
           return (
           <div key={index} className={message.from === "user" ? "flex justify-end" : "flex items-end justify-start gap-2"}>
             {/* Small static Nani beside her messages. alt="": the sr-only "Nani:" prefix below already names her. */}
@@ -262,6 +269,18 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                   point={mapPoint}
                   label={labels.locationMap.replace("{name}", lang === "ne" ? mapPoint.nameNe : mapPoint.name)}
                 />
+              )}
+              {/* Photo preview above the "Read more" link. */}
+              {photo && (
+                <div className="mt-2 h-32 w-full max-w-[260px] overflow-hidden rounded-lg">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={260}
+                    height={128}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               )}
               {message.from === "bot" && entry?.links?.map((link) =>
                 link.external ? (

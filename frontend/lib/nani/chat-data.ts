@@ -19,6 +19,7 @@ import konchaDyoFaq from "./faq-koncha-dyo.json";
 import siddhiGaneshFaq from "./faq-siddhi-ganesh.json";
 import pyathoAjimaFaq from "./faq-pyatho-ajima.json";
 import dharaFaq from "./faq-22-dhara.json";
+import { media as galleryMedia, type AlbumId } from "@/lib/gallery";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -31,6 +32,12 @@ export interface ChatLink {
 export interface ChatTopic {
   id: string;
   label: string;
+}
+
+/** A gallery photo shown above an answer's "Read more" link. */
+export interface ChatPhoto {
+  src: string;
+  alt: string;
 }
 
 /** A place the chat's live mini map can show above an answer's map link. */
@@ -53,6 +60,8 @@ export interface ChatEntry {
   links: ChatLink[];
   /** Set for answers whose map link is not one of the heritage map destinations. */
   mapPoint: ChatMapPoint | null;
+  /** Optional cover photo shown above the "Read more" link for site answers. */
+  photo: ChatPhoto | null;
 }
 
 export interface ChatData {
@@ -161,6 +170,25 @@ const MAP_IDS: Record<string, string> = {
   "siddhi-ganesh": "gps-siddhi-ganesh",
 };
 
+/** Map site slug to gallery album ID. */
+const SITE_ALBUM: Record<string, AlbumId> = {
+  "mhepi-ajima": "mhepi-ajima",
+  "nanak-math": "nanak-math",
+  "koncha-dyo": "koncha-dyo",
+  "22-dhara": "dhara",
+  "pyatho-ajima": "ajima",
+  "siddhi-ganesh": "siddhi-ganesh",
+};
+
+/** Get photos for a site's gallery album (cyclic assignment for questions). */
+function photosForSite(siteSlug: string): ChatPhoto[] {
+  const albumId = SITE_ALBUM[siteSlug];
+  if (!albumId) return [];
+  return galleryMedia
+    .filter((item) => item.album === albumId && item.type === "photo")
+    .map((item) => ({ src: item.src, alt: item.caption.en }));
+}
+
 export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; active: boolean }[] = [
   { slug: "mhepi-ajima", label: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" }, active: true },
   { slug: "nanak-math", label: { en: "Nanak Math", ne: "नानक मठ" }, active: true },
@@ -194,6 +222,12 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
   const topicOrder = (id: string | null) =>
     id === null ? allTopics.length : allTopics.findIndex((topic) => topic.id === id);
 
+  // Build photo lists per site for cyclic assignment.
+  const sitePhotos: Record<string, ChatPhoto[]> = {};
+  SITES.forEach((site) => {
+    sitePhotos[site.slug] = photosForSite(site.slug);
+  });
+
   const entries: ChatEntry[] = faq.entries.map((entry) => {
     const links: ChatLink[] = [];
     if (entry.directions && entry.site) {
@@ -218,6 +252,14 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
           order: entry.mapPoint.order,
         }
       : null;
+    // Assign photo cyclically based on entry index within the site's entries.
+    let photo: ChatPhoto | null = null;
+    if (entry.site && sitePhotos[entry.site] && sitePhotos[entry.site].length > 0) {
+      const siteEntries = faq.entries.filter((e) => e.site === entry.site);
+      const entryIndex = siteEntries.findIndex((e) => e.id === entry.id);
+      const photos = sitePhotos[entry.site];
+      photo = photos[entryIndex % photos.length];
+    }
     return {
       id: entry.id,
       topic,
@@ -227,6 +269,7 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
       note: null,
       links,
       mapPoint,
+      photo,
     };
   });
   const priority = new Map(faq.entries.map((entry) => [entry.id, entry.priority]));
