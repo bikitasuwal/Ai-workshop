@@ -6,7 +6,7 @@
       "site": "22-dhara",
       "topic": "visit",
       "priority": 1,
-      "directions": false,
+      "directions": true,
       "q_en": "Where is 22 Dhara?",
       "q_ne": "२२ धारा कहाँ छ?",
       "a_en": "22 Dhara (Balaju Baisdhara) is a historic water-spout complex in Balaju, inside the Balaju garden (Mahendra Park) area of Ward No. 16, Kathmandu.",

@@ -228,14 +228,15 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                   </span>
                 </span>
               )}
-              {entry?.note && <span className="mt-1 block text-sm text-ink/80 italic">{entry.note}</span>}
-              {entry?.links?.map((link) =>
+              {message.from === "bot" && entry?.note && <span className="mt-1 block text-sm text-ink/80 italic">{entry.note}</span>}
+              {message.from === "bot" && entry?.links?.map((link) =>
                 link.external ? (
                   <a
                     key={link.href}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={onClose}
                     className="mt-1 block font-bold text-crimson underline underline-offset-4"
                   >
                     {link.label} <span className="sr-only">{labels.newTab}</span>
@@ -246,6 +247,7 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                     key={link.href}
                     href={link.href}
                     prefetch={false}
+                    onClick={onClose}
                     className="mt-1 block font-bold text-crimson underline underline-offset-4"
                   >
                     {link.label}

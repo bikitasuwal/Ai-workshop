@@ -6,7 +6,7 @@
       "site": "siddhi-ganesh",
       "topic": "visit",
       "priority": 1,
-      "directions": false,
+      "directions": true,
       "q_en": "Where is Siddhi Ganesh Temple?",
       "q_ne": "सिद्धि गणेश मन्दिर कहाँ छ?",
       "a_en": "Siddhi Ganesh Temple is in Sallaghari, Balaju, in Ward No. 16 of Kathmandu Metropolitan City.",

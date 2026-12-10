@@ -101,6 +101,8 @@ interface FaqFile {
     a_en: string;
     a_ne: string;
     link?: string | null;
+    /** Optional custom label for the "Read more" link (per language). */
+    linkLabel?: Record<Locale, string>;
   }[];
 }
 
@@ -125,6 +127,26 @@ const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
  * about"). `active` sites have prepared answers in faq.json (`site` slug); the
  * rest are placeholders — their buttons render but do nothing for now.
  */
+/** Each site's own page — "Read more" in an answer leads here. /contact/ links stay as they are. */
+const SITE_PAGES: Record<string, string> = {
+  "mhepi-ajima": "/mhepi-ajima",
+  "nanak-math": "/nanak-mantha",
+  "koncha-dyo": "/koncha-dyo",
+  "22-dhara": "/dhara",
+  "pyatho-ajima": "/ajima",
+  "siddhi-ganesh": "/siddhi-ganesh",
+};
+
+/** Each site's marker id on the /map page — "View on 3D Map" opens it focused there. */
+const MAP_IDS: Record<string, string> = {
+  "mhepi-ajima": "gps-mhepi-ajima",
+  "nanak-math": "gps-nanak-math",
+  "koncha-dyo": "gps-koncha-dyo",
+  "22-dhara": "gps-balaju-22-dhara",
+  "pyatho-ajima": "gps-pyatho-ajima",
+  "siddhi-ganesh": "gps-siddhi-ganesh",
+};
+
 export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; active: boolean }[] = [
   { slug: "mhepi-ajima", label: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" }, active: true },
   { slug: "nanak-math", label: { en: "Nanak Math", ne: "नानक मठ" }, active: true },
@@ -161,12 +183,16 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
   const entries: ChatEntry[] = faq.entries.map((entry) => {
     const links: ChatLink[] = [];
     if (entry.directions && entry.site) {
-      // The original links to its own 3D map; this site has none, so the href is
-      // kept in the same shape and simply has no page behind it yet.
-      links.push({ href: `/map/?site=${entry.site}`, label: labels.viewOnMap, external: false });
+      const dest = MAP_IDS[entry.site] ?? entry.site;
+      links.push({ href: `/map/?dest=${dest}`, label: labels.viewOnMap, external: false });
     }
-    if (entry.link) {
-      links.push({ href: entry.link, label: labels.readMore, external: false });
+    // Site answers always link to that site's own page — the old per-question
+    // paths (/heritage/…, /contact/, /places) are dead ends on this site, and
+    // "we don't know" answers already show the ward phone inline via {phone}.
+    const sitePage = entry.site ? SITE_PAGES[entry.site] : undefined;
+    const linkHref = sitePage ?? entry.link;
+    if (linkHref) {
+      links.push({ href: linkHref, label: entry.linkLabel?.[lang] ?? labels.readMore, external: false });
     }
     const topic = topicIdOf(entry.site, entry.topic);
     return {

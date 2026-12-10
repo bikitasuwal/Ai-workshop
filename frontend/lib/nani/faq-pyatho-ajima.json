@@ -6,7 +6,7 @@
       "site": "pyatho-ajima",
       "topic": "visit",
       "priority": 1,
-      "directions": false,
+      "directions": true,
       "q_en": "Where is Pyatho Ajima?",
       "q_ne": "प्याठो अजिमा कहाँ छ?",
       "a_en": "Pyatho Ajima is a historic mother-goddess sanctuary in Ward No. 16 of Kathmandu Metropolitan City, Nepal.",

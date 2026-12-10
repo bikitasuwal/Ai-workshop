@@ -6,7 +6,7 @@
       "site": "koncha-dyo",
       "topic": "visit",
       "priority": 1,
-      "directions": false,
+      "directions": true,
       "q_en": "Where is Koncha Dyo?",
       "q_ne": "कोचा द्यः कहाँ छ?",
       "a_en": "Koncha Dyo, also known as Ghyampethan, is a religious and cultural heritage site in Ward 16, Balaju. The surrounding locality was historically known as Sallaghari.",
