@@ -13,6 +13,12 @@
       href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&family=Alegreya+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;700&family=Playfair+Display:wght@600;700&display=swap"
     />
     <link rel="stylesheet" href="museum.css" />
+    <style>
+      /* Language is controlled by the parent site's navbar (?lang=...). Hide the embed's built-in switch. */
+      a[href^="?lang="][hreflang] {
+        display: none !important;
+      }
+    </style>
     <script type="module" src="museum.js"></script>
   </head>
   <body class="flex min-h-screen flex-col">
