@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Compass, Image as ImageIcon, Plus } from "lucide-react";
+import { ArrowRight, Compass, Image as ImageIcon, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { ADDITIONAL_HERITAGE_SITES, type AdditionalHeritageSite } from "@/lib/additionalHeritage";
 
@@ -317,6 +318,31 @@ export default function PlaceDetailPage({
           </div>
         </div>
       </section>
+
+      {site.next && (
+        <section className="relative isolate overflow-hidden bg-wood px-4 py-14 text-cream sm:px-6 lg:px-8 lg:py-20">
+          <Image
+            src={site.next.hero}
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover opacity-35"
+          />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-wood via-wood/70 to-wood/80" aria-hidden />
+          <div className="mx-auto max-w-5xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold">
+              {isNepali ? "अर्को हेर्नुहोस्" : "Continue to"}
+            </p>
+            <Link
+              href={site.next.href}
+              className="group mt-4 inline-flex items-center gap-4 font-display text-4xl transition-colors hover:text-marigold sm:text-6xl"
+            >
+              {site.next.name[language]}
+              <ArrowRight className="h-8 w-8 transition-transform duration-500 group-hover:translate-x-3 sm:h-11 sm:w-11" />
+            </Link>
+          </div>
+        </section>
+      )}
     </>
   );
 }
