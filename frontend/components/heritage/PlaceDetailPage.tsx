@@ -130,20 +130,28 @@ export default function PlaceDetailPage({
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">
                 {isNepali ? "हेर्नुहोस्" : "Watch"}
               </p>
-              <div className="relative grid aspect-video place-items-center overflow-hidden rounded-3xl bg-wood shadow-xl">
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-brick/70 via-wood to-teal/50"
-                  aria-hidden
-                />
-                <div className="relative text-center text-cream">
-                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-marigold/70 text-marigold">
-                    <span className="ml-1 text-2xl" aria-hidden>▶</span>
-                  </span>
-                  <p className="mt-4 text-sm">
-                    {isNepali ? "थपिएपछि भिडियो यहाँ देखिनेछ" : "Video will appear when added"}
-                  </p>
+              {site.videos?.length ? (
+                <div className="space-y-4">
+                  {site.videos.map((src) => (
+                    <video key={src} src={src} controls playsInline preload="metadata" className="aspect-video w-full rounded-3xl bg-black shadow-xl" />
+                  ))}
                 </div>
-              </div>
+              ) : (
+                <div className="relative grid aspect-video place-items-center overflow-hidden rounded-3xl bg-wood shadow-xl">
+                  <div
+                    className="absolute inset-0 bg-gradient-to-br from-brick/70 via-wood to-teal/50"
+                    aria-hidden
+                  />
+                  <div className="relative text-center text-cream">
+                    <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-marigold/70 text-marigold">
+                      <span className="ml-1 text-2xl" aria-hidden>▶</span>
+                    </span>
+                    <p className="mt-4 text-sm">
+                      {isNepali ? "थपिएपछि भिडियो यहाँ देखिनेछ" : "Video will appear when added"}
+                    </p>
+                  </div>
+                </div>
+              )}
             </section>
 
             <section aria-label={isNepali ? "तस्बिरहरू" : "Photographs"}>
