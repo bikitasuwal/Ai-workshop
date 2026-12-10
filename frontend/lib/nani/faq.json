@@ -58,7 +58,19 @@
       "q_ne": "वडा कार्यालय कहाँ छ?",
       "a_en": "The Ward No. 16 office is in {address}. The 3D map shows its approximate location.",
       "a_ne": "वडा नं. १६ को कार्यालय {address} मा छ। थ्रीडी नक्सामा यसको अनुमानित स्थान देखिन्छ।",
-      "link": "/map/"
+      "link": "/map/",
+      "linkLabel": {
+        "en": "View 3D Map →",
+        "ne": "थ्रीडी नक्सा हेर्नुहोस् →"
+      },
+      "mapPoint": {
+        "lat": 27.729,
+        "lng": 85.3016,
+        "name": {
+          "en": "Ward No. 16 office – Balaju",
+          "ne": "वडा नं. १६ कार्यालय – बालाजु"
+        }
+      }
     },
     {
       "id": "sites",

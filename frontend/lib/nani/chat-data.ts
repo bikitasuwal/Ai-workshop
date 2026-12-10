@@ -33,6 +33,16 @@ export interface ChatTopic {
   label: string;
 }
 
+/** A place the chat's live mini map can show above an answer's map link. */
+export interface ChatMapPoint {
+  lat: number;
+  lng: number;
+  name: string;
+  nameNe: string;
+  /** Marker number, when the point is a numbered stop on the full 3D map. */
+  order?: number;
+}
+
 export interface ChatEntry {
   id: string;
   topic: string | null;
@@ -41,6 +51,8 @@ export interface ChatEntry {
   answer: string;
   note: string | null;
   links: ChatLink[];
+  /** Set for answers whose map link is not one of the heritage map destinations. */
+  mapPoint: ChatMapPoint | null;
 }
 
 export interface ChatData {
@@ -103,6 +115,8 @@ interface FaqFile {
     link?: string | null;
     /** Optional custom label for the "Read more" link (per language). */
     linkLabel?: Record<Locale, string>;
+    /** Optional map point for answers like the ward office that have no heritage map marker. */
+    mapPoint?: { lat: number; lng: number; name: Record<Locale, string>; order?: number } | null;
   }[];
 }
 
@@ -195,6 +209,15 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
       links.push({ href: linkHref, label: entry.linkLabel?.[lang] ?? labels.readMore, external: false });
     }
     const topic = topicIdOf(entry.site, entry.topic);
+    const mapPoint: ChatMapPoint | null = entry.mapPoint
+      ? {
+          lat: entry.mapPoint.lat,
+          lng: entry.mapPoint.lng,
+          name: entry.mapPoint.name[lang],
+          nameNe: entry.mapPoint.name.ne,
+          order: entry.mapPoint.order,
+        }
+      : null;
     return {
       id: entry.id,
       topic,
@@ -203,6 +226,7 @@ export function getNaniChatData(lang: Locale, labels: Dictionary["components"]["
       answer: fill(lang === "ne" ? entry.a_ne : entry.a_en),
       note: null,
       links,
+      mapPoint,
     };
   });
   const priority = new Map(faq.entries.map((entry) => [entry.id, entry.priority]));
