@@ -1,0 +1,149 @@
+{
+  "site": "22-dhara",
+  "entries": [
+    {
+      "id": "dhara-where",
+      "site": "22-dhara",
+      "topic": "visit",
+      "priority": 1,
+      "directions": false,
+      "q_en": "Where is 22 Dhara?",
+      "q_ne": "२२ धारा कहाँ छ?",
+      "a_en": "22 Dhara (Balaju Baisdhara) is a historic water-spout complex in Balaju, inside the Balaju garden (Mahendra Park) area of Ward No. 16, Kathmandu.",
+      "a_ne": "२२ धारा (बालाजु बाइसधारा) वाडा नं. १६, काठमाडौंको बालाजु बगैंचा (महेन्द्र पार्क) क्षेत्रभित्र अवस्थित एक ऐतिहासिक ढुङ्गेधारा सम्पदास्थल हो।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-open",
+      "site": "22-dhara",
+      "topic": "visit",
+      "priority": 2,
+      "directions": false,
+      "q_en": "When is it open?",
+      "q_ne": "कति बजे खुल्छ?",
+      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
+      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-fee",
+      "site": "22-dhara",
+      "topic": "visit",
+      "priority": 3,
+      "directions": false,
+      "q_en": "Is there an entry fee?",
+      "q_ne": "प्रवेश शुल्क लाग्छ?",
+      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
+      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-photos",
+      "site": "22-dhara",
+      "topic": "visit",
+      "priority": 4,
+      "directions": false,
+      "q_en": "Can I take photos?",
+      "q_ne": "फोटो खिच्न मिल्छ?",
+      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
+      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-what",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 1,
+      "directions": false,
+      "q_en": "What is 22 Dhara?",
+      "q_ne": "२२ धारा के हो?",
+      "a_en": "22 Dhara (Balaju Baisdhara) is a monumental public water architecture complex from the 18th century — twenty-two stone spouts carved in the form of the mythical Makara, fed by natural springs, where pilgrims have bathed for centuries.",
+      "a_ne": "२२ धारा (बालाजु बाइसधारा) १८औँ शताब्दीको एक भव्य जल संरचना हो — पौराणिक मकरको स्वरूपमा कुँदिएका २२वटा ढुङ्गेधारा, प्राकृतिक मुहानबाट बग्ने र शताब्दीदेखि तीर्थालुहरूले नुहाउने ठाउँ।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-built",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 2,
+      "directions": false,
+      "q_en": "Who built 22 Dhara?",
+      "q_ne": "२२ धारा कसले बनाएको हो?",
+      "a_en": "It was built in two phases: King Jaya Prakash Malla, the last Malla king of Kathmandu, commissioned the first 21 spouts in B.S. 1774 for pilgrims bathing, and King Rana Bahadur Shah of the Shah dynasty added the 22nd spout in B.S. 1846.",
+      "a_ne": "यो दुई चरणमा बनाइएको हो: काठमाडौंका अन्तिम मल्ल राजा जयप्रकाश मल्लले वि.सं. १८३१ (सन् १७७४) मा तीर्थालुहरूको स्नानका लागि पहिलो २१ धारा बनाउन लगाउनुभयो, र शाहवंशीय राजा रणबहादुर शाहले वि.सं. १८४६ (सन् १७८९) मा २२ औँ धारा थप्नुभयो।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-makara",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 3,
+      "directions": false,
+      "q_en": "Why do the spouts look like makaras?",
+      "q_ne": "धाराहरू किन मकरको आकारका छन्?",
+      "a_en": "Each spout is carved from grey schist stone in the likeness of the Makara — a mythical aquatic creature with a crocodile jaw, elephant trunk and fish tail, regarded as the sacred vehicle of the river goddess Ganga and water deity Varuna.",
+      "a_ne": "प्रत्येक धारा खैरो ढुङ्गामा पौराणिक मकर — गोहीको मुख, हात्तीको सुँड र माछाको पुच्छर भएको जलजीवको स्वरूपमा कुँदिएको छ। मकरलाई गंगा नदीकी देवी र जलदेवता वरुणको वाहन मानिन्छ।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-water",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 4,
+      "directions": false,
+      "q_en": "Where does the water come from?",
+      "q_ne": "पानी कहाँबाट आउँछ?",
+      "a_en": "The water comes from natural gravity springs in the granite watershed of Nagarjun Hill (Jamacho), filtered through deep gravel-sand aquifers — which is why it stays cool in summer and lukewarm in winter.",
+      "a_ne": "पानी नागार्जुन डाँडा (जामाचो) को जलाधार क्षेत्रबाट गुरुत्व बलमा बग्ने प्राकृतिक मुहानबाट आउँछ, र बालुवा-गिट्टीको भूमिगत तहबाट छानिन्छ — यही कारण यो पानी गर्मीमा चिसो र जाडोमा न्यानो रहन्छ।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-shrines",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 5,
+      "directions": false,
+      "q_en": "What shrines are near 22 Dhara?",
+      "q_ne": "२२ धाराको नजिक कस्ता मन्दिरहरू छन्?",
+      "a_en": "The Balaju complex holds important shrines: Bal Narayan (Jalashayana Narayana), a stone sculpture of Vishnu reclining on serpent Shesha in a pool — a royal replica of Budhanilkantha made so kings could worship safely; Jal Bhairav, guardian of the waters; and Shital Mai, protector of children.",
+      "a_ne": "बालाजु परिसरमा महत्त्वपूर्ण मन्दिरहरू छन्: बाल नारायण (जलशयन नारायण) — पोखरीभित्र शेषनागको शय्यामा शयन गरिरहनुभएका विष्णुको ढुङ्गे मूर्ति, बूढानीलकण्ठको राजकीय प्रतिरूप; जल भैरव — जलको रक्षक; र शीतला माई — शिशुको संरक्षक।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-mela",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 6,
+      "directions": false,
+      "q_en": "What is the Baisdhara Mela?",
+      "q_ne": "बाइसधारा मेला के हो?",
+      "a_en": "Baisdhara Mela (Lhuti Punhi or Balaju Purnima) is the annual festival on Chaitra Shukla Purnima. Tens of thousands of pilgrims bathe under all 22 spouts at daybreak, and devotees float butter lamps (diyo) in the ponds in memory of ancestors. Check the exact date with the local Guthi or festival committee.",
+      "a_ne": "बाइसधारा मेला (ल्हुति पुन्हि वा बालाजु पूर्णिमा) चैत्र शुक्ल पूर्णिमामा मनाइन्छ। बिहानै हजारौँ श्रद्धालुहरूले २२ वटै धारामुनि नुहाउँछन्, र पोखरीमा दिवङ्गत पितृहरूको सम्झनामा दियो बगाउने परम्परा छ। ठीक मिति स्थानीय गुठी वा मेला समितिसँग पुष्टि गर्नुहोस्।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-bathing",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 7,
+      "directions": false,
+      "q_en": "Is bathing in 22 Dhara good for skin diseases?",
+      "q_ne": "२२ धारामा नुहाउनाले छालाको रोग निको हुन्छ?",
+      "a_en": "Devotees traditionally believe ritual bathing here cleanses sins and relieves rheumatism and skin ailments — this is recorded as cultural and religious faith, not medical fact. Chemical soaps and detergents are banned under the spouts to protect the water; please bathe respectfully.",
+      "a_ne": "श्रद्धालुहरूले परम्परागत रूपमा यहाँको स्नानले पाप धुने र बाथ तथा छालाका रोग निको भएको मान्दछन् — यो सांस्कृतिक र धार्मिक आस्था हो, चिकित्सा तथ्य होइन। धारामुनि रासायनिक साबुन र डिटर्जेन्ट प्रयोग गर्न कडा प्रतिबन्ध छ; कृपया सम्मानपूर्वक नुहाउनुहोस्।",
+      "link": "/dhara"
+    },
+    {
+      "id": "dhara-park",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 8,
+      "directions": false,
+      "q_en": "What is Mahendra Park?",
+      "q_ne": "महेन्द्र पार्क के हो?",
+      "a_en": "In the 19th–20th century King Mahendra renovated the grounds around 22 Dhara into Mahendra Park (Balaju Garden), adding landscaped ponds and rest houses while keeping the ancient stone spouts intact.",
+      "a_ne": "राजा महेन्द्रको पालामा २२ धाराको वरिपरि महेन्द्र पार्क (बालाजु बगैंचा) बनाइयो।",
+      "link": "/dhara"
+    }
+  ]
+}

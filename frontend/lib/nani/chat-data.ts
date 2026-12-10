@@ -18,6 +18,7 @@ import nanakMathFaq from "./faq-nanak-math.json";
 import konchaDyoFaq from "./faq-koncha-dyo.json";
 import siddhiGaneshFaq from "./faq-siddhi-ganesh.json";
 import pyathoAjimaFaq from "./faq-pyatho-ajima.json";
+import dharaFaq from "./faq-22-dhara.json";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -61,6 +62,7 @@ const SITES: { slug: string; name: Record<Locale, string> }[] = [
   { slug: "koncha-dyo", name: { en: "Koncha Dyo", ne: "कोंचा द्यो" } },
   { slug: "pyatho-ajima", name: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" } },
   { slug: "siddhi-ganesh", name: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" } },
+  { slug: "22-dhara", name: { en: "22 Dhara", ne: "२२ धारा" } },
 ];
 
 /** Ward 16 office details used by {address} {phone} {email} {team} placeholders. */
@@ -113,6 +115,7 @@ const faq = {
     ...(konchaDyoFaq as { entries: FaqFile["entries"] }).entries,
     ...(siddhiGaneshFaq as { entries: FaqFile["entries"] }).entries,
     ...(pyathoAjimaFaq as { entries: FaqFile["entries"] }).entries,
+    ...(dharaFaq as { entries: FaqFile["entries"] }).entries,
   ],
 } as FaqFile;
 const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
@@ -125,7 +128,7 @@ const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
 export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; active: boolean }[] = [
   { slug: "mhepi-ajima", label: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" }, active: true },
   { slug: "nanak-math", label: { en: "Nanak Math", ne: "नानक मठ" }, active: true },
-  { slug: "22-dhara", label: { en: "22 Dhara", ne: "२२ धारा" }, active: false },
+  { slug: "22-dhara", label: { en: "22 Dhara", ne: "२२ धारा" }, active: true },
   { slug: "pyatho-ajima", label: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" }, active: true },
   { slug: "siddhi-ganesh", label: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" }, active: true },
   { slug: "koncha-dyo", label: { en: "Koncha Dyo", ne: "कोंचा द्यो" }, active: true },
