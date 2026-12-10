@@ -23,6 +23,11 @@
   --color-paper: var(--paper);
   --color-teal: var(--teal);
   --color-teal-deep: var(--teal-deep);
+  /* Nani chatbot palette (same values as the ward-16-heritage site). */
+  --color-crimson: #c8102e;
+  --color-sand: #f3e6d8;
+  --color-gold: #d4a017;
+  --color-ink: #2b1a1a;
   --font-display: var(--font-yatra), var(--font-deva), serif;
   --font-sans: var(--font-body), var(--font-deva), system-ui, sans-serif;
 }
@@ -192,3 +197,60 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .video-range { -webkit-appearance: none; appearance: none; background: linear-gradient(to right, var(--marigold) var(--p, 0%), rgb(250 243 227 / 0.25) var(--p, 0%)); border-radius: 999px; outline: none; }
 .video-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }
 .video-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }
+
+/* Nani (chatbot guide): a gentle bob-and-tilt on the floating button. Static for reduced motion. */
+@keyframes nani-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+}
+
+@layer components {
+  .nani-animated {
+    animation: nani-bob 4s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nani-animated {
+    animation: none;
+  }
+}
+
+/* The big floating Nani: a slower, smaller sway than the face avatar, rocking from her base. */
+@keyframes nani-sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+  60% {
+    transform: translateY(-1px) rotate(1deg);
+  }
+}
+
+@layer components {
+  .nani-figure-animated {
+    animation: nani-sway 5s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nani-figure-animated {
+    animation: none;
+  }
+}

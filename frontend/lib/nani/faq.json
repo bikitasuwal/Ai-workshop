@@ -1,0 +1,105 @@
+{
+  "siteTopics": [
+    {
+      "kind": "visit",
+      "label": {
+        "en": "Visiting {site}",
+        "ne": "{site} घुम्न जाँदा"
+      }
+    },
+    {
+      "kind": "about",
+      "label": {
+        "en": "About {site}",
+        "ne": "{site}को बारेमा"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "contact",
+      "label": {
+        "en": "Contact the ward office",
+        "ne": "वडा कार्यालयमा सम्पर्क"
+      }
+    },
+    {
+      "id": "website",
+      "label": {
+        "en": "About this website",
+        "ne": "यो वेबसाइटको बारेमा"
+      }
+    }
+  ],
+  "suggestions": [
+    "nanak-where",
+    "nanak-reach",
+    "nanak-what",
+    "nanak-age"
+  ],
+  "entries": [
+    {
+      "id": "ward-contact",
+      "site": null,
+      "topic": "contact",
+      "priority": 1,
+      "q_en": "How can I contact the ward office?",
+      "q_ne": "वडा कार्यालयमा कसरी सम्पर्क गर्ने?",
+      "a_en": "Ward No. 16 office, {address}. Phone: {phone}. Email: {email}.",
+      "a_ne": "वडा नं. १६ कार्यालय, {address}। फोन: {phone}। इमेल: {email}।",
+      "link": null
+    },
+    {
+      "id": "ward-office-location",
+      "site": null,
+      "topic": "contact",
+      "priority": 2,
+      "q_en": "Where is the ward office?",
+      "q_ne": "वडा कार्यालय कहाँ छ?",
+      "a_en": "The Ward No. 16 office is in {address}. The 3D map shows its approximate location.",
+      "a_ne": "वडा नं. १६ को कार्यालय {address} मा छ। थ्रीडी नक्सामा यसको अनुमानित स्थान देखिन्छ।",
+      "link": "/map/"
+    },
+    {
+      "id": "sites",
+      "site": null,
+      "topic": "website",
+      "priority": 1,
+      "q_en": "Which sites are on this website?",
+      "q_ne": "यस वेबसाइटमा कुन कुन सम्पदा छन्?",
+      "a_en": "This website covers {sites} in Ward No. 16, Kathmandu Metropolitan City, with their history, festivals, photos and visiting details.",
+      "a_ne": "यस वेबसाइटमा काठमाडौं महानगरपालिका वडा नं. १६ का {sites} को इतिहास, चाडपर्व, तस्बिर र भ्रमण जानकारी छ।",
+      "link": "/places",
+      "linkLabel": {
+        "en": "View heritages",
+        "ne": "सम्पदाहरू हेर्नुहोस्"
+      }
+    },
+    {
+      "id": "map",
+      "site": null,
+      "topic": "website",
+      "priority": 2,
+      "q_en": "Is there a map?",
+      "q_ne": "नक्सा छ?",
+      "a_en": "Yes. The 3D map shows the heritage sites and the ward office on a tilted map with terrain and buildings. Select a place in the list to fly to it.",
+      "a_ne": "छ। थ्रीडी नक्सामा सम्पदा स्थल र वडा कार्यालय भू-बनोट र भवनसहित देखिन्छन्। सूचीमा ठाउँ छानेर त्यहाँ पुग्न सकिन्छ।",
+      "link": "/map/",
+      "linkLabel": {
+        "en": "View 3D map",
+        "ne": "३डी नक्सा हेर्नुहोस्"
+      }
+    },
+    {
+      "id": "language",
+      "site": null,
+      "topic": "website",
+      "priority": 5,
+      "q_en": "Is the website available in Nepali too?",
+      "q_ne": "यो वेबसाइट नेपालीमा पनि उपलब्ध छ?",
+      "a_en": "Yes. Use the EN | ने switch at the top of every page to read the same page in English or Nepali.",
+      "a_ne": "छ। प्रत्येक पृष्ठको माथि रहेको EN | ने बटनले त्यही पृष्ठ अंग्रेजी वा नेपालीमा पढ्न सकिन्छ।",
+      "link": null
+    }
+  ]
+}
