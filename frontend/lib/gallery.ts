@@ -1,13 +1,12 @@
 /**
  * lib/gallery.ts: authentic gallery albums and media items.
  *
- * Media items are sourced directly from public/images/22-dhara and
- * public/images/pyatho-ajima, presenting genuine photographs of the sites
- * with natural scaling and bilingual captions.
+ * Curated photos use static paths under public/images; the Dhara video is under
+ * public/media. Captions are bilingual and photos display at their natural scale.
  */
 
 export type Bi = { en: string; ne: string };
-export type AlbumId = "dhara" | "ajima" | "visitors";
+export type AlbumId = "dhara" | "ajima" | "nanak-math" | "mhepi-ajima" | "siddhi-ganesh" | "koncha-dyo" | "visitors";
 
 export type Album = {
   id: AlbumId;
@@ -33,7 +32,7 @@ export type MediaItem = {
   placeholder: boolean;
 };
 
-export const ALBUM_IDS: AlbumId[] = ["dhara", "ajima", "visitors"];
+export const ALBUM_IDS: AlbumId[] = ["dhara", "ajima", "nanak-math", "mhepi-ajima", "siddhi-ganesh", "koncha-dyo", "visitors"];
 
 export const albums: Album[] = [
   {
@@ -49,6 +48,34 @@ export const albums: Album[] = [
     blurb: { en: "The mother-goddess shrine and courtyard", ne: "मातृदेवी मन्दिर र प्रांगण" },
     cover: "/images/pyatho-ajima/hero.jpg",
     tone: "brick",
+  },
+  {
+    id: "nanak-math",
+    title: { en: "Nanak Math", ne: "नानक मठ" },
+    blurb: { en: "Photos of Nanak Math", ne: "नानक मठका तस्बिरहरू" },
+    cover: "/images/nanak-math/album-cover.jpg.jpg",
+    tone: "wood",
+  },
+  {
+    id: "mhepi-ajima",
+    title: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" },
+    blurb: { en: "Photos of Mhepi Ajima", ne: "म्हेपी अजिमाका तस्बिरहरू" },
+    cover: "/images/mhepi-ajima/album-cover.jpg.jpg",
+    tone: "brick",
+  },
+  {
+    id: "siddhi-ganesh",
+    title: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" },
+    blurb: { en: "Photos of Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिरका तस्बिरहरू" },
+    cover: "/images/siddhi-ganesh/Siddhi Ganesh 1.jpeg",
+    tone: "marigold",
+  },
+  {
+    id: "koncha-dyo",
+    title: { en: "Koncha Dyo", ne: "कोचा द्यः" },
+    blurb: { en: "Photos of Koncha Dyo", ne: "कोचा द्यःका तस्बिरहरू" },
+    cover: "/images/koncha-dyo/Koncha Dyo1.jpeg",
+    tone: "teal",
   },
   {
     id: "visitors",
@@ -304,10 +331,240 @@ const ajimaMedia: MediaItem[] = [
   },
 ];
 
+// ---- Nanak Math authentic media ----------------------------------------------------------
+const nanakMathMedia: MediaItem[] = [
+  {
+    id: "nanak-math-img-20261104-100008",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG_20261104_100008.jpg",
+    caption: { en: "Nanak Math photo 2", ne: "नानक मठको तस्बिर २" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-img-20261104-100029",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG_20261104_100029.jpg",
+    caption: { en: "Nanak Math photo 3", ne: "नानक मठको तस्बिर ३" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-img-20261104-100819",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG_20261104_100819.jpg",
+    caption: { en: "Nanak Math photo 5", ne: "नानक मठको तस्बिर ५" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-img-20261104-100859",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG_20261104_100859.jpg",
+    caption: { en: "Nanak Math photo 6", ne: "नानक मठको तस्बिर ६" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-img-20261104-101117",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG_20261104_101117.jpg",
+    caption: { en: "Nanak Math photo 7", ne: "नानक मठको तस्बिर ७" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-wa-0043",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG-20261104-WA0043.jpg",
+    caption: { en: "Nanak Math photo 13", ne: "नानक मठको तस्बिर १३" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "nanak-math-wa-0061",
+    album: "nanak-math",
+    type: "photo",
+    src: "/images/nanak-math/IMG-20261104-WA0061.jpg",
+    caption: { en: "Nanak Math photo 14", ne: "नानक मठको तस्बिर १४" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+];
+
+// ---- Mhepi Ajima authentic media ---------------------------------------------------------
+const mhepiAjimaMedia: MediaItem[] = [
+  {
+    id: "mhepi-ajima-20261104-083828",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/20261104_083828.jpg",
+    caption: { en: "Mhepi Ajima photo 2", ne: "म्हेपी अजिमाको तस्बिर २" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-20261104-084128",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/20261104_084128.jpg",
+    caption: { en: "Mhepi Ajima photo 3", ne: "म्हेपी अजिमाको तस्बिर ३" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-20261104-090246",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/20261104_090246.jpg",
+    caption: { en: "Mhepi Ajima photo 4", ne: "म्हेपी अजिमाको तस्बिर ४" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-20261104-090746",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/20261104_090746.jpg",
+    caption: { en: "Mhepi Ajima photo 5", ne: "म्हेपी अजिमाको तस्बिर ५" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-20261104-090818",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/20261104_090818.jpg",
+    caption: { en: "Mhepi Ajima photo 6", ne: "म्हेपी अजिमाको तस्बिर ६" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-img-20261104-075855",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/IMG_20261104_075855.jpg",
+    caption: { en: "Mhepi Ajima photo 7", ne: "म्हेपी अजिमाको तस्बिर ७" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-img-20261104-084307",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/IMG_20261104_084307.jpg",
+    caption: { en: "Mhepi Ajima photo 8", ne: "म्हेपी अजिमाको तस्बिर ८" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-img-20261104-084335",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/IMG_20261104_084335.jpg",
+    caption: { en: "Mhepi Ajima photo 9", ne: "म्हेपी अजिमाको तस्बिर ९" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-img-20261104-084617",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/IMG_20261104_084617.jpg",
+    caption: { en: "Mhepi Ajima photo 10", ne: "म्हेपी अजिमाको तस्बिर १०" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "mhepi-ajima-img-20261104-090021",
+    album: "mhepi-ajima",
+    type: "photo",
+    src: "/images/mhepi-ajima/IMG_20261104_090021.jpg",
+    caption: { en: "Mhepi Ajima photo 11", ne: "म्हेपी अजिमाको तस्बिर ११" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+];
+
+// ---- Siddhi Ganesh authentic media -------------------------------------------------------
+const siddhiGaneshMedia: MediaItem[] = [
+  {
+    id: "siddhi-ganesh-1",
+    album: "siddhi-ganesh",
+    type: "photo",
+    src: "/images/siddhi-ganesh/Siddhi Ganesh 1.jpeg",
+    caption: { en: "Siddhi Ganesh Temple photo 1", ne: "सिद्धि गणेश मन्दिरको तस्बिर १" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "siddhi-ganesh-2",
+    album: "siddhi-ganesh",
+    type: "photo",
+    src: "/images/siddhi-ganesh/Siddhi Ganesh 2.jpeg",
+    caption: { en: "Siddhi Ganesh Temple photo 2", ne: "सिद्धि गणेश मन्दिरको तस्बिर २" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+];
+
+// ---- Koncha Dyo authentic media ----------------------------------------------------------
+const konchaDyoMedia: MediaItem[] = [
+  {
+    id: "koncha-dyo-1",
+    album: "koncha-dyo",
+    type: "photo",
+    src: "/images/koncha-dyo/Koncha Dyo1.jpeg",
+    caption: { en: "Koncha Dyo photo 1", ne: "कोचा द्यःको तस्बिर १" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+  {
+    id: "koncha-dyo-2",
+    album: "koncha-dyo",
+    type: "photo",
+    src: "/images/koncha-dyo/koncha Dyo 2.jpeg",
+    caption: { en: "Koncha Dyo photo 2", ne: "कोचा द्यःको तस्बिर २" },
+    crop: centerCrop,
+    natural: true,
+    placeholder: false,
+  },
+];
+
 /** Photos and clips shown in an album, newest first. Visitor photos are loaded live from API. */
 export const media: MediaItem[] = [
   ...dharaMedia,
   ...ajimaMedia,
+  ...nanakMathMedia,
+  ...mhepiAjimaMedia,
+  ...siddhiGaneshMedia,
+  ...konchaDyoMedia,
 ];
 
 export const getAlbum = (id: string) => albums.find((a) => a.id === id);
