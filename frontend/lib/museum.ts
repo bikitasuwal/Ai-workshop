@@ -20,7 +20,7 @@ export type MuseumConfig = {
   video: { src: string; title: { en: string; ne: string }; caption: { en: string; ne: string } };
   /** the photo the 360 explorer is built from; hotspots from heritageDetailData are positioned on it */
   pano: { src: string; width: number; height: number; hfov: number };
-  next: { href: string; name: string };
+  next: { href: string; name: string; nameNe: string };
   accent: string;
 };
 
@@ -39,7 +39,7 @@ export const MUSEUM: Record<MuseumSiteKey, MuseumConfig> = {
     },
     // hfov is an estimate: this is a flat photograph, shown as a partial panorama (see Explore360)
     pano: { src: "/images/22-dhara/architecture-overview.jpg", width: 1920, height: 1197, hfov: 70 },
-    next: { href: "/ajima", name: "Pyatho Ajima" },
+    next: { href: "/ajima", name: "Pyatho Ajima", nameNe: "प्याठो अजिमा" },
     accent: "#1f4e5f",
   },
   "pyatho-ajima": {
@@ -55,7 +55,7 @@ export const MUSEUM: Record<MuseumSiteKey, MuseumConfig> = {
       caption: { en: "A short clip from the Pyatho Ajima archive.", ne: "प्याठो अजिमा अभिलेखको छोटो क्लिप।" },
     },
     pano: { src: "/images/pyatho-ajima/hero.jpg", width: 1920, height: 1231, hfov: 70 },
-    next: { href: "/dhara", name: "22 Dhara" },
+    next: { href: "/siddhi-ganesh", name: "Siddhi Ganesh", nameNe: "सिद्धि गणेश मन्दिर" },
     accent: "#8b2e1f",
   },
 };

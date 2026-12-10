@@ -47,9 +47,21 @@ export default function UserStories({ dark = false }: { dark?: boolean }) {
 
   return (
     <section aria-label={t("home.stories.title", "Stories from our community")} className={`text-left ${dark ? "rounded-[1.75rem] bg-wood/50 p-5 ring-1 ring-cream/15 backdrop-blur-md sm:p-6" : ""}`}>
-      <div className="mb-5 flex items-end justify-between gap-4">
+      {/* <div className="mb-5 flex items-end justify-between gap-4">
         <h2 className={`text-xs font-semibold uppercase tracking-[0.25em] ${dark ? "text-marigold" : "text-wood/55"}`}>{t("home.stories.title", "Stories from our community")}</h2>
         <Link href="/stories" className={`relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] shrink-0 text-[13px] font-semibold ${dark ? "text-cream/80 hover:text-marigold" : "text-brick hover:text-brick-deep"}`}>{t("home.stories.all", "All stories")} →</Link>
+      </div> */}
+      <div className="mb-5 flex items-end justify-between gap-4">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.25em] text-cream">
+          {t("home.stories.title", "Stories from our community")}
+        </h2>
+
+        <Link
+          href="/stories"
+          className="relative after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] shrink-0 text-[13px] font-bold text-[#daded1] hover:text-white transition-colors"
+        >
+          {t("home.stories.all", "All stories")} →
+        </Link>
       </div>
 
       {stories === null ? (

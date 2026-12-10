@@ -37,7 +37,7 @@ export default function MuseumPage({ siteKey }: { siteKey: MuseumSiteKey }) {
   const next = cfg.next;
   const placeName = isNepali ? (cfg.place === "dhara" ? "२२ धारा" : "प्याठो अजिमा") : cfg.title;
   const ctxOf = (section: string, name: string) => ({ place: cfg.place, section, label: `${placeName} · ${name}` });
-  const nextHero = (siteKey === "22-dhara" ? MUSEUM["pyatho-ajima"] : MUSEUM["22-dhara"]).hero;
+  const nextHero = siteKey === "22-dhara" ? MUSEUM["pyatho-ajima"].hero : "/images/map/siddhi-ganesh-photo.jpg";
 
   return (
     <>
@@ -84,7 +84,7 @@ export default function MuseumPage({ siteKey }: { siteKey: MuseumSiteKey }) {
         <div className="mx-auto max-w-5xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-marigold">{text.continueTo}</p>
           <Link href={next.href} className="group mt-4 inline-flex items-center gap-4 font-display text-4xl transition-colors hover:text-marigold sm:text-6xl">
-            {isNepali ? (siteKey === "22-dhara" ? "प्याठो अजिमा" : "२२ धारा") : next.name}
+            {isNepali ? next.nameNe : next.name}
             <ArrowRight className="h-8 w-8 transition-transform duration-500 group-hover:translate-x-3 sm:h-11 sm:w-11" />
           </Link>
         </div>

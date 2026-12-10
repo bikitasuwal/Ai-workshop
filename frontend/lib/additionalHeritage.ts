@@ -14,11 +14,14 @@ export type AdditionalHeritageSite = {
   intro: BilingualText;
   sections: HeritageSection[];
   facts: { question: BilingualText; answer: BilingualText }[];
+  next?: { href: string; name: BilingualText; hero: string };
 };
 
 export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
   {
     slug: "siddhi-ganesh",
+    next: { href: "/mhepi-ajima", hero: "/images/map/mhepi-ajima-photo.jpg", name: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" } },
+
     videos: ["/videos/siddhi-ganesh-1.mp4", "/videos/siddhi-ganesh-2.mp4"],
     name: { en: "Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिर" },
     title: {
@@ -176,6 +179,8 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
   },
   {
     slug: "mhepi-ajima",
+    next: { href: "/nanak-mantha", hero: "/images/map/nanak-math-photo.jpg", name: { en: "Nanak Math", ne: "नानक मठ" } },
+
     name: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" },
     title: {
       en: "Mhepi Ajima: The Northern Seat of the Ashtamatrikas",
@@ -318,6 +323,8 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
   },
   {
     slug: "nanak-mantha",
+    next: { href: "/koncha-dyo", hero: "/images/map/koncha-dyo-photo.jpg", name: { en: "Koncha Dyo", ne: "कोंचा द्यो" } },
+
     name: { en: "Nanak Mantha", ne: "नानक मन्था" },
     title: {
       en: "Prachin Udashin Nanak Matha",
