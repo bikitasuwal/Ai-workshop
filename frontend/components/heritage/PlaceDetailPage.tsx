@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Compass, Image as ImageIcon, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -100,9 +99,8 @@ export default function PlaceDetailPage({
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span
-                        className={`flex-1 text-[15px] font-semibold leading-snug transition-colors ${
-                          isOpen ? "text-brick" : "text-wood"
-                        }`}
+                        className={`flex-1 text-[15px] font-semibold leading-snug transition-colors ${isOpen ? "text-brick" : "text-wood"
+                          }`}
                       >
                         {section.heading[language]}
                       </span>
@@ -238,9 +236,8 @@ export default function PlaceDetailPage({
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`flex-1 text-[15px] font-semibold leading-snug ${
-                        isOpen ? "text-brick" : "text-wood"
-                      }`}
+                      className={`flex-1 text-[15px] font-semibold leading-snug ${isOpen ? "text-brick" : "text-wood"
+                        }`}
                     >
                       {fact.question[language]}
                     </span>
