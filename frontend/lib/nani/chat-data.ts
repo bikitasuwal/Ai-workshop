@@ -16,6 +16,7 @@ import faqFile from "./faq.json";
 import mhepiAjimaFaq from "./faq-mhepi-ajima.json";
 import nanakMathFaq from "./faq-nanak-math.json";
 import konchaDyoFaq from "./faq-koncha-dyo.json";
+import siddhiGaneshFaq from "./faq-siddhi-ganesh.json";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -46,7 +47,7 @@ export interface ChatData {
   suggestions: string[];
 }
 
-/** The two heritage sites the answers are about, in the original site's order. */
+/** The heritage sites the answers are about, in the original site's order. */
 const SITES: { slug: string; name: Record<Locale, string> }[] = [
   { slug: "mhepi-ajima", name: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" } },
   {
@@ -57,6 +58,7 @@ const SITES: { slug: string; name: Record<Locale, string> }[] = [
     },
   },
   { slug: "koncha-dyo", name: { en: "Koncha Dyo", ne: "कोंचा द्यो" } },
+  { slug: "siddhi-ganesh", name: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" } },
 ];
 
 /** Ward 16 office details used by {address} {phone} {email} {team} placeholders. */
@@ -107,6 +109,7 @@ const faq = {
     ...(mhepiAjimaFaq as { entries: FaqFile["entries"] }).entries,
     ...(nanakMathFaq as { entries: FaqFile["entries"] }).entries,
     ...(konchaDyoFaq as { entries: FaqFile["entries"] }).entries,
+    ...(siddhiGaneshFaq as { entries: FaqFile["entries"] }).entries,
   ],
 } as FaqFile;
 const SITE_KINDS = new Set(faq.siteTopics.map((topic) => topic.kind));
@@ -121,7 +124,7 @@ export const NANI_GUIDE_SITES: { slug: string; label: Record<Locale, string>; ac
   { slug: "nanak-math", label: { en: "Nanak Math", ne: "नानक मठ" }, active: true },
   { slug: "22-dhara", label: { en: "22 Dhara", ne: "२२ धारा" }, active: false },
   { slug: "pyatho-ajima", label: { en: "Pyatho Ajima", ne: "प्याठो अजिमा" }, active: false },
-  { slug: "siddhi-ganesh", label: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" }, active: false },
+  { slug: "siddhi-ganesh", label: { en: "Siddhi Ganesh", ne: "सिद्धि गणेश मन्दिर" }, active: true },
   { slug: "koncha-dyo", label: { en: "Koncha Dyo", ne: "कोंचा द्यो" }, active: true },
 ];
 
