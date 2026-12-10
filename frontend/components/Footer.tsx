@@ -18,6 +18,7 @@ const SITE_LINKS = [
   { href: "/food", key: "food" },
   { href: "/stories", key: "stories" },
   { href: "/gallery", key: "gallery" },
+  { href: "/museum", key: "museum" },
   { href: "/about", key: "about" },
   { href: "/sources", key: "sources" },
 ] as const;
@@ -28,7 +29,8 @@ const link = "inline-flex min-h-[34px] items-center text-[15px] text-cream/75 tr
 export default function Footer() {
   const path = usePathname();
   const { t, isNepali } = useLanguage();
-  if (path.startsWith("/admin")) return null;
+  // No footer on the admin pages, nor under the 3D museum (it fills the screen).
+  if (path.startsWith("/admin") || path.startsWith("/museum")) return null;
 
   return (
     <footer className="bg-wood text-cream/80" aria-label={t("components.footer.label", "Site footer")}>

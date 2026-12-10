@@ -22,6 +22,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Stories", href: "/stories", key: "stories" },
   { label: "Gallery", href: "/gallery", key: "gallery" },
   { label: "Explore Map", href: "/map", key: "map" },
+  { label: "Museum", href: "/museum", key: "museum" },
 ];
 
 export default function Navbar() {
