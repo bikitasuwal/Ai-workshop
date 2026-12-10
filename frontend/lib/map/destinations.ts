@@ -423,6 +423,24 @@ export const LOCATIONS = [
 
 export const GPS_DESTINATIONS = [
   {
+    id: 'gps-ward16-office',
+    routeOrder: 0,
+    name: 'Ward 16 Office – KMC Balaju',
+    nameNe: 'वडा १६ कार्यालय – बालेजु',
+    shortName: 'Ward 16 Office',
+    shortNameNe: 'वडा १६ कार्यालय',
+    address: 'P8F3+R75, Paknajol Marg, Balaju, Ward 16, Kathmandu',
+    addressNe: 'पाक्नाजोल मार्ग, बालाजु, वाडा १६, काठमाडौं',
+    lat: 27.724507,
+    lng: 85.303241,
+    photoFile: 'ward16-office.png',
+    shortDescription:
+      'Kathmandu Metropolitan City Ward 16 office on Paknajol Marg, Balaju — the administrative centre for the ward.',
+    shortDescriptionNe:
+      'पाक्नाजोल मार्ग, बालाजुस्थित काठमाडौं महानगरपालिका वाडा १६ कार्यालय — वाडाको प्रशासनिक केन्द्र।',
+    heritageIds: [],
+  },
+  {
     id: 'gps-siddhi-ganesh',
     routeOrder: 1,
     name: 'Siddhi Ganesh Temple – Sorakhutte',

@@ -123,6 +123,8 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
   const destMarkersRef = useRef<maplibregl.Marker[]>([]);
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
   const watchIdRef = useRef<number | null>(null);
+  const liveWatchIdRef = useRef<number | null>(null);
+  const isManualStartRef = useRef(false);
   const lastRerouteTimeRef = useRef<number>(0);
   const autoStartTriggeredRef = useRef<boolean>(false);
   const didInitialGpsRef = useRef<boolean>(false);
@@ -158,46 +160,59 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
     const geo: GeoData =
       route && route.coordinates.length > 0
         ? {
-            type: 'FeatureCollection',
-            features: [
-              {
-                type: 'Feature',
-                properties: {},
-                geometry: {
-                  type: 'LineString',
-                  coordinates: route.coordinates.map(([lat, lng]) => [lng, lat]),
-                },
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: {},
+              geometry: {
+                type: 'LineString',
+                coordinates: route.coordinates.map(([lat, lng]) => [lng, lat]),
               },
-            ],
-          }
+            },
+          ],
+        }
         : emptyGeo;
 
-    if (!map.isStyleLoaded()) return;
+    if (!map.isStyleLoaded()) {
+      console.debug('[ward16-map] style not loaded — deferring route draw until idle');
+      map.once('idle', () => {
+        if (mapInstanceRef.current !== map) return;
+        syncRouteToMap(map, route);
+      });
+      return;
+    }
 
     const existing = map.getSource('ward16-route') as maplibregl.GeoJSONSource | undefined;
-    if (existing) {
-      existing.setData(geo);
-    } else {
-      map.addSource('ward16-route', { type: 'geojson', data: geo });
-      map.addLayer({
-        id: 'ward16-route-outline',
-        type: 'line',
-        source: 'ward16-route',
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: { 'line-color': '#B83A24', 'line-width': 6, 'line-opacity': 0.92 },
-      });
-      map.addLayer({
-        id: 'ward16-route-dash',
-        type: 'line',
-        source: 'ward16-route',
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-          'line-color': '#F7D27A',
-          'line-width': 2.5,
-          'line-dasharray': [2, 2],
-          'line-opacity': 0.95,
-        },
-      });
+    try {
+      if (existing) {
+        existing.setData(geo);
+        console.debug('[ward16-map] route source updated, coords:', route?.coordinates.length ?? 0);
+      } else {
+        map.addSource('ward16-route', { type: 'geojson', data: geo });
+        map.addLayer({
+          id: 'ward16-route-outline',
+          type: 'line',
+          source: 'ward16-route',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#B83A24', 'line-width': 6, 'line-opacity': 0.92 },
+        });
+        map.addLayer({
+          id: 'ward16-route-dash',
+          type: 'line',
+          source: 'ward16-route',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: {
+            'line-color': '#F7D27A',
+            'line-width': 2.5,
+            'line-dasharray': [2, 2],
+            'line-opacity': 0.95,
+          },
+        });
+        console.debug('[ward16-map] route source + layers added');
+      }
+    } catch (err) {
+      console.error('[ward16-map] failed to draw route layer:', err);
     }
   }, []);
 
@@ -210,6 +225,14 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
       }
       try {
         const route = await fetchPedestrianRoute(origin, { lat: dest.lat, lng: dest.lng });
+        console.debug('[ward16-map] route received', {
+          provider: route.provider,
+          coords: route.coordinates.length,
+          first: route.coordinates[0],
+          last: route.coordinates[route.coordinates.length - 1],
+          distanceMeters: route.distanceMeters,
+          durationSeconds: route.durationSeconds,
+        });
         setActiveRoute(route);
         onRouteMetricsChange?.(dest.id, route.distanceMeters);
         if (isReroute) {
@@ -237,6 +260,10 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
       ? GPS_DESTINATIONS.find((d) => d.id === initialDestinationId)
       : null;
 
+    // Serve MapLibre's web worker from /public so webpack/Next doesn't try
+    // to resolve it as a module (which returned HTML → worker MIME failure).
+    maplibregl.setWorkerUrl('/maplibre-gl-worker.mjs');
+
     const map = new maplibregl.Map({
       container,
       style: 'https://tiles.openfreemap.org/styles/liberty',
@@ -250,9 +277,11 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
     map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
 
-    map.on('error', () => {
+    map.on('error', (e) => {
+      console.warn('[ward16-map] map error:', e?.error?.message ?? e);
       if (!fallbackAppliedRef.current) {
         fallbackAppliedRef.current = true;
+        console.warn('[ward16-map] switching to OSM raster fallback style');
         map.setStyle(OSM_RASTER_STYLE);
       }
     });
@@ -262,6 +291,9 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
     return () => {
       if (watchIdRef.current !== null && navigator.geolocation) {
         navigator.geolocation.clearWatch(watchIdRef.current);
+      }
+      if (liveWatchIdRef.current !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(liveWatchIdRef.current);
       }
       destMarkersRef.current.forEach((m) => m.remove());
       destMarkersRef.current = [];
@@ -326,7 +358,20 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
       applyRoute();
     } else {
       map.once('styledata', applyRoute);
+      map.once('idle', applyRoute);
     }
+  }, [activeRoute, syncRouteToMap]);
+
+  // Redraw the route line after any style reload (e.g. OSM raster fallback
+  // calls setStyle(), which removes all sources and layers).
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    const reapply = () => syncRouteToMap(map, activeRoute);
+    map.on('styledata', reapply);
+    return () => {
+      map.off('styledata', reapply);
+    };
   }, [activeRoute, syncRouteToMap]);
 
   // Sync the 4 Main GPS Destination Markers
@@ -371,6 +416,22 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
           setGpsAccuracy(pos.coords.accuracy);
           setUserPos(coords);
           setIsManualStart(false);
+          isManualStartRef.current = false;
+          const liveMap = mapInstanceRef.current;
+          if (liveMap) {
+            liveMap.flyTo({ center: [coords.lng, coords.lat], zoom: 15, duration: 900 });
+          }
+          if (navigator.geolocation && liveWatchIdRef.current === null) {
+            liveWatchIdRef.current = navigator.geolocation.watchPosition(
+              (live) => {
+                setGpsAccuracy(live.coords.accuracy);
+                const p = { lat: live.coords.latitude, lng: live.coords.longitude };
+                setUserPos((prev) => (isManualStartRef.current ? prev : p));
+              },
+              () => { },
+              { enableHighAccuracy: true, maximumAge: 5000 }
+            );
+          }
           if (pos.coords.accuracy > 100) {
             setGpsError(
               isNe
@@ -428,6 +489,7 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
         usingFallbackManual = true;
         setUserPos(startOrigin);
         setIsManualStart(true);
+        isManualStartRef.current = true;
         setManualPickMode(false);
         setGpsError(copy.usingManualSorakhutteMsg);
       }
@@ -493,6 +555,7 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
       const picked = { lat: e.lngLat.lat, lng: e.lngLat.lng };
       setUserPos(picked);
       setIsManualStart(true);
+      isManualStartRef.current = true;
       setManualPickMode(false);
       setGpsAccuracy(null);
       setGpsError(null);
@@ -602,11 +665,10 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
                       calculateAndShowRoute(userPos, dest, false);
                     }
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                    active
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${active
                       ? 'bg-[#B83A24] text-[#FAF3E8]'
                       : 'bg-[#251A13] hover:bg-[#35261C] text-[#D8C7B2] border border-[#4E3727]'
-                  }`}
+                    }`}
                 >
                   <span className="font-mono-tabular mr-1">{dest.routeOrder}.</span>
                   {isNe ? dest.shortNameNe : dest.shortName}
@@ -645,11 +707,10 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
               <button
                 type="button"
                 onClick={() => setManualPickMode((p) => !p)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${
-                  manualPickMode
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold shadow-lg transition-colors whitespace-nowrap ${manualPickMode
                     ? 'bg-[#C89232] text-[#1A120E] border-[#F7E6C4]'
                     : 'bg-[#1A120E]/92 hover:bg-[#2A1E17] text-[#F4EDE2] border-[#6E4F37]'
-                }`}
+                  }`}
               >
                 <MapPin className="w-3.5 h-3.5" />
                 <span>{manualPickMode ? copy.clickMapToPlaceStart : copy.setStartOnMap}</span>
@@ -684,6 +745,7 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
                       onClick={() => {
                         setUserPos({ lat: 27.7176, lng: 85.3112 });
                         setIsManualStart(true);
+                        isManualStartRef.current = true;
                         setManualPickMode(false);
                         setGpsError(null);
                       }}
@@ -807,6 +869,14 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
                   <span className="text-[10px] font-medium text-[#6B5038]">
                     via {activeRoute.provider}
                   </span>
+                </div>
+
+                <div className="text-[11px] text-[#6B5038] -mt-1">
+                  {(isNe ? 'सुरुवात:' : 'From:')}{' '}
+                  <span className="font-semibold text-[#1E130D]">
+                    {isNe ? 'मेरो वर्तमान स्थान' : 'My Current Location'}
+                  </span>{' '}
+                  → {destName}
                 </div>
 
                 <ol className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
