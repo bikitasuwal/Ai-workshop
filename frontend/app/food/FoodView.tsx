@@ -38,7 +38,7 @@ export default function FoodView() {
       fetch("/api/food-ratings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ places: batch.slice(i, i + 10) }) })
         .then((r) => r.json())
         .then((d) => { if (live && d.enabled) { setRatingsEnabled(true); setRatings((prev) => ({ ...prev, ...d.ratings })); } })
-        .catch(() => {});
+        .catch(() => { });
     }
     return () => { live = false; };
   }, [spot, filter]);
@@ -58,10 +58,10 @@ export default function FoodView() {
   return (
     <>
       <PageLayout className="pt-24! md:pt-24! lg:pt-28!">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        {/* <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-3xl text-wood sm:text-4xl">{ui.foodTitle}</h1>
           <AskNudge inline id="food-page" text={t("nudge.foodPage", "Ask our guide about Newari offerings")} question="What are Samay Baji and Aila, and what do people offer here?" context={{ section: "food", label: ui.foodTitle }} className="" />
-        </div>
+        </div> */}
         <div className="grid items-start gap-8 lg:grid-cols-2">
           {/* left column: the two dropdowns, then the list */}
           <div className="min-w-0">

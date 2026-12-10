@@ -31,7 +31,8 @@ export default function HomeHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-28 text-center sm:px-6 sm:pb-16 sm:pt-32">
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-          <Assistant belowSearch={<UserStories dark />} />
+          {/* <Assistant belowSearch={<UserStories dark />} /> */}
+          <UserStories />
         </motion.div>
       </div>
     </section>
