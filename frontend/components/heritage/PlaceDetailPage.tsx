@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Compass, Image as ImageIcon, Plus } from "lucide-react";
@@ -8,6 +9,21 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { ADDITIONAL_HERITAGE_SITES, type AdditionalHeritageSite } from "@/lib/additionalHeritage";
 
 const rowTransition = { type: "spring" as const, stiffness: 230, damping: 28 };
+const sitePhotographs: Record<string, string[]> = {
+  "nanak-mantha": [
+    "/images/nanak-math/album-cover.jpg.jpg",
+    "/images/nanak-math/IMG_20261104_100008.jpg",
+  ],
+  "mhepi-ajima": [
+    "/images/mhepi-ajima/album-cover.jpg.jpg",
+    "/images/mhepi-ajima/20261104_083828.jpg",
+  ],
+  "siddhi-ganesh": [
+    "/images/siddhi-ganesh/Siddhi%20Ganesh%201.jpeg",
+    "/images/siddhi-ganesh/3.jpeg",
+    "/images/siddhi-ganesh/4.jpeg",
+  ],
+};
 
 export default function PlaceDetailPage({
   site,
@@ -16,6 +32,7 @@ export default function PlaceDetailPage({
 }) {
   const { isNepali } = useLanguage();
   const language = isNepali ? "ne" : "en";
+  const photographs = sitePhotographs[site.slug];
   const [openSection, setOpenSection] = useState<number | null>(0);
   const [openFact, setOpenFact] = useState<number | null>(null);
 
@@ -130,20 +147,28 @@ export default function PlaceDetailPage({
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">
                 {isNepali ? "हेर्नुहोस्" : "Watch"}
               </p>
-              <div className="relative grid aspect-video place-items-center overflow-hidden rounded-3xl bg-wood shadow-xl">
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-brick/70 via-wood to-teal/50"
-                  aria-hidden
-                />
-                <div className="relative text-center text-cream">
-                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-marigold/70 text-marigold">
-                    <span className="ml-1 text-2xl" aria-hidden>▶</span>
-                  </span>
-                  <p className="mt-4 text-sm">
-                    {isNepali ? "थपिएपछि भिडियो यहाँ देखिनेछ" : "Video will appear when added"}
-                  </p>
+              {site.videos?.length ? (
+                <div className="space-y-4">
+                  {site.videos.map((src) => (
+                    <video key={src} src={src} controls playsInline preload="metadata" className="aspect-video w-full rounded-3xl bg-black shadow-xl" />
+                  ))}
                 </div>
-              </div>
+              ) : (
+                <div className="relative grid aspect-video place-items-center overflow-hidden rounded-3xl bg-wood shadow-xl">
+                  <div
+                    className="absolute inset-0 bg-gradient-to-br from-brick/70 via-wood to-teal/50"
+                    aria-hidden
+                  />
+                  <div className="relative text-center text-cream">
+                    <span className="mx-auto grid h-16 w-16 place-items-center rounded-full border border-marigold/70 text-marigold">
+                      <span className="ml-1 text-2xl" aria-hidden>▶</span>
+                    </span>
+                    <p className="mt-4 text-sm">
+                      {isNepali ? "थपिएपछि भिडियो यहाँ देखिनेछ" : "Video will appear when added"}
+                    </p>
+                  </div>
+                </div>
+              )}
             </section>
 
             <section aria-label={isNepali ? "तस्बिरहरू" : "Photographs"}>
@@ -151,19 +176,35 @@ export default function PlaceDetailPage({
                 {isNepali ? "तस्बिरहरू" : "Photographs"}
               </p>
               <div className="grid grid-cols-2 gap-3">
-                {[0, 1].map((item) => (
-                  <div
-                    key={item}
-                    className="grid aspect-[4/3] place-content-center rounded-2xl border border-wood/15 bg-paper/70 p-4 text-center"
-                  >
-                    <ImageIcon className="mx-auto h-6 w-6 text-wood/45" aria-hidden />
-                    <p className="mt-2 text-xs text-wood/65">
-                      {isNepali
-                        ? "थपिएपछि तस्बिर यहाँ देखिनेछ"
-                        : "Image will appear when added"}
-                    </p>
-                  </div>
-                ))}
+                {Array.from({ length: Math.max(photographs?.length ?? 0, 2) }, (_, item) => {
+                  const src = photographs?.[item];
+                  return src ? (
+                    <div
+                      key={src}
+                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-wood/15 bg-paper/70"
+                    >
+                      <Image
+                        src={src}
+                        alt={isNepali ? `${site.name.ne}को तस्बिर` : `Photograph of ${site.name.en}`}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 24vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      key={item}
+                      className="grid aspect-[4/3] place-content-center rounded-2xl border border-wood/15 bg-paper/70 p-4 text-center"
+                    >
+                      <ImageIcon className="mx-auto h-6 w-6 text-wood/45" aria-hidden />
+                      <p className="mt-2 text-xs text-wood/65">
+                        {isNepali
+                          ? "थपिएपछि तस्बिर यहाँ देखिनेछ"
+                          : "Image will appear when added"}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </section>
           </aside>

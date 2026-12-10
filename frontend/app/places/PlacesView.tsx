@@ -15,6 +15,25 @@ import { places } from "@/lib/places";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { ADDITIONAL_HERITAGE_SITES } from "@/lib/additionalHeritage";
 
+const ADDITIONAL_SITE_COVERS: Record<string, { src: string; alt: string }> = {
+  "nanak-mantha": {
+    src: "/images/nanak-math/album-cover.jpg.jpg",
+    alt: "Nanak Math",
+  },
+  "koncha-dyo": {
+    src: "/images/koncha-dyo/Koncha%20Dyo1.jpeg",
+    alt: "Koncha Dyo",
+  },
+  "siddhi-ganesh": {
+    src: "/images/siddhi-ganesh/Siddhi%20Ganesh%201.jpeg",
+    alt: "Siddhi Ganesh Temple",
+  },
+  "mhepi-ajima": {
+    src: "/images/mhepi-ajima/album-cover.jpg.jpg",
+    alt: "Mhepi Ajima",
+  },
+};
+
 export default function PlacesView() {
   const { t, isNepali } = useLanguage();
 
@@ -80,17 +99,17 @@ export default function PlacesView() {
               className="wood-frame group relative flex h-full flex-col overflow-hidden rounded-2xl bg-cream transition-shadow hover:shadow-lg active:scale-[0.99]"
             >
               <div className="relative aspect-[3/2] overflow-hidden bg-wood">
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-brick to-wood"
-                  aria-hidden
+                <Image
+                  src={ADDITIONAL_SITE_COVERS[site.slug].src}
+                  alt={ADDITIONAL_SITE_COVERS[site.slug].alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div
-                  className="lattice absolute inset-0 opacity-[0.12]"
+                  className="absolute inset-0 bg-gradient-to-t from-wood/70 via-transparent to-wood/20"
                   aria-hidden
                 />
-                <span className="absolute left-2 top-2 bg-marigold px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-wood">
-                  {t("components.placeCard.discover", "Discover")}
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-3.5 sm:p-4">

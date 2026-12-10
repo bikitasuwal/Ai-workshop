@@ -43,6 +43,7 @@ export const en = {
     stories: "Stories",
     gallery: "Gallery",
     map: "Explore Map",
+    museum: "Museum",
     festival: "Festival",
     quiz: "Quiz",
     voices: "Voices",
