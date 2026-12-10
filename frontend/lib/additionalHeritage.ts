@@ -6,6 +6,7 @@ export type HeritageSection = {
 };
 
 export type AdditionalHeritageSite = {
+  videos?: string[];
   slug: string;
   name: BilingualText;
   title: BilingualText;
@@ -18,6 +19,7 @@ export type AdditionalHeritageSite = {
 export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
   {
     slug: "siddhi-ganesh",
+    videos: ["/videos/siddhi-ganesh-1.mp4", "/videos/siddhi-ganesh-2.mp4"],
     name: { en: "Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिर" },
     title: {
       en: "Siddhi Ganesh Temple, a Living Heritage Site in Balaju",
@@ -438,6 +440,7 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
   },
   {
     slug: "koncha-dyo",
+    videos: ["/videos/koncha-dyo.mp4"],
     name: { en: "Koncha Dyo", ne: "कोँचा द्यो" },
     title: { en: "Koncha Dyo", ne: "कोँचा द्यो" },
     subtitle: {
