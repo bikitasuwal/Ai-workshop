@@ -9,9 +9,12 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui";
 import ImageFrame from "@/components/ui/ImageFrame";
 import { useLanguage } from "@/i18n/LanguageContext";
+import VideoPlayer from "@/components/heritage/museum/VideoPlayer";
+import { MUSEUM_TEXT } from "@/lib/museum";
 
 export default function AboutView() {
-  const { t } = useLanguage();
+  const { t, isNepali } = useLanguage();
+  const language = isNepali ? "ne" : "en";
 
   const facts = [
     { label: "01", text: t("home.about.areas") },
@@ -54,6 +57,32 @@ export default function AboutView() {
               aspect="landscape"
               priority
               sizes="(max-width: 1024px) 100vw, 600px"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        aria-label={isNepali ? "भिडियो" : "Video"}
+        className="bg-cream pb-16 lg:pb-24"
+      >
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">
+              {isNepali ? "हेर्नुहोस्" : "Watch"}
+            </p>
+            <VideoPlayer
+              src="/videos/kathmandu-ward-16.mp4"
+              width={478}
+              height={850}
+              fit="contain"
+              title={isNepali ? "काठमाडौँ वडा नं. १६" : "Kathmandu Ward 16"}
+              caption={
+                isNepali
+                  ? "काठमाडौँ महानगरपालिका वडा नं. १६, बालाजुको छोटो भिडियो।"
+                  : "A short video from Ward 16, Balaju, Kathmandu."
+              }
+              text={MUSEUM_TEXT[language]}
             />
           </Reveal>
         </div>

@@ -54,6 +54,30 @@ export const SPOTS: Spot[] = [
     source: "project", approximate: true, visitMinutes: 40,
   },
   {
+    id: "siddhi-ganesh", name: "Siddhi Ganesh Temple", kind: "heritage", category: "Temple", area: "Sallaghari, Sorakhutte",
+    blurb: "Neighbourhood Ganesh shrine in Sorakhutte, Ward 16, a centre for daily worship and festivals.",
+    lat: 27.7188696, lng: 85.3104511, photo: "/images/map/siddhi-ganesh-photo.jpg", href: "/siddhi-ganesh",
+    source: "project", approximate: false, visitMinutes: 30,
+  },
+  {
+    id: "koncha-dyo", name: "Koncha Dyo", kind: "heritage", category: "Shrine", area: "Sorakhutte",
+    blurb: "Upper courtyard shrine above Siddhi Ganesh, linked in local oral tradition with prosperity and married life.",
+    lat: 27.7199, lng: 85.3106, photo: "/images/map/koncha-dyo-photo.jpg", href: "/koncha-dyo",
+    source: "project", approximate: true, visitMinutes: 25,
+  },
+  {
+    id: "mhepi-ajima", name: "Mhepi Ajima", kind: "heritage", category: "Shrine", area: "Mhepi, Naya Bazar",
+    blurb: "The northern Ashtamatrika seat on a wooded hill in Naya Bazar, honoured by both Buddhists and Hindus.",
+    lat: 27.7274733, lng: 85.3085223, photo: "/images/map/mhepi-ajima-photo.jpg", href: "/mhepi-ajima",
+    source: "project", approximate: false, visitMinutes: 35,
+  },
+  {
+    id: "nanak-mantha", name: "Nanak Mantha", kind: "heritage", category: "Temple", area: "Naya Bazar, Balaju",
+    blurb: "Ancient Udashin matha beside the Bishnumati River, known as a living Bhu-Samadhi site.",
+    lat: 27.7257958, lng: 85.306675, photo: "/images/map/nanak-math-photo.jpg", href: "/nanak-mantha",
+    source: "project", approximate: false, visitMinutes: 40,
+  },
+  {
     id: "swayambhunath", name: "Swayambhunath", kind: "heritage", category: "Stupa", area: "Kathmandu (west)",
     blurb: "Hilltop stupa complex above the valley, a UNESCO World Heritage Site.",
     lat: 27.7149, lng: 85.2904, wiki: "Swayambhunath", source: "reference", approximate: true, visitMinutes: 90,
@@ -109,6 +133,10 @@ export const SPOTS: Spot[] = [
 const NE_SPOT: Record<string, { name: string; area: string; blurb: string; category: string }> = {
   dhara: { name: "२२ धारा (बैसधारा)", area: "बालाजु", category: "जल सम्पदा", blurb: "नागार्जुन वन छेउमा रहेका २२ वटा ढुङ्गेधारा: स्नान, आस्था र चाडपर्वको स्थल।" },
   ajima: { name: "प्याठो अजिमा", area: "बालाजु", category: "मन्दिर", blurb: "संरक्षक मातृदेवीको मन्दिर, दृष्टि लेखन अनुष्ठानको घर।" },
+  "siddhi-ganesh": { name: "सिद्धि गणेश मन्दिर", area: "सल्लाघारी, सोह्रखुट्टे", category: "मन्दिर", blurb: "बालाजु सल्लाघारी क्षेत्रमा अवस्थित भगवान् गणेशको जीवन्त मन्दिर।" },
+  "koncha-dyo": { name: "कोँचा द्यो", area: "सोह्रखुट्टे", category: "मन्दिर", blurb: "सिद्धि गणेश परिसरनजिकको परम्परागत मन्दिर, समृद्धि र वैवाहिक जीवनसँग जोडिएको।" },
+  "mhepi-ajima": { name: "म्हेपी अजिमा", area: "म्हेपी, नयाँबजार", category: "मन्दिर", blurb: "अष्टमातृकाको उत्तरतर्फको पीठ, हिन्दू र बौद्ध दुवै परम्पराको आस्थाको केन्द्र।" },
+  "nanak-mantha": { name: "नानक मन्था", area: "नयाँबजार, बालाजु", category: "मन्दिर", blurb: "विष्णुमती किनारको प्राचीन उदासीन मठ, जीवित भू-समाधिस्थल।" },
 };
 /** A place's name, area, category and short description in the chosen language (English when there is no Nepali text). */
 export const spotText = (s: Spot, ne: boolean) => (ne && NE_SPOT[s.id] ? NE_SPOT[s.id] : { name: s.name, area: s.area, category: s.category as string, blurb: s.blurb });
@@ -120,10 +148,9 @@ export const HERITAGE_CATEGORIES = Array.from(new Set(SPOTS.map((s) => s.categor
 export const BASE = { name: "22 Dhara, Balaju", lat: dhara.lat, lng: dhara.lng };
 
 /**
- * The homepage promotes only the heritage places of Ward 16 that this project documents.
- * (Today that is 22 Dhara and Pyatho Ajima; add a place's id here once it exists in SPOTS.)
+ * The documented heritage places of Ward 16 in this archive (all six heritage sites).
  */
-export const HOME_SPOT_IDS = ["dhara", "ajima"];
+export const HOME_SPOT_IDS = ["dhara", "ajima", "siddhi-ganesh", "koncha-dyo", "mhepi-ajima", "nanak-mantha"];
 export const HOME_SPOTS: Spot[] = SPOTS.filter((s) => HOME_SPOT_IDS.includes(s.id));
 
 /** Dishes worth looking for. Descriptions are general knowledge, not claims about any restaurant. */

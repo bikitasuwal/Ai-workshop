@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Compass, Image as ImageIcon, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { ADDITIONAL_HERITAGE_SITES, type AdditionalHeritageSite } from "@/lib/additionalHeritage";
+import VideoPlayer from "@/components/heritage/museum/VideoPlayer";
+import { MUSEUM_TEXT } from "@/lib/museum";
 
 const rowTransition = { type: "spring" as const, stiffness: 230, damping: 28 };
 const sitePhotographs: Record<string, string[]> = {
@@ -146,7 +148,18 @@ export default function PlaceDetailPage({
               <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">
                 {isNepali ? "हेर्नुहोस्" : "Watch"}
               </p>
-              {site.videos?.length ? (
+              {site.video ? (
+                <VideoPlayer
+                  src={site.video.src}
+                  poster={site.video.poster}
+                  width={site.video.width}
+                  height={site.video.height}
+                  fit={site.video.fit}
+                  title={site.video.title[language]}
+                  caption={site.video.caption[language]}
+                  text={MUSEUM_TEXT[language]}
+                />
+              ) : site.videos?.length ? (
                 <div className="space-y-4">
                   {site.videos.map((src) => (
                     <video key={src} src={src} controls playsInline preload="metadata" className="aspect-video w-full rounded-3xl bg-black shadow-xl" />

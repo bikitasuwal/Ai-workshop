@@ -2,7 +2,7 @@
 
 /**
  * app/food/FoodView.tsx: where to eat near Ward 16's heritage places.
- * Two dropdowns: the heritage place (22 Dhara or Pyatho Ajima) and the type of place to show. The page shows an
+ * Two dropdowns: the heritage place (all six Ward 16 heritage sites) and the type of place to show. The page shows an
  * interactive map with a pin for the place and for every restaurant or café listed (tap a pin for its name,
  * distance and a Google Maps link), beside a list of the nearest restaurants and cafés: Google Places results (ratings, prices,
  * photos) when GOOGLE_MAPS_API_KEY is set on the server, otherwise the OpenStreetMap list in lib/discover/foodOsm.ts.
@@ -52,7 +52,7 @@ export default function FoodView() {
         href: mapsDirectionsUrl(p), hrefLabel: `${ui.directionsInMaps} →`,
       })),
     ],
-    [spot, filter, ratings],
+    [spot, filter, ratings, isNepali, ui.directionsInMaps, ui.from, ui.heritagePlace, ui.rated],
   );
 
   return (

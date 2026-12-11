@@ -1,7 +1,7 @@
 /**
- * lib/discover/foodOsm.ts: food places around Balaju Baisdhara (22 Dhara and Pyatho Ajima), taken from
- * OpenStreetMap on 2026-11-21 (Overpass API, amenity = restaurant | cafe | fast_food | food_court,
- * within 1.5 km of 22 Dhara, named entries only).
+ * lib/discover/foodOsm.ts: food places around Ward 16 heritage sites (22 Dhara, Pyatho Ajima,
+ * Siddhi Ganesh Temple, Koncha Dyo, Mhepi Ajima, and Nanak Mantha), taken from OpenStreetMap
+ * (Overpass API, amenity = restaurant | cafe | fast_food | food_court, named entries only).
  *
  * This is community-mapped data: it lists names, types and positions, but not ratings, prices or opening
  * hours (shown only where a place has them tagged). Place cards link to Google Maps for live details.
@@ -18,7 +18,7 @@ export type FoodPlace = {
   lng: number;
 };
 
-export const OSM_FOOD_SNAPSHOT = "21 November 2026";
+export const OSM_FOOD_SNAPSHOT = "11 December 2026";
 
 export const OSM_FOOD: FoodPlace[] = [
   {
@@ -513,5 +513,633 @@ export const OSM_FOOD: FoodPlace[] = [
     "kind": "cafe",
     "lat": 27.727997,
     "lng": 85.314995
+  },
+  {
+    "id": "n708987886",
+    "name": "Delima Garden",
+    "kind": "restaurant",
+    "cuisine": "regional",
+    "lat": 27.715374,
+    "lng": 85.309771
+  },
+  {
+    "id": "n1349658488",
+    "name": "मोमो स्टार",
+    "kind": "restaurant",
+    "lat": 27.716006,
+    "lng": 85.311386
+  },
+  {
+    "id": "n1349658498",
+    "name": "मोमोटारु रेस्टुरेन्ट",
+    "kind": "restaurant",
+    "cuisine": "japanese",
+    "phone": "+977 4417670",
+    "lat": 27.716211,
+    "lng": 85.311681
+  },
+  {
+    "id": "n1349697691",
+    "name": "Nepal fastfood",
+    "kind": "fast_food",
+    "cuisine": "sandwich",
+    "lat": 27.715487,
+    "lng": 85.311379
+  },
+  {
+    "id": "n1349697710",
+    "name": "निर्मला",
+    "kind": "cafe",
+    "lat": 27.716135,
+    "lng": 85.30995
+  },
+  {
+    "id": "n1964972218",
+    "name": "Bajeko Sekuwa",
+    "kind": "restaurant",
+    "lat": 27.719563,
+    "lng": 85.309069
+  },
+  {
+    "id": "n2085898921",
+    "name": "B.K's Place",
+    "kind": "fast_food",
+    "lat": 27.716531,
+    "lng": 85.310525
+  },
+  {
+    "id": "n2127154507",
+    "name": "Tass & Sekuwa Mahal (Chitwan's)",
+    "kind": "restaurant",
+    "lat": 27.71878,
+    "lng": 85.308269
+  },
+  {
+    "id": "n2127168040",
+    "name": "न्यू एभरेष्ट मःमः सेन्टर",
+    "kind": "restaurant",
+    "cuisine": "local",
+    "lat": 27.718374,
+    "lng": 85.31117
+  },
+  {
+    "id": "n2127192048",
+    "name": "unplugged restro & bar",
+    "kind": "restaurant",
+    "lat": 27.717939,
+    "lng": 85.306782
+  },
+  {
+    "id": "n2584754046",
+    "name": "Moon light",
+    "kind": "restaurant",
+    "cuisine": "regional",
+    "lat": 27.716962,
+    "lng": 85.308037
+  },
+  {
+    "id": "n3092671527",
+    "name": "Besmullah",
+    "kind": "cafe",
+    "lat": 27.71744,
+    "lng": 85.312282
+  },
+  {
+    "id": "n3365537206",
+    "name": "The Ship",
+    "kind": "restaurant",
+    "lat": 27.717212,
+    "lng": 85.312987
+  },
+  {
+    "id": "n3439270857",
+    "name": "Black Olives",
+    "kind": "restaurant",
+    "cuisine": "regional;european",
+    "lat": 27.7172,
+    "lng": 85.310194
+  },
+  {
+    "id": "n3439274069",
+    "name": "म्याकडोनाल्ड रेस्टुरेन्ट",
+    "kind": "restaurant",
+    "cuisine": "nepaleese",
+    "lat": 27.716508,
+    "lng": 85.311578
+  },
+  {
+    "id": "n3477018027",
+    "name": "Places",
+    "kind": "restaurant",
+    "cuisine": "breakfast;american;international;local;pancake;asian",
+    "lat": 27.715732,
+    "lng": 85.30924
+  },
+  {
+    "id": "n3560223529",
+    "name": "चटामरि छें",
+    "kind": "restaurant",
+    "cuisine": "Newari_Food",
+    "lat": 27.718449,
+    "lng": 85.312398
+  },
+  {
+    "id": "n3751765601",
+    "name": "रीफ रेस्टुरेन्ट र लाउन्ज बार",
+    "kind": "restaurant",
+    "cuisine": "Continental,",
+    "lat": 27.716568,
+    "lng": 85.311944
+  },
+  {
+    "id": "n3856047839",
+    "name": "Cookie Walla",
+    "kind": "restaurant",
+    "cuisine": "ice_cream",
+    "lat": 27.716136,
+    "lng": 85.310248
+  },
+  {
+    "id": "n4294385095",
+    "name": "Crazy burger",
+    "kind": "restaurant",
+    "cuisine": "american;hot_dog;italian",
+    "lat": 27.715843,
+    "lng": 85.310506
+  },
+  {
+    "id": "n4363030844",
+    "name": "Bamboo Club",
+    "kind": "restaurant",
+    "lat": 27.716759,
+    "lng": 85.31026
+  },
+  {
+    "id": "n4364127053",
+    "name": "Thamel Restaurant",
+    "kind": "restaurant",
+    "lat": 27.717878,
+    "lng": 85.310091
+  },
+  {
+    "id": "n4430995991",
+    "name": "Falful Chowk",
+    "kind": "restaurant",
+    "lat": 27.719216,
+    "lng": 85.30696
+  },
+  {
+    "id": "n4543448689",
+    "name": "गुस्टो इटालियानो रेस्ट्रो र बार",
+    "kind": "restaurant",
+    "lat": 27.715996,
+    "lng": 85.310311
+  },
+  {
+    "id": "n4686906805",
+    "name": "थकाली भान्सा घर",
+    "kind": "restaurant",
+    "lat": 27.716767,
+    "lng": 85.310128
+  },
+  {
+    "id": "n4686989695",
+    "name": "मिराज क्याफे र बेकरी",
+    "kind": "cafe",
+    "cuisine": "breakfast;coffee_shop;noodles;pancake;tea",
+    "lat": 27.718679,
+    "lng": 85.311913
+  },
+  {
+    "id": "n4690227189",
+    "name": "La Bella Cafe",
+    "kind": "restaurant",
+    "lat": 27.715391,
+    "lng": 85.31033
+  },
+  {
+    "id": "n4731782221",
+    "name": "Friends",
+    "kind": "restaurant",
+    "phone": "01-4700063",
+    "lat": 27.715299,
+    "lng": 85.310818
+  },
+  {
+    "id": "n4767787528",
+    "name": "कौशी",
+    "kind": "restaurant",
+    "lat": 27.715892,
+    "lng": 85.309652
+  },
+  {
+    "id": "n4771209718",
+    "name": "Lakha Chhen",
+    "kind": "fast_food",
+    "lat": 27.719193,
+    "lng": 85.309681
+  },
+  {
+    "id": "n4776041621",
+    "name": "थमेल डोनर केबाब",
+    "kind": "restaurant",
+    "lat": 27.71738,
+    "lng": 85.310239
+  },
+  {
+    "id": "n4915476486",
+    "name": "Avataar Cafe",
+    "kind": "restaurant",
+    "cuisine": "indian",
+    "lat": 27.716904,
+    "lng": 85.309786
+  },
+  {
+    "id": "n4963053321",
+    "name": "Vegetarian cheap restaurant",
+    "kind": "restaurant",
+    "lat": 27.717795,
+    "lng": 85.309346
+  },
+  {
+    "id": "n5094137122",
+    "name": "बार बार ब्ल्याक सिप",
+    "kind": "restaurant",
+    "phone": "+977 1 4700413",
+    "lat": 27.715879,
+    "lng": 85.309584
+  },
+  {
+    "id": "n5174340121",
+    "name": "कफी र शाकाहारी खाना",
+    "kind": "restaurant",
+    "lat": 27.717685,
+    "lng": 85.309405
+  },
+  {
+    "id": "n5234210522",
+    "name": "मोमो सेन्टर",
+    "kind": "restaurant",
+    "lat": 27.719368,
+    "lng": 85.312527
+  },
+  {
+    "id": "n5406526021",
+    "name": "नमस्ते फूड कर्नर",
+    "kind": "restaurant",
+    "lat": 27.715869,
+    "lng": 85.308534
+  },
+  {
+    "id": "n5477269721",
+    "name": "डी-राम्रो फ्राइड चिकन",
+    "kind": "fast_food",
+    "cuisine": "chicken;noodles",
+    "lat": 27.716004,
+    "lng": 85.310209
+  },
+  {
+    "id": "n5545531134",
+    "name": "बी. पी. एन पिज्जा हाउस",
+    "kind": "restaurant",
+    "cuisine": "italian_pizza",
+    "phone": "9869531333",
+    "lat": 27.718746,
+    "lng": 85.312213
+  },
+  {
+    "id": "n5736645521",
+    "name": "ठमेल डोनर कबाब",
+    "kind": "restaurant",
+    "lat": 27.71748,
+    "lng": 85.310269
+  },
+  {
+    "id": "n5933556793",
+    "name": "Street Momos",
+    "kind": "fast_food",
+    "lat": 27.715632,
+    "lng": 85.310432
+  },
+  {
+    "id": "n5963249286",
+    "name": "काठमाडौं ग्रिल रेस्टुरेन्ट",
+    "kind": "restaurant",
+    "lat": 27.718829,
+    "lng": 85.312308
+  },
+  {
+    "id": "n6002015504",
+    "name": "मोमोस र अरू धेरै",
+    "kind": "restaurant",
+    "lat": 27.719815,
+    "lng": 85.312583
+  },
+  {
+    "id": "n6021113417",
+    "name": "Surya Dev Mithai Pasal",
+    "kind": "fast_food",
+    "lat": 27.71918,
+    "lng": 85.309509
+  },
+  {
+    "id": "n6024633385",
+    "name": "स्यानको",
+    "kind": "cafe",
+    "lat": 27.718054,
+    "lng": 85.312456
+  },
+  {
+    "id": "n6031122716",
+    "name": "Ink Link Tattoo;The Kathmandu Kitchen",
+    "kind": "restaurant",
+    "phone": "4413355",
+    "lat": 27.715677,
+    "lng": 85.311501
+  },
+  {
+    "id": "n6041868688",
+    "name": "Dalai la",
+    "kind": "restaurant",
+    "lat": 27.716414,
+    "lng": 85.30991
+  },
+  {
+    "id": "n6085430985",
+    "name": "Tokyo Izakaya",
+    "kind": "restaurant",
+    "lat": 27.715721,
+    "lng": 85.311276
+  },
+  {
+    "id": "n6292879485",
+    "name": "भिल्ला एभरेस्ट कोरियाली रेस्टुरेन्ट",
+    "kind": "restaurant",
+    "lat": 27.717067,
+    "lng": 85.313053
+  },
+  {
+    "id": "n6342532344",
+    "name": "हिमालयन ब्रु कफी",
+    "kind": "cafe",
+    "lat": 27.718273,
+    "lng": 85.311853
+  },
+  {
+    "id": "n6487188985",
+    "name": "Northfield Café and bar",
+    "kind": "restaurant",
+    "cuisine": "indian;mexican;american",
+    "lat": 27.715526,
+    "lng": 85.30996
+  },
+  {
+    "id": "n6536357485",
+    "name": "मेन्जसँग कफी",
+    "kind": "cafe",
+    "lat": 27.715509,
+    "lng": 85.309197
+  },
+  {
+    "id": "n6740120723",
+    "name": "Himali Farmers Kitchen",
+    "kind": "restaurant",
+    "lat": 27.715966,
+    "lng": 85.310384
+  },
+  {
+    "id": "n6934577585",
+    "name": "प्रेमपूर्ण हृदय शाकाहारी रेस्टुरेन्ट",
+    "kind": "restaurant",
+    "lat": 27.716842,
+    "lng": 85.309766
+  },
+  {
+    "id": "n7001390285",
+    "name": "French Creperie & Bar",
+    "kind": "restaurant",
+    "cuisine": "breakfast;pancake;french;savory_pancakes",
+    "lat": 27.715359,
+    "lng": 85.310105
+  },
+  {
+    "id": "n8401530596",
+    "name": "घाँसकोट क्याफे र बार",
+    "kind": "restaurant",
+    "cuisine": "regional;international",
+    "phone": "9841225722",
+    "lat": 27.715808,
+    "lng": 85.309551
+  },
+  {
+    "id": "n8695693424",
+    "name": "सगरमाथा शेर्पा रेष्टुरेन्ट",
+    "kind": "restaurant",
+    "lat": 27.716012,
+    "lng": 85.312747
+  },
+  {
+    "id": "n8696390254",
+    "name": "Cafe Cacao",
+    "kind": "cafe",
+    "lat": 27.71746,
+    "lng": 85.311815
+  },
+  {
+    "id": "n8696390256",
+    "name": "Thamel House Restaurant",
+    "kind": "restaurant",
+    "lat": 27.71704,
+    "lng": 85.311721
+  },
+  {
+    "id": "n9662688967",
+    "name": "Czech Pub",
+    "kind": "restaurant",
+    "cuisine": "regional;czech",
+    "phone": "+977 985-1056107",
+    "lat": 27.717268,
+    "lng": 85.310224
+  },
+  {
+    "id": "n10252895009",
+    "name": "स्थानीय रेस्ट्रो र बार",
+    "kind": "restaurant",
+    "cuisine": "local",
+    "phone": "+977 9813415777",
+    "lat": 27.715809,
+    "lng": 85.309567
+  },
+  {
+    "id": "n10799443216",
+    "name": "लाफिङ सेन्टर र मंगोलियन हाउस",
+    "kind": "restaurant",
+    "phone": "+9779851115790",
+    "lat": 27.718898,
+    "lng": 85.306657
+  },
+  {
+    "id": "n11019621907",
+    "name": "Shenature Cafe",
+    "kind": "cafe",
+    "phone": "+977 985-1255281",
+    "lat": 27.716157,
+    "lng": 85.313068
+  },
+  {
+    "id": "n11116182551",
+    "name": "Aniyor vegetarian and vegan restaurant",
+    "kind": "restaurant",
+    "lat": 27.717764,
+    "lng": 85.311975
+  },
+  {
+    "id": "n11257674772",
+    "name": "Coffee & Bites",
+    "kind": "cafe",
+    "cuisine": "coffee_shop",
+    "lat": 27.716259,
+    "lng": 85.310736
+  },
+  {
+    "id": "n11804484770",
+    "name": "Nectar Carpe Diem lounge and bakery",
+    "kind": "restaurant",
+    "phone": "+9779803068006",
+    "lat": 27.717245,
+    "lng": 85.307971
+  },
+  {
+    "id": "n12266045501",
+    "name": "Fire Pizza",
+    "kind": "restaurant",
+    "lat": 27.715563,
+    "lng": 85.30921
+  },
+  {
+    "id": "n12328192832",
+    "name": "The Best kathmandu Kitchen",
+    "kind": "restaurant",
+    "cuisine": "multi_cusine;local;indian;nepalese",
+    "phone": "+977-01-4513355",
+    "lat": 27.715657,
+    "lng": 85.311503
+  },
+  {
+    "id": "n12675767201",
+    "name": "Kathmandu Grill",
+    "kind": "restaurant",
+    "lat": 27.716397,
+    "lng": 85.309975
+  },
+  {
+    "id": "n12681210401",
+    "name": "Elegant Café & Restaurant",
+    "kind": "restaurant",
+    "lat": 27.717387,
+    "lng": 85.309244
+  },
+  {
+    "id": "n12715278801",
+    "name": "Club House Restaurant and Bar",
+    "kind": "restaurant",
+    "lat": 27.716351,
+    "lng": 85.312596
+  },
+  {
+    "id": "n12734108101",
+    "name": "Green Villy Restaurant",
+    "kind": "restaurant",
+    "lat": 27.716482,
+    "lng": 85.308737
+  },
+  {
+    "id": "n13301386974",
+    "name": "Fresh Food Home",
+    "kind": "restaurant",
+    "lat": 27.717732,
+    "lng": 85.309238
+  },
+  {
+    "id": "n13306126104",
+    "name": "T's Your Palate",
+    "kind": "restaurant",
+    "lat": 27.716736,
+    "lng": 85.309756
+  },
+  {
+    "id": "n13312729701",
+    "name": "Kutee Restaurant & Bar",
+    "kind": "restaurant",
+    "lat": 27.717102,
+    "lng": 85.310316
+  },
+  {
+    "id": "n13392819801",
+    "name": "Chef Knife Restaurant",
+    "kind": "restaurant",
+    "lat": 27.715789,
+    "lng": 85.308496
+  },
+  {
+    "id": "n13511216401",
+    "name": "SHERPA BARISTA THAMEL",
+    "kind": "restaurant",
+    "phone": "9802377055",
+    "lat": 27.716277,
+    "lng": 85.312627
+  },
+  {
+    "id": "n13580561501",
+    "name": "Smashing Burger",
+    "kind": "fast_food",
+    "lat": 27.717323,
+    "lng": 85.311637
+  },
+  {
+    "id": "n13854903601",
+    "name": "The twist grill",
+    "kind": "fast_food",
+    "lat": 27.718131,
+    "lng": 85.309746
+  },
+  {
+    "id": "w206081017",
+    "name": "Krua Thai Restaurant",
+    "kind": "restaurant",
+    "lat": 27.716784,
+    "lng": 85.310319
+  },
+  {
+    "id": "w208509600",
+    "name": "Ace Food Cafe",
+    "kind": "cafe",
+    "cuisine": "regional,_thakali_set, newari khaja",
+    "phone": "+9779847620285",
+    "lat": 27.733023,
+    "lng": 85.305783
+  },
+  {
+    "id": "w517827501",
+    "name": "HipHop Food Garage",
+    "kind": "restaurant",
+    "lat": 27.730327,
+    "lng": 85.314966
+  },
+  {
+    "id": "w904211554",
+    "name": "Rukameli Malla Hotel",
+    "kind": "restaurant",
+    "phone": "9864367070",
+    "lat": 27.729595,
+    "lng": 85.310512
+  },
+  {
+    "id": "w907015100",
+    "name": "Ascol canteen",
+    "kind": "fast_food",
+    "cuisine": "chowmein;nepali_typical_food;samosa;tea",
+    "lat": 27.717972,
+    "lng": 85.313214
   }
 ];
