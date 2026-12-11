@@ -52,6 +52,12 @@ export default function MuseumPage({ siteKey }: { siteKey: MuseumSiteKey }) {
           <motion.div id="film" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }} className="scroll-mt-20">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">{text.watch}</p>
             <VideoPlayer src={cfg.video.src} poster={cfg.hero} title={L(cfg.video.title)} caption={L(cfg.video.caption)} text={text} />
+            <Link
+              href={`/stories?site=${cfg.place === "dhara" ? "22-dhara" : "pyatho-ajima"}`}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-wood/25 px-4 py-2 text-sm font-semibold text-wood transition-colors hover:border-brick hover:text-brick"
+            >
+              {isNepali ? "सम्पदा कथाहरू पढ्नुहोस् →" : "Read the heritage stories →"}
+            </Link>
             <div className="mt-8 border-t border-wood/15 pt-6">
               <PhotoStage items={photos} isNepali={isNepali} text={text} heading={text.photographs} aspect="aspect-[3/4]" />
             </div>
