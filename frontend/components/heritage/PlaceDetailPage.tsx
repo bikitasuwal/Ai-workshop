@@ -4,27 +4,20 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Compass, Image as ImageIcon, Plus } from "lucide-react";
+import { ArrowRight, Compass, Plus } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { ADDITIONAL_HERITAGE_SITES, type AdditionalHeritageSite } from "@/lib/additionalHeritage";
 import VideoPlayer from "@/components/heritage/museum/VideoPlayer";
+import { mediaFor, type AlbumId } from "@/lib/gallery";
 import { MUSEUM_TEXT } from "@/lib/museum";
+import PhotoStage from "@/components/heritage/museum/PhotoStage";
 
 const rowTransition = { type: "spring" as const, stiffness: 230, damping: 28 };
-const sitePhotographs: Record<string, string[]> = {
-  "nanak-mantha": [
-    "/images/nanak-math/album-cover.jpg.jpg",
-    "/images/nanak-math/IMG_20261104_100008.jpg",
-  ],
-  "mhepi-ajima": [
-    "/images/mhepi-ajima/album-cover.jpg.jpg",
-    "/images/mhepi-ajima/20261104_083828.jpg",
-  ],
-  "siddhi-ganesh": [
-    "/images/siddhi-ganesh/Siddhi%20Ganesh%201.jpeg",
-    "/images/siddhi-ganesh/3.jpeg",
-    "/images/siddhi-ganesh/4.jpeg",
-  ],
+const DETAIL_SITE_ALBUMS: Record<string, AlbumId> = {
+  "nanak-mantha": "nanak-math",
+  "mhepi-ajima": "mhepi-ajima",
+  "siddhi-ganesh": "siddhi-ganesh",
+  "koncha-dyo": "koncha-dyo",
 };
 
 export default function PlaceDetailPage({
@@ -34,7 +27,10 @@ export default function PlaceDetailPage({
 }) {
   const { isNepali } = useLanguage();
   const language = isNepali ? "ne" : "en";
-  const photographs = sitePhotographs[site.slug];
+  const photographs = mediaFor(DETAIL_SITE_ALBUMS[site.slug]).filter(
+    (item) => item.type === "photo" && !item.placeholder,
+  );
+  const photoText = MUSEUM_TEXT[language];
   const [openSection, setOpenSection] = useState<number | null>(0);
   const [openFact, setOpenFact] = useState<number | null>(null);
 
@@ -190,40 +186,13 @@ export default function PlaceDetailPage({
             </section>
 
             <section aria-label={isNepali ? "तस्बिरहरू" : "Photographs"}>
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-vermilion">
-                {isNepali ? "तस्बिरहरू" : "Photographs"}
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                {Array.from({ length: Math.max(photographs?.length ?? 0, 2) }, (_, item) => {
-                  const src = photographs?.[item];
-                  return src ? (
-                    <div
-                      key={src}
-                      className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-wood/15 bg-paper/70"
-                    >
-                      <Image
-                        src={src}
-                        alt={isNepali ? `${site.name.ne}को तस्बिर` : `Photograph of ${site.name.en}`}
-                        fill
-                        sizes="(max-width: 1024px) 50vw, 24vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div
-                      key={item}
-                      className="grid aspect-[4/3] place-content-center rounded-2xl border border-wood/15 bg-paper/70 p-4 text-center"
-                    >
-                      <ImageIcon className="mx-auto h-6 w-6 text-wood/45" aria-hidden />
-                      <p className="mt-2 text-xs text-wood/65">
-                        {isNepali
-                          ? "थपिएपछि तस्बिर यहाँ देखिनेछ"
-                          : "Image will appear when added"}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
+              <PhotoStage
+                items={photographs}
+                isNepali={isNepali}
+                text={photoText}
+                heading={isNepali ? "तस्बिरहरू" : "Photographs"}
+                aspect="aspect-[3/4]"
+              />
             </section>
           </aside>
         </div>
