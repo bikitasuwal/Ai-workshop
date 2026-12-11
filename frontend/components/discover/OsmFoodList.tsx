@@ -26,10 +26,11 @@ const PAGE = 12;
 
 export type FoodFilter = (typeof FOOD_FILTERS)[number]["id"];
 
-/** The snapshot places of one type, nearest to `at` first. Shared by the list and the map pins. */
+/** The snapshot places of one type within 1.5 km of `at`, nearest first. Shared by the list and the map pins. */
 export function foodNear(at: LL, filter: FoodFilter) {
   return OSM_FOOD.filter((p) => filter === "all" || p.kind === filter || (filter === "fast_food" && p.kind === "food_court"))
     .map((p) => ({ p, km: haversineKm(at, p) }))
+    .filter(({ km }) => km <= 1.5)
     .sort((a, b) => a.km - b.km);
 }
 

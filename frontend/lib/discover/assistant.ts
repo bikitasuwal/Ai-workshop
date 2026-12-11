@@ -51,10 +51,21 @@ const origin = (loc?: LL | null): LL => loc ?? BASE;
 
 // ------------------------------------------------------------------------------------------------ language helpers
 
-const NE_NAME: Record<string, string> = { dhara: "२२ धारा (बैसधारा)", ajima: "प्याठो अजिमा" };
+const NE_NAME: Record<string, string> = {
+  dhara: "२२ धारा (बैसधारा)",
+  ajima: "प्याठो अजिमा",
+  "siddhi-ganesh": "सिद्धि गणेश मन्दिर",
+  "koncha-dyo": "कोँचा द्यो",
+  "mhepi-ajima": "म्हेपी अजिमा",
+  "nanak-mantha": "नानक मन्था",
+};
 const NE_BLURB: Record<string, string> = {
   dhara: "नागार्जुन वन छेउमा रहेका २२ वटा ढुङ्गेधारा: स्नान, आस्था र चाडपर्वको स्थल।",
   ajima: "बालाजु बाइसधारा पार्कभित्रको संरक्षक मातृदेवीको मन्दिर, दृष्टि लेखन अनुष्ठानको घर।",
+  "siddhi-ganesh": "बालाजु सल्लाघारी क्षेत्रमा अवस्थित भगवान् गणेशको जीवन्त मन्दिर।",
+  "koncha-dyo": "सिद्धि गणेश परिसरनजिकको परम्परागत मन्दिर, समृद्धि र वैवाहिक जीवनसँग जोडिएको।",
+  "mhepi-ajima": "अष्टमातृकाको उत्तरतर्फको पीठ, हिन्दू र बौद्ध दुवै परम्पराको आस्थाको केन्द्र।",
+  "nanak-mantha": "विष्णुमती किनारको प्राचीन उदासीन मठ, जीवित भू-समाधिस्थल।",
 };
 const nameOf = (s: Spot, lang: Lang) => (lang === "ne" ? NE_NAME[s.id] ?? s.name : s.name);
 
@@ -62,7 +73,12 @@ const nameOf = (s: Spot, lang: Lang) => (lang === "ne" ? NE_NAME[s.id] ?? s.name
 function normalise(text: string): string {
   return text
     .replace(/बाइसधारा|बैसधारा|२२ धारा|धारा/g, " 22 dhara ")
-    .replace(/प्याठो|अजिमा/g, " pyatho ajima ")
+    .replace(/प्याठो/g, " pyatho ajima ")
+    .replace(/म्हेपी/g, " mhepi ajima ")
+    .replace(/सिद्धि गणेश|सल्लाघारी/g, " siddhi ganesh ")
+    .replace(/कोँचा|कोन्चा|घ्याम्पेथान/g, " koncha dyo ")
+    .replace(/नानक/g, " nanak mantha ")
+    .replace(/अजिमा/g, " ajima ")
     .replace(/कसरी पुग्ने|कसरी जाने|दिशा|नक्सा|बाटो/g, " directions ")
     .replace(/रेस्टुरेन्ट|खाना|खाने|भोजन|भोक/g, " restaurant ")
     .replace(/होटल|बस्ने/g, " hotel ")
@@ -76,9 +92,16 @@ function mentioned(text: string): Spot[] {
   const t = normalise(text).toLowerCase();
   const alias: Record<string, string[]> = {
     dhara: ["22 dhara", "baisdhara", "bais dhara", "balaju water", "spout", "dhara"],
-    ajima: ["pyatho", "ajima", "shitala"],
+    ajima: ["pyatho", "shitala", "sitala"],
+    "siddhi-ganesh": ["siddhi ganesh", "siddhi", "ganesh", "sorakhutte"],
+    "koncha-dyo": ["koncha", "ghyampethan"],
+    "mhepi-ajima": ["mhepi", "jnaneshwari"],
+    "nanak-mantha": ["nanak", "mantha", "nanak math"],
   };
-  return HOME_SPOTS.filter((s) => (alias[s.id] ?? []).some((a) => t.includes(a)));
+  return HOME_SPOTS.filter((s) => {
+    if ((alias[s.id] ?? []).some((a) => t.includes(a))) return true;
+    return s.id === "ajima" && t.includes("ajima") && !t.includes("mhepi");
+  });
 }
 
 /** Names of well-known places outside Ward 16: the guide does not cover them. */
@@ -115,8 +138,8 @@ function guideReply(req: AssistantRequest, lang: Lang): AssistantReply {
   if (OUTSIDE.test(last) && !named.length) {
     return {
       answer: L(
-        "I focus on the heritage places of Ward 16, Balaju: 22 Dhara and Pyatho Ajima, and the park and forest around them. I can't advise on places outside the ward, but I'm happy to help with these two.",
-        "म वडा नं. १६, बालाजुका सम्पदा स्थल (२२ धारा र प्याठो अजिमा) र वरपरको पार्क तथा वनबारे मात्र बताउन सक्छु। वडा बाहिरका स्थानबारे सल्लाह दिन सक्दिनँ, तर यी दुईबारे खुसीसाथ मद्दत गर्छु।",
+        "I focus on the heritage places of Ward 16, Kathmandu (Balaju, Mhepi, Naya Bazar, and Sorakhutte). I can't advise on places outside the ward, but I'm happy to help with these sites.",
+        "म काठमाडौँ वडा नं. १६ (बालाजु, म्हेपी, नयाँबजार र सोह्रखुट्टे) का सम्पदा स्थलहरूबारे मात्र बताउन सक्छु। वडा बाहिरका स्थानबारे सल्लाह दिन सक्दिनँ, तर यी स्थलहरूबारे खुसीसाथ मद्दत गर्छु।",
       ),
       spotIds: sites, festivalIds: [], followUps: [reachChip, aboutChip(spotById("ajima")!), festChip], mode: "guide",
     };
@@ -145,8 +168,8 @@ function guideReply(req: AssistantRequest, lang: Lang): AssistantReply {
     const near = focus ?? spotById("dhara")!;
     return {
       answer: L(
-        `Near ${near.name} (22 Dhara and Pyatho Ajima are only metres apart) look for Newari dishes like bara, chatamari, choila and samay baji, plus momo and dal bhat. I don't keep a verified restaurant list, so the places below come from OpenStreetMap, and the Google Maps link shows live reviews and opening hours.`,
-        `${nameOf(near, lang)} नजिक (२२ धारा र प्याठो अजिमा केही मिटरमै छन्) बारा, चटामरी, चोइला र समय बजी जस्ता नेवारी परिकार तथा मोमो र दालभात खोज्नुहोस्। मसँग प्रमाणित रेस्टुरेन्ट सूची छैन; तलका ठाउँ ओपनस्ट्रिटम्यापबाट लिइएका हुन् र गुगल म्यापमा ताजा समीक्षा र खुल्ने समय हेर्न सकिन्छ।`,
+        `Near ${near.name} look for Newari dishes like bara, chatamari, choila and samay baji, plus momo and dal bhat. I don't keep a verified restaurant list, so the places below come from OpenStreetMap, and the Google Maps link shows live reviews and opening hours.`,
+        `${nameOf(near, lang)} नजिक बारा, चटामरी, चोइला र समय बजी जस्ता नेवारी परिकार तथा मोमो र दालभात खोज्नुहोस्। मसँग प्रमाणित रेस्टुरेन्ट सूची छैन; तलका ठाउँ ओपनस्ट्रिटम्यापबाट लिइएका हुन् र गुगल म्यापमा ताजा समीक्षा र खुल्ने समय हेर्न सकिन्छ।`,
       ),
       spotIds: [near.id], festivalIds: [], foodNear: near.id, followUps: [L(`How do I reach ${near.name}?`, `${nameOf(near, lang)}मा कसरी पुग्ने?`), festChip], mode: "guide",
     };
@@ -156,8 +179,8 @@ function guideReply(req: AssistantRequest, lang: Lang): AssistantReply {
     const s = focus ?? spotById("dhara")!;
     return {
       answer: L(
-        `${s.name} is inside the Baisdhara Park complex in Balaju, Ward 16${req.location ? `, about ${formatKm(haversineKm(from, s))} in a straight line from you` : ""}. The Google Maps link below gives the live route, travel time and public-transport options.`,
-        `${nameOf(s, lang)} वडा नं. १६, बालाजुको बाइसधारा पार्क परिसरभित्र छ${req.location ? `, तपाईंबाट सिधा रेखामा करिब ${formatKm(haversineKm(from, s))}` : ""}। तलको गुगल म्याप लिङ्कमा ताजा बाटो, समय र सार्वजनिक यातायातको जानकारी हेर्न सकिन्छ।`,
+        `${s.name} is in ${s.area}, Ward 16${req.location ? `, about ${formatKm(haversineKm(from, s))} in a straight line from you` : ""}. The Google Maps link below gives the live route, travel time and public-transport options.`,
+        `${nameOf(s, lang)} वडा नं. १६, ${nameOf(s, lang) ? s.area : "बालाजु"}मा छ${req.location ? `, तपाईंबाट सिधा रेखामा करिब ${formatKm(haversineKm(from, s))}` : ""}। तलको गुगल म्याप लिङ्कमा ताजा बाटो, समय र सार्वजनिक यातायातको जानकारी हेर्न सकिन्छ।`,
       ),
       spotIds: [s.id], festivalIds: [], followUps: [L(`Restaurants near ${s.name}`, `${nameOf(s, lang)} नजिक रेस्टुरेन्ट`), festChip], mode: "guide",
     };
@@ -185,8 +208,8 @@ function guideReply(req: AssistantRequest, lang: Lang): AssistantReply {
   const list = [...HOME_SPOTS].sort((a, b) => haversineKm(from, a) - haversineKm(from, b));
   return {
     answer: L(
-      `Ward 16's two heritage places are both in Balaju: ${list.map((s) => s.name).join(" and ")}. They sit inside the same park, a few metres apart. Ask me about their history, how to get there, local food or festivals.`,
-      `वडा नं. १६ का दुई सम्पदा स्थल बालाजुमै छन्: ${list.map((s) => nameOf(s, lang)).join(" र ")}। दुवै एउटै पार्कभित्र केही मिटरको दुरीमा छन्। यिनको इतिहास, पुग्ने बाटो, स्थानीय खाना वा चाडपर्वबारे सोध्नुहोस्।`,
+      `Ward 16's heritage places include: ${list.map((s) => s.name).join(", ")}. Ask me about their history, how to get there, local food or festivals.`,
+      `वडा नं. १६ का सम्पदा स्थलहरू: ${list.map((s) => nameOf(s, lang)).join(", ")}। यिनको इतिहास, पुग्ने बाटो, स्थानीय खाना वा चाडपर्वबारे सोध्नुहोस्।`,
     ),
     spotIds: list.map((s) => s.id), festivalIds: [], followUps: [aboutChip(spotById("dhara")!), festChip, L("Show me restaurants near 22 Dhara", `${dName} नजिक रेस्टुरेन्ट देखाउनुहोस्`)], mode: "guide",
   };

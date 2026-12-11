@@ -16,7 +16,27 @@ export type CaptionTrack = { src: string; srcLang: string; label: string };
 
 const fmt = (s: number) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
 
-export default function VideoPlayer({ src, poster, title, caption, tracks = [], text }: { src: string; poster: string; title: string; caption: string; tracks?: CaptionTrack[]; text: MuseumText }) {
+export default function VideoPlayer({
+  src,
+  poster,
+  width = 1280,
+  height = 720,
+  fit = "cover",
+  title,
+  caption,
+  tracks = [],
+  text,
+}: {
+  src: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  fit?: "cover" | "contain";
+  title: string;
+  caption: string;
+  tracks?: CaptionTrack[];
+  text: MuseumText;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const idle = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -91,7 +111,7 @@ export default function VideoPlayer({ src, poster, title, caption, tracks = [], 
       onMouseMove={wake}
       onTouchStart={wake}
       onKeyDown={(e) => { if (e.key === " " && e.target === box.current) { e.preventDefault(); toggle(); } }}
-      className="group relative mx-auto aspect-video max-h-[68svh] overflow-hidden rounded-3xl bg-black shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-marigold"
+      className="group relative mx-auto aspect-video max-h-[68svh] w-full overflow-hidden rounded-3xl bg-black shadow-2xl outline-none focus-visible:ring-4 focus-visible:ring-marigold"
       role="region"
       aria-label={title}
     >
@@ -99,10 +119,12 @@ export default function VideoPlayer({ src, poster, title, caption, tracks = [], 
         ref={video}
         src={src}
         poster={poster}
+        width={width}
+        height={height}
         preload="metadata"
         playsInline
         crossOrigin={tracks.length ? "anonymous" : undefined}
-        className="h-full w-full object-cover"
+        className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`}
         onClick={toggle}
         onPlay={() => { setPlaying(true); wake(); }}
         onPause={() => { setPlaying(false); setChrome(true); }}

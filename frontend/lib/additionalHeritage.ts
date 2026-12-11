@@ -5,6 +5,16 @@ export type HeritageSection = {
   paragraphs: BilingualText[];
 };
 
+export type HeritageVideo = {
+  src: string;
+  poster?: string;
+  width: number;
+  height: number;
+  fit?: "cover" | "contain";
+  title: BilingualText;
+  caption: BilingualText;
+};
+
 export type AdditionalHeritageSite = {
   videos?: string[];
   slug: string;
@@ -12,6 +22,7 @@ export type AdditionalHeritageSite = {
   title: BilingualText;
   subtitle: BilingualText;
   intro: BilingualText;
+  video?: HeritageVideo;
   sections: HeritageSection[];
   facts: { question: BilingualText; answer: BilingualText }[];
   next?: { href: string; name: BilingualText; hero: string };
@@ -35,6 +46,17 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
     intro: {
       en: "Siddhi Ganesh Temple is a Hindu place of worship located in the Sallaghari area of Balaju, within Ward No. 16 of Kathmandu Metropolitan City, Nepal. Dedicated to Lord Ganesh, the temple serves as a centre for worship, traditional observances and community gatherings.",
       ne: "सिद्धि गणेश मन्दिर नेपालको काठमाडौँ महानगरपालिका वडा नं. १६ अन्तर्गत बालाजुको सल्लाघारी क्षेत्रमा अवस्थित हिन्दू धार्मिक स्थल हो। भगवान् गणेशलाई समर्पित यस मन्दिर स्थानीय पूजा, परम्परागत धार्मिक अनुष्ठान तथा सामुदायिक भेलाको केन्द्रका रूपमा रहेको छ।",
+    },
+    video: {
+      src: "/videos/siddhi-ganesh.mp4",
+      width: 464,
+      height: 832,
+      fit: "contain",
+      title: { en: "Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिर" },
+      caption: {
+        en: "A short video from Siddhi Ganesh Temple in Balaju.",
+        ne: "बालाजुस्थित सिद्धि गणेश मन्दिरको छोटो भिडियो।",
+      },
     },
     sections: [
       {
@@ -194,6 +216,17 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
       en: "The temple of Yogambar Jnaneshwari, known to all as Mhepi Ajima, stands on a small wooded hill in Naya Bazar. It is the northern seat among Kathmandu's Ashtamatrika goddesses and is honoured by Buddhists and Hindus alike.",
       ne: "सबैले म्हेपी अजिमा भनेर चिन्ने योगाम्बर ज्ञानेश्वरीको मन्दिर नयाँ बजारको सानो वनयुक्त थुम्कोमा अवस्थित छ। यो काठमाडौँका अष्टमातृकामध्ये उत्तरतर्फको पीठ हो, जहाँ बौद्ध र हिन्दू दुवै धर्मावलम्बीले श्रद्धापूर्वक पूजा गर्छन्।",
     },
+    video: {
+      src: "/videos/mhepi-ajima.mp4",
+      width: 848,
+      height: 478,
+      fit: "cover",
+      title: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" },
+      caption: {
+        en: "A short video from Mhepi Ajima in Naya Bazar.",
+        ne: "नयाँ बजारस्थित म्हेपी अजिमाको छोटो भिडियो।",
+      },
+    },
     sections: [
       {
         heading: { en: "History", ne: "इतिहास" },
@@ -338,6 +371,17 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
       en: "Prachin Udashin Nanak Matha stands beside the Bishnumati River in Nayabazar, Balaju. It is known as the living Bhu-Samadhi site of Mahayogi Shri Brahmaharidas Maharaj and the sacred seat of the Nepali Guru–Shishya Mahanta tradition.",
       ne: "प्राचीन उदासीन नानक मठ विष्णुमती किनार, नयाँ बजार बालाजुमा अवस्थित छ। यो महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधिस्थल र नेपाली गुरु–शिष्य महन्त परम्पराको पवित्र गुरुगद्दीका रूपमा परिचित छ।",
     },
+    video: {
+      src: "/videos/nanak-mantha.mp4",
+      width: 848,
+      height: 478,
+      fit: "cover",
+      title: { en: "Nanak Mantha", ne: "नानक मन्था" },
+      caption: {
+        en: "A short video from Prachin Udashin Nanak Matha in Balaju.",
+        ne: "बालाजुस्थित प्राचीन उदासीन नानक मठको छोटो भिडियो।",
+      },
+    },
     sections: [
       {
         heading: { en: "Name and Location", ne: "नाम र स्थान" },
@@ -457,6 +501,17 @@ export const ADDITIONAL_HERITAGE_SITES: AdditionalHeritageSite[] = [
     intro: {
       en: "Koncha Dyo, also known as Ghyampethan, is a distinctive religious and cultural heritage site in Ward 16, Balaju. Associated with traditional Gagro vessels, religious offerings, and the living cultural practices of the local Newar community, the site represents an important part of the neighbourhood's heritage.",
       ne: "घ्याम्पेथानका नामले समेत चिनिने कोँचा द्यो बालाजु वडा नं. १६ मा रहेको विशिष्ट धार्मिक तथा सांस्कृतिक सम्पदा स्थल हो। परम्परागत गाग्रो, धार्मिक चढावा र स्थानीय नेवार समुदायका जीवित सांस्कृतिक अभ्याससँग जोडिएको यस स्थलले यस क्षेत्रको महत्वपूर्ण सांस्कृतिक सम्पदालाई प्रतिनिधित्व गर्दछ।",
+    },
+    video: {
+      src: "/videos/koncha-dyo.mp4",
+      width: 464,
+      height: 832,
+      fit: "contain",
+      title: { en: "Koncha Dyo", ne: "कोँचा द्यो" },
+      caption: {
+        en: "A short video from Koncha Dyo in Ward 16, Balaju.",
+        ne: "बालाजु वडा नं. १६ स्थित कोँचा द्योको छोटो भिडियो।",
+      },
     },
     sections: [
       {
