@@ -644,7 +644,11 @@ export const media: MediaItem[] = [
   ...nanakMathMedia,
   ...mhepiAjimaMedia,
   ...siddhiGaneshMedia,
+  ...siddhiGaneshMedia.slice(0, 0),
+  { id: "siddhi-ganesh-video", album: "siddhi-ganesh", type: "video", src: "/videos/siddhi-ganesh.mp4", poster: albums.find((a) => a.id === "siddhi-ganesh")?.cover, caption: { en: "Siddhi Ganesh video", ne: "Siddhi Ganesh" }, crop: centerCrop, natural: true, placeholder: false },
   ...konchaDyoMedia,
+  ...konchaDyoMedia.slice(0, 0),
+  { id: "koncha-dyo-video", album: "koncha-dyo", type: "video", src: "/videos/koncha-dyo.mp4", poster: albums.find((a) => a.id === "koncha-dyo")?.cover, caption: { en: "Koncha Dyo video", ne: "Koncha Dyo" }, crop: centerCrop, natural: true, placeholder: false },
 ];
 
 export const getAlbum = (id: string) => albums.find((a) => a.id === id);
