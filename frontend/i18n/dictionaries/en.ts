@@ -340,7 +340,7 @@ export const en = {
     },
     nani: {
       bubble: "Namaste! I'm Nani. How can I help?",
-      hover: "How may I help you?",
+      hover: "Namaste, I am Nani. How can I help you?",
       sitesPrompt: "What do you want to know about",
       title: "Nani",
       close: "Close chat with Nani",

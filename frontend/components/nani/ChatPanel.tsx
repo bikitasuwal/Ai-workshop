@@ -3,18 +3,50 @@
 /**
  * The chat window. Visitors cannot type: they tap a topic, then a question, and
  * the prepared answer from lib/nani/faq.json appears in a chat-style transcript.
- * Ported from ward-16-heritage/src/components/ChatPanel.tsx; the embedded map and
- * cover-photo answers are left out because this site has neither for chat.
+ * Ported from ward-16-heritage/src/components/ChatPanel.tsx. Answers that link to
+ * a site on the 3D map show a live mini MapLibre preview above that link.
  * The chat's links do not prefetch.
  */
 import Link from "next/link";
+import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 import NaniAvatar from "@/components/nani/NaniAvatar";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import type { ChatData, ChatEntry } from "@/lib/nani/chat-data";
+import type { ChatData, ChatEntry, ChatMapPoint, ChatPhoto } from "@/lib/nani/chat-data";
 import { NANI_GUIDE_SITES } from "@/lib/nani/chat-data";
 import type { Locale } from "@/i18n/config";
+import { GPS_DESTINATIONS, type GpsDestination } from "@/lib/map/destinations";
+
+// The live mini map pulls in MapLibre (WebGL, browser-only), so it is a separate
+// chunk that loads only when an answer actually shows a "View on 3D Map" link.
+const NaniMapPreview = dynamic(() => import("@/components/nani/NaniMapPreview"), {
+  ssr: false,
+  loading: () => <div className="mt-2 h-40 w-[260px] max-w-full animate-pulse rounded-lg bg-sand" />,
+});
+
+/** The 3D map destination behind an answer's "View on 3D Map" link, if it has one. */
+function mapDestinationFor(entry: ChatEntry | undefined): GpsDestination | null {
+  const href = entry?.links.find((link) => link.href.startsWith("/map/?dest="))?.href;
+  if (!href) return null;
+  const id = new URLSearchParams(href.slice(href.indexOf("?"))).get("dest");
+  return GPS_DESTINATIONS.find((dest) => dest.id === id) ?? null;
+}
+
+/** The point to show in the answer's live mini map: an explicit point, or a site destination. */
+function mapPointFor(entry: ChatEntry | undefined): ChatMapPoint | null {
+  if (entry?.mapPoint) return entry.mapPoint;
+  const dest = mapDestinationFor(entry);
+  return dest
+    ? { lat: dest.lat, lng: dest.lng, name: dest.name, nameNe: dest.nameNe, order: dest.routeOrder }
+    : null;
+}
+
+/** The cover photo to show above the "Read more" link. */
+function photoFor(entry: ChatEntry | undefined): ChatPhoto | null {
+  return entry?.photo ?? null;
+}
 
 export interface ChatPanelProps {
   data: ChatData;
@@ -201,6 +233,8 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
       <div aria-live="polite" className="min-h-0 flex-[7] space-y-3 overflow-y-auto px-4 py-3">
         {messages.map((message, index) => {
           const entry = entryFor(message);
+          const mapPoint = message.from === "bot" ? mapPointFor(entry) : null;
+          const photo = message.from === "bot" ? photoFor(entry) : null;
           return (
           <div key={index} className={message.from === "user" ? "flex justify-end" : "flex items-end justify-start gap-2"}>
             {/* Small static Nani beside her messages. alt="": the sr-only "Nani:" prefix below already names her. */}
@@ -229,6 +263,25 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                 </span>
               )}
               {message.from === "bot" && entry?.note && <span className="mt-1 block text-sm text-ink/80 italic">{entry.note}</span>}
+              {/* Live 3D preview above the "View on 3D Map" link. */}
+              {mapPoint && (
+                <NaniMapPreview
+                  point={mapPoint}
+                  label={labels.locationMap.replace("{name}", lang === "ne" ? mapPoint.nameNe : mapPoint.name)}
+                />
+              )}
+              {/* Photo preview above the "Read more" link. */}
+              {photo && (
+                <div className="mt-2 h-32 w-full max-w-[260px] overflow-hidden rounded-lg">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={260}
+                    height={128}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              )}
               {message.from === "bot" && entry?.links?.map((link) =>
                 link.external ? (
                   <a
