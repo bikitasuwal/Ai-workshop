@@ -171,6 +171,7 @@ export default function ContributionForm({ initialLocation = "22-dhara", initial
     ["22-dhara", tr("22 Dhara", "२२ धारा")],
     ["pyatho-ajima", tr("Pyatho Ajima", "प्याठो अजिमा")],
     ["ward-16", tr("Ward 16 in general", "वडा १६ समग्र")],
+
   ];
 
   return (

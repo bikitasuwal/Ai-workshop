@@ -30,7 +30,7 @@ export interface CommunityStory {
     attributionPreference?: "real_name" | "anonymous" | "representative";
   };
   heritageLocation: {
-    id: "22-dhara" | "pyatho-ajima" | "ward-16";
+    id: "22-dhara" | "pyatho-ajima" | "ward-16" | "siddhi-ganesh" | "mhepi-ajima" | "nanak-mantha" | "koncha-dyo";
     name: { en: string; ne: string };
     slug: string;
   };
@@ -388,6 +388,131 @@ The elders watched us from the surrounding patis. If any child misbehaved, an el
       en: "None of this is kept up by a museum. The shrine, the spouts and the festivals carry on because people in the ward turn up, clean, cook, sing and pass it on to their children.",
       ne: "यी कुनै पनि संग्रहालयले जोगाएको होइन। मन्दिर, धारा र चाडपर्व चलिरहेका छन् किनकि वडाका मानिसहरू आउँछन्, सरसफाइ गर्छन्, पकाउँछन्, गाउँछन् र छोराछोरीलाई हस्तान्तरण गर्छन्।",
     },
+    status: "approved",
+  },
+
+  {
+    id: "siddhi-ganesh-chyamma-day",
+    slug: "siddhi-ganesh-chyamma-day",
+    title: {
+      en: "A Day to Ask for Forgiveness",
+      ne: "माफी माग्ने दिन",
+    },
+    contributor: {
+      name: "Ward 16 Resident",
+      nameNepali: "वाडा १६ बासिन्दा",
+      role: { en: "Community memory", ne: "सामुदायिक सम्झना" },
+      attributionPreference: "representative",
+    },
+    heritageLocation: {
+      id: "siddhi-ganesh",
+      name: { en: "Siddhi Ganesh Temple", ne: "सिद्धि गणेश मन्दिर" },
+      slug: "siddhi-ganesh",
+    },
+    category: "documentation",
+    publicationDate: "2026-10-11",
+    summary: {
+      en: "Every year, just before Fulpati, we remember Chyamma Puja — a time to seek forgiveness for the mistakes we may have made, knowingly or unknowingly, throughout the year.",
+      ne: "हरेक वर्ष फुलपातीभन्दा अलिकति पहिले च्यम्मा पूजा गरिन्छ — त्यो समय हो, जब हामी वर्षभरिका जानाजान वा अनजानका गल्तीहरूको लागि माफी माग्छौं।",
+    },
+    content: {
+      en: `Every year, just before Fulpati, we remember Chyamma Puja. Our elders taught us that this ritual is a time to seek forgiveness for the mistakes we may have made, knowingly or unknowingly, throughout the year. It is a beautiful reminder that Dashain is not only about celebration and gathering with family, but also about reflecting on our actions and beginning again with a peaceful heart.`,
+      ne: `हरेक वर्ष फुलपातीभन्दा अलिकति पहिले हामी च्यम्मा पूजा गर्छौं। हामीले वर्षभरिका जानाजान वा अनजानका गल्तीहरूको लागि माफी माग्छौं र शान्त मनले नयाँ सुरुवात गर्छौं।`,
+    },
+    tags: ["chyamma-puja", "dashain", "forgiveness", "festival", "siddhi-ganesh"],
+    status: "approved",
+  },
+  {
+    id: "mhepi-ajima-hidden-story",
+    slug: "mhepi-ajima-hidden-story",
+    title: {
+      en: "The Story Hidden Beneath Mhepi",
+      ne: "म्हेपीमुनिको लुकेको कथा",
+    },
+    contributor: {
+      name: "Ward 16 Resident",
+      nameNepali: "वाडा १६ बासिन्दा",
+      role: { en: "Community memory", ne: "सामुदायिक सम्झना" },
+      attributionPreference: "representative",
+    },
+    heritageLocation: {
+      id: "mhepi-ajima",
+      name: { en: "Mhepi Ajima", ne: "म्हेपी अजिमा" },
+      slug: "mhepi-ajima",
+    },
+    category: "documentation",
+    publicationDate: "2026-10-11",
+    summary: {
+      en: "People say the body of a holy man's son was buried here and a sacred seat built above it — in Nepal Bhasa, 'Mha' means body, and the seat became known as Mhasa Peeth, later shortened to Mhepi.",
+      ne: "People say the body of a holy man's son was buried here and a sacred seat built above it — in Nepal Bhasa, 'Mha' means body, and the seat became known as Mhasa Peeth, later shortened to Mhepi.",
+    },
+    content: {
+      en: `Growing up around Mhepi, I often heard the story behind the temple's name. People say that the body of a holy man's son was buried here, and a sacred seat was built above it. In Nepal Bhasa, 'Mha' means body, and the seat became known as Mhasa Peeth. Over time, the name changed to Mhepi. For generations, this story has connected our temple to the memories, beliefs, and identity of the neighbourhood.`,
+      ne: `Growing up around Mhepi, I often heard the story behind the temple's name. People say that the body of a holy man's son was buried here, and a sacred seat was built above it. In Nepal Bhasa, 'Mha' means body, and the seat became known as Mhasa Peeth. Over time, the name changed to Mhepi. For generations, this story has connected our temple to the memories, beliefs, and identity of the neighbourhood.`,
+    },
+    tags: ["mhepi-ajima", "nepal-bhasa", "etymology", "temple-name", "oral-history"],
+    status: "approved",
+  },
+  {
+    id: "nanak-matha-generations",
+    slug: "nanak-matha-generations",
+    title: {
+      en: "Where Faith Has Stood for Generations",
+      ne: "Where Faith Has Stood for Generations",
+    },
+    contributor: {
+      name: "Ward 16 Resident",
+      nameNepali: "वाडा १६ बासिन्दा",
+      role: { en: "Community memory", ne: "सामुदायिक सम्झना" },
+      attributionPreference: "representative",
+    },
+    heritageLocation: {
+      id: "nanak-mantha",
+      name: { en: "Nanak Math", ne: "नानक मठ" },
+      slug: "nanak-mantha",
+    },
+    category: "documentation",
+    publicationDate: "2026-10-11",
+    summary: {
+      en: "Our elders speak of Mahayogi Shri Brahmaharidasji Maharaj, born on Baishakh Purnima in 1432 B.S., whose living Bhu-Samadhi on Baishakh Akshaya Tritiya in 1664 B.S. is remembered here alongside two disciples.",
+      ne: "Our elders speak of Mahayogi Shri Brahmaharidasji Maharaj, born on Baishakh Purnima in 1432 B.S., whose living Bhu-Samadhi on Baishakh Akshaya Tritiya in 1664 B.S. is remembered here alongside two disciples.",
+    },
+    content: {
+      en: `Our elders have always spoken of Mahayogi Shri Brahmaharidasji Maharaj with deep respect. According to the tradition preserved here, he was born on Baishakh Purnima in 1432 B.S. and spent many years in spiritual practice at this matha. The story tells of his living Bhu-Samadhi on Baishakh Akshaya Tritiya in 1664 B.S., alongside two disciples. Even today, Nanak Matha reminds us that faith, devotion, and spiritual traditions can live across generations.`,
+      ne: `Our elders have always spoken of Mahayogi Shri Brahmaharidasji Maharaj with deep respect. According to the tradition preserved here, he was born on Baishakh Purnima in 1432 B.S. and spent many years in spiritual practice at this matha. The story tells of his living Bhu-Samadhi on Baishakh Akshaya Tritiya in 1664 B.S., alongside two disciples. Even today, Nanak Matha reminds us that faith, devotion, and spiritual traditions can live across generations.`,
+    },
+    tags: ["nanak-math", "mahant", "samadhi", "spiritual-tradition", "udasi"],
+    status: "approved",
+  },
+  {
+    id: "koncha-dyo-sacred-shape",
+    slug: "koncha-dyo-sacred-shape",
+    title: {
+      en: "A Sacred Shape from Our Everyday Life",
+      ne: "हाम्रो दैनिक जीवनबाट एउटा पवित्र आकार",
+    },
+    contributor: {
+      name: "Ward 16 Resident",
+      nameNepali: "वाडा १६ बासिन्दा",
+      role: { en: "Community memory", ne: "सामुदायिक सम्झना" },
+      attributionPreference: "representative",
+    },
+    heritageLocation: {
+      id: "koncha-dyo",
+      name: { en: "Koncha Dyo", ne: "कोंचा द्यो" },
+      slug: "koncha-dyo",
+    },
+    category: "documentation",
+    publicationDate: "2026-10-11",
+    summary: {
+      en: "Koncha Dyo's shape resembles the traditional Gagro, the vessel our grandparents used in everyday household life — a reminder that heritage sometimes lives in the simplest things we grew up seeing.",
+      ne: "Koncha Dyo's shape resembles the traditional Gagro, the vessel our grandparents used in everyday household life — a reminder that heritage sometimes lives in the simplest things we grew up seeing.",
+    },
+    content: {
+      en: `When we look at Koncha Dyo, its shape reminds us of the traditional Gagro, the vessel our grandparents used in everyday household life. It is fascinating how something so familiar became part of a sacred place. To me, Koncha Dyo represents the connection between our daily lives and our spiritual traditions. It reminds us that our heritage is not always found in grand monuments; sometimes, it lives in the simplest things we grew up seeing.`,
+      ne: `When we look at Koncha Dyo, its shape reminds us of the traditional Gagro, the vessel our grandparents used in everyday household life. It is fascinating how something so familiar became part of a sacred place. To me, Koncha Dyo represents the connection between our daily lives and our spiritual traditions. It reminds us that our heritage is not always found in grand monuments; sometimes, it lives in the simplest things we grew up seeing.`,
+    },
+    tags: ["koncha-dyo", "gagro", "folk-tradition", "heritage", "everyday-life"],
     status: "approved",
   },
 ];

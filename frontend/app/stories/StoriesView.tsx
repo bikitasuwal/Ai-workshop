@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { CommunityStory, INITIAL_APPROVED_STORIES } from "@/lib/communityStories";
@@ -19,6 +20,11 @@ export default function StoriesView() {
   const [selectedStory, setSelectedStory] = useState<CommunityStory | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedLocation, setSelectedLocation] = useState("all");
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const site = searchParams.get("site");
+    if (site) setSelectedLocation(site);
+  }, [searchParams]);
 
   useEffect(() => {
     let live = true;

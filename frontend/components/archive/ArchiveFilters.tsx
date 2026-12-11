@@ -25,7 +25,11 @@ export default function ArchiveFilters({
   const isFiltered = searchQuery.trim() !== "" || selectedLocation !== "all";
   const places = [
     { id: "all", en: "All", ne: "सबै" },
-    { id: "22-dhara", en: "22 Dhara", ne: "२२ धारा" },
+    { id: "22-dhara", en: "22 Dhara (Balaju Baisdhara)", ne: "२२ धारा (बालाजु बाइसधारा)" },
+    { id: "siddhi-ganesh", en: "Siddhi Ganesh", ne: "सिद्धि गणेश" },
+    { id: "mhepi-ajima", en: "Mhepi Ajima", ne: "म्हेपी अजिमा" },
+    { id: "nanak-mantha", en: "Nanak Matha", ne: "नानक मठ" },
+    { id: "koncha-dyo", en: "Koncha Dyo", ne: "कोंचा द्यो" },
     { id: "pyatho-ajima", en: "Pyatho Ajima", ne: "प्याठो अजिमा" },
     { id: "ward-16", en: "Ward 16", ne: "वडा १६" },
   ];

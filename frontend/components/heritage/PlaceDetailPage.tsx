@@ -60,6 +60,12 @@ export default function PlaceDetailPage({
             <p className="mt-4 max-w-3xl text-base leading-7 text-cream/75 sm:text-lg">
               {site.subtitle[language]}
             </p>
+            <Link
+              href={`/stories?site=${site.slug}`}
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-sm font-semibold text-cream transition-colors hover:border-marigold hover:text-marigold"
+            >
+              {isNepali ? "सम्पदा कथाहरू पढ्नुहोस् →" : "Read the heritage stories →"}
+            </Link>
           </div>
         </div>
       </header>
