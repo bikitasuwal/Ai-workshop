@@ -1,14 +1,14 @@
 "use client";
 
 /**
- * components/discover/HeroHeritageCards.tsx: Netflix-inspired Ward 16 heritage showcase matching the lofi layout:
- *   - Featured full-width 22 Dhara banner card with a bottom-right circular video play button
- *   - 5 heritage cards below (Sitala Mai / Pyatho Ajima, Mhepi, Siddhi Ganesh, Nanak Mantha, Koncha Dyo)
- *     with hover pop/scale animation, rank numerals, and bottom-right circular video play buttons
+ * components/discover/HeroHeritageCards.tsx: Ward 16 heritage showcase on the landing section:
+ *   - Featured full-width Pyatho Ajima (Shitala Mai) banner card with a bottom-right circular video play button
+ *   - 5 heritage cards below (22 Dhara, Mhepi Ajima, Siddhi Ganesh, Nanak Mantha, Koncha Dyo)
+ *     with hover pop/scale animation and bottom-right circular video play buttons
  *   - Native <dialog> modal video player supporting Ward 16 overview + all 6 heritage videos.
  */
 
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -56,48 +56,48 @@ export const WARD_VIDEO: HeroVideoItem = {
 };
 
 const FEATURED_SITE: HeroHeritageSite = {
-  id: "dhara",
-  href: "/dhara",
-  image: "/images/22-dhara/hero.jpg",
-  label: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
+  id: "ajima",
+  href: "/ajima",
+  image: "/images/pyatho-ajima/hero.jpg",
+  label: { en: "Shitala Mai (Pyatho Ajima)", ne: "शीतलामाई (प्याठो अजिमा)" },
   blurb: {
-    en: "Twenty-two carved stone water spouts beside the Nagarjun forest — a living centre of bathing, blessing and annual festival.",
-    ne: "नागार्जुन वन छेउमा रहेका २२ वटा ढुङ्गेधारा — स्नान, आस्था र वार्षिक पर्वको जीवन्त स्थल।",
+    en: "Protective mother-goddess shrine inside the Baisdhara complex, home of the Dristi Lekhan eye-painting ritual.",
+    ne: "बाइसधारा परिसरभित्रकी संरक्षक मातृदेवीको मन्दिर, दृष्टि लेखन अनुष्ठानको पवित्र स्थल।",
   },
   video: {
-    src: "/videos/22dhara.mp4",
-    poster: "/images/22-dhara/hero.jpg",
+    src: "/videos/ajima.mp4",
+    poster: "/images/pyatho-ajima/hero.jpg",
     width: 848,
-    height: 478,
+    height: 476,
     fit: "cover",
-    title: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
+    title: { en: "Shitala Mai (Pyatho Ajima)", ne: "शीतलामाई (प्याठो अजिमा)" },
     caption: {
-      en: "The spouts in motion at Balaju Baisdhara.",
-      ne: "बालाजु बाइसधाराका चलायमान धाराहरू।",
+      en: "A short clip from the Pyatho Ajima (Shitala Mai) shrine.",
+      ne: "प्याठो अजिमा (शीतलामाई) मन्दिरको छोटो भिडियो।",
     },
   },
 };
 
 const GRID_SITES: HeroHeritageSite[] = [
   {
-    id: "ajima",
-    href: "/ajima",
-    image: "/images/pyatho-ajima/hero.jpg",
-    label: { en: "Sitala Mai · Pyatho Ajima", ne: "शीतलामाई · प्याठो अजिमा" },
+    id: "dhara",
+    href: "/dhara",
+    image: "/images/22-dhara/hero.jpg",
+    label: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
     blurb: {
-      en: "Protective mother-goddess shrine in Baisdhara",
-      ne: "बाइसधारास्थित संरक्षक मातृदेवीको मन्दिर",
+      en: "Twenty-two carved stone spouts beside Nagarjun forest",
+      ne: "नागार्जुन वन छेउका २२ वटा ढुङ्गेधारा",
     },
     video: {
-      src: "/videos/ajima.mp4",
-      poster: "/images/pyatho-ajima/hero.jpg",
+      src: "/videos/22dhara.mp4",
+      poster: "/images/22-dhara/hero.jpg",
       width: 848,
-      height: 476,
+      height: 478,
       fit: "cover",
-      title: { en: "Pyatho Ajima (Sitala Mai)", ne: "प्याठो अजिमा (शीतलामाई)" },
+      title: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
       caption: {
-        en: "A short clip from the Pyatho Ajima shrine.",
-        ne: "प्याठो अजिमा मन्दिरको छोटो भिडियो।",
+        en: "The spouts in motion at Balaju Baisdhara.",
+        ne: "बालाजु बाइसधाराका चलायमान धाराहरू।",
       },
     },
   },
@@ -189,37 +189,25 @@ const GRID_SITES: HeroHeritageSite[] = [
 
 const ALL_VIDEOS: HeroVideoItem[] = [WARD_VIDEO, FEATURED_SITE, ...GRID_SITES];
 
-export default function HeroHeritageCards({
-  selectedId,
-  onSelectId,
-}: {
-  selectedId: string | null;
-  onSelectId: (id: string | null) => void;
-}) {
+export default function HeroHeritageCards() {
   const { isNepali } = useLanguage();
   const lang = isNepali ? "ne" : "en";
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const activeItem = selectedId ? ALL_VIDEOS.find((item) => item.id === selectedId) ?? WARD_VIDEO : null;
 
   const openVideo = useCallback((id: string) => {
-    onSelectId(id);
-  }, [onSelectId]);
+    setSelectedId(id);
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
 
   const closeModal = useCallback(() => {
-    onSelectId(null);
-  }, [onSelectId]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selectedId) {
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [selectedId]);
+    dialogRef.current?.close();
+    setSelectedId(null);
+  }, []);
 
   // Fallback light-dismiss for browsers without native <dialog closedby="any"> support (e.g. Safari)
   useEffect(() => {
@@ -297,7 +285,7 @@ export default function HeroHeritageCards({
           className="absolute inset-0 flex flex-col justify-end p-5 pr-20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-7 sm:pr-24"
         >
           <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-marigold/40 bg-black/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
-            {isNepali ? "प्रमुख सम्पदा · ०१" : "Featured Heritage · 01"}
+            {isNepali ? "प्रमुख सम्पदा" : "Featured Heritage"}
           </span>
           <h3 className="font-display text-2xl leading-tight text-cream sm:text-4xl">
             {FEATURED_SITE.label[lang]}
@@ -342,14 +330,6 @@ export default function HeroHeritageCards({
               aria-hidden
             />
 
-            {/* Stylized Netflix-inspired rank numeral */}
-            <span
-              aria-hidden
-              className="font-display pointer-events-none absolute left-2.5 top-2 select-none text-5xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(250,243,227,0.55)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:scale-105 group-hover:[-webkit-text-stroke:1.5px_#e8a317] sm:text-6xl"
-            >
-              {i + 1}
-            </span>
-
             <Link
               href={site.href}
               className="absolute inset-0 flex flex-col justify-end p-3.5 pr-12 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-4 sm:pr-14"
@@ -379,7 +359,7 @@ export default function HeroHeritageCards({
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        onClose={() => onSelectId(null)}
+        onClose={() => setSelectedId(null)}
         {...({ closedby: "any" } as Record<string, string>)}
         className="m-auto w-[min(94vw,54rem)] max-h-[92svh] overflow-y-auto rounded-3xl border border-marigold/25 bg-wood p-4 text-cream shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:p-6"
       >
@@ -418,7 +398,7 @@ export default function HeroHeritageCards({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onSelectId(item.id)}
+                onClick={() => setSelectedId(item.id)}
                 className={`min-h-[38px] rounded-full border px-3.5 text-xs font-semibold transition ${
                   active
                     ? "border-marigold bg-marigold text-wood"
