@@ -453,6 +453,9 @@ export const ne: Dictionary = {
       openOsm: "ओपनस्ट्रिटम्यापमा खोल्नुहोस् (बाटो)",
       approximateNote: "नक्सामा देखाइएको स्थान अनुमानित हो।",
       newTab: "(नयाँ ट्याबमा खुल्छ)",
+      viewPhoto: "तस्बिर हेर्नुहोस्: {name}",
+      photoViewer: "तस्बिर हेर्ने",
+      closePhoto: "तस्बिर बन्द गर्नुहोस्",
     },
     placeCard: {
       discover: "खोज्नुहोस्",

@@ -13,6 +13,26 @@
       "a_ne": "प्याठो अजिमा काठमाडौं महानगरपालिका वडा नं. १६ मा रहेको ऐतिहासिक मातृदेवीको पीठ हो।",
       "link": null
     },
+       {
+      "id": "pyatho-identity",
+      "site": "pyatho-ajima",
+      "topic": "about",
+      "priority": 2,
+      "directions": false,
+      "photos": [
+        {
+          "src": "/images/nani/photos/pyatho-ajima/pic.jpg",
+          "width": 955,
+          "height": 613,
+          "alt": { "en": "Pyatho Ajima shrine", "ne": "प्याठो अजिमा मन्दिर" }
+        }
+      ],
+      "q_en": "What is Pyatho Ajima?",
+      "q_ne": "प्याठो अजिमा भनेकाे के हाे?",
+      "a_en": "In the Newar language, Ajima means grandmother. In valley tradition, Ajimas are maternal protectors linked with the Eight Matrikas. People traditionally believe they protect communities from illness.",
+      "a_ne": "नेपाल भाषामा ‘अजिमा’ को अर्थ हजुरआमा हो। उपत्यकाको परम्परामा अजिमाहरूलाई अष्टमातृकासँग जोडिएका मातृ संरक्षक मानिन्छ। उनीहरूले समुदायलाई रोगबाट जोगाउँछन् भन्ने परम्परागत विश्वास छ।",
+      "link": null
+    },
     {
       "id": "pyatho-aliases",
       "site": "pyatho-ajima",
@@ -23,30 +43,6 @@
       "q_ne": "प्याठो अजिमाका अरू नाम के हुन्?",
       "a_en": "The knowledge base also names Pyah Thwam Ajima and Shitala Mai. In Nepali, it lists प्याठो अजिमा and प्याः थ्वँ अजिमा.",
       "a_ne": "ज्ञान दस्तावेजमा प्याठो अजिमाका अरू नाम प्याः थ्वँ अजिमा र शीतला माई उल्लेख छन्।",
-      "link": null
-    },
-    {
-      "id": "pyatho-identity",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 2,
-      "directions": false,
-      "q_en": "Who is Ajima, and what does the name mean?",
-      "q_ne": "अजिमा को हुन् र यसको अर्थ के हो?",
-      "a_en": "In the Newar language, Ajima means grandmother. In valley tradition, Ajimas are maternal protectors linked with the Eight Matrikas. People traditionally believe they protect communities from illness.",
-      "a_ne": "नेपाल भाषामा ‘अजिमा’ को अर्थ हजुरआमा हो। उपत्यकाको परम्परामा अजिमाहरूलाई अष्टमातृकासँग जोडिएका मातृ संरक्षक मानिन्छ। उनीहरूले समुदायलाई रोगबाट जोगाउँछन् भन्ने परम्परागत विश्वास छ।",
-      "link": null
-    },
-    {
-      "id": "pyatho-pith",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 3,
-      "directions": false,
-      "q_en": "What is worshipped in the shrine?",
-      "q_ne": "मन्दिरमा केको पूजा गरिन्छ?",
-      "a_en": "The sanctum holds a natural river stone called a Pith stone rather than a human-shaped idol. The knowledge base describes it as a symbol of natural and maternal divine power.",
-      "a_ne": "गर्भगृहमा मानव आकारको मूर्तिको सट्टा पीठ भनिने प्राकृतिक नदीको शिला छ। ज्ञान दस्तावेजले यसलाई प्रकृति र मातृशक्तिको प्रतीकका रूपमा वर्णन गरेको छ।",
       "link": null
     },
     {
@@ -74,42 +70,6 @@
       "link": null
     },
     {
-      "id": "pyatho-materials",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 6,
-      "directions": false,
-      "q_en": "What materials were used in the temple?",
-      "q_ne": "मन्दिर बनाउन कुन सामग्री प्रयोग गरिएको छ?",
-      "a_en": "The outer walls use Dachi Appa terracotta bricks joined with thin mud mortar. The overhanging roof has clay tiles and is supported by carved Sal wood struts.",
-      "a_ne": "बाहिरी गारो दाची अप्पा इँटाको छ र इँटाबीच मसिनो माटोको जोडाइ छ। बाहिर निस्किएको छानामा झिँगटी छन् र त्यसलाई कुँदिएका सालका टुँडालले थामेका छन्।",
-      "link": null
-    },
-    {
-      "id": "pyatho-carvings",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 7,
-      "directions": false,
-      "q_en": "What do the wooden struts show?",
-      "q_ne": "काठका टुँडालमा के कुँदिएको छ?",
-      "a_en": "The carved struts depict multi-armed Matrika goddesses with their mounts, or supporting Yaksha or Vyala figures.",
-      "a_ne": "कुँदिएका टुँडालमा आफ्ना वाहनमाथि रहेका बहुभुजाधारी मातृका देवी वा सहारा दिने यक्ष अथवा व्यालका आकृति छन्।",
-      "link": null
-    },
-    {
-      "id": "pyatho-entrance",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 8,
-      "directions": false,
-      "q_en": "What is above and beside the entrance?",
-      "q_ne": "मन्दिरको प्रवेशद्वारमा के छन्?",
-      "a_en": "A brass Torana with protective figures is above the doorway, and stone guardian lions stand on either side.",
-      "a_ne": "ढोकामाथि रक्षक आकृति भएको पित्तलको तोरण छ र दुवैतिर ढुङ्गाका रक्षक सिंह छन्।",
-      "link": null
-    },
-    {
       "id": "pyatho-dristi",
       "site": "pyatho-ajima",
       "topic": "about",
@@ -122,18 +82,6 @@
       "link": null
     },
     {
-      "id": "pyatho-chitrakar",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 10,
-      "directions": false,
-      "q_en": "Who performs Dristi Lekhan?",
-      "q_ne": "दृष्टि लेखन कसले गर्छन्?",
-      "a_en": "The knowledge base says initiated members of the hereditary Pũ (Chitrakar) artisan lineage perform the ceremony using mineral pigments.",
-      "a_ne": "ज्ञान दस्तावेजअनुसार वंशानुगत पुँ (चित्रकार) कालिगड परम्पराका दीक्षित सदस्यहरूले खनिज रङ प्रयोग गरेर यो विधि गर्छन्।",
-      "link": null
-    },
-    {
       "id": "pyatho-ritual-privacy",
       "site": "pyatho-ajima",
       "topic": "visit",
@@ -143,18 +91,6 @@
       "q_ne": "दृष्टि लेखनको फोटो खिच्न मिल्छ?",
       "a_en": "No. The Guthi rules prohibit photographing or recording the unfinished deity and the eye-painting process. The sanctum is screened during the ritual.",
       "a_ne": "मिल्दैन। गुठीको नियमअनुसार अधुरो देवीको स्वरूप वा आँखा कोर्ने विधिको फोटो तथा भिडियो खिच्न निषेध छ। अनुष्ठानका बेला गर्भगृह छोपिन्छ।",
-      "link": null
-    },
-    {
-      "id": "pyatho-dafa",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 11,
-      "directions": false,
-      "q_en": "What is Dafa Bhajan at Pyatho Ajima?",
-      "q_ne": "प्याठो अजिमामा दाफा भजन के हो?",
-      "a_en": "At dusk, local elders and Dafa Khala musicians gather at the adjoining Phalecha or Pati and sing devotional ragas and hymns in Nepal Bhasa.",
-      "a_ne": "साँझपख स्थानीय अग्रज र दाफा खलःका गायकहरू मन्दिरसँगैको फलेचा वा पाटीमा भेला भएर नेपाल भाषामा भजन र स्तोत्र गाउँछन्।",
       "link": null
     },
     {
@@ -203,30 +139,6 @@
       "q_ne": "ज्ञान दस्तावेजमा कुन पूजा सामग्री उल्लेख छन्?",
       "a_en": "The listed offerings include Thwam, Aila, abir, sindoor, marigolds, and Samay Baji. The document describes Samay Baji as beaten rice, roasted black soybeans, ginger, and choila.",
       "a_ne": "उल्लेख गरिएका पूजा सामग्रीमा थ्वँ, अय्लाः, अबिर, सिन्दूर, सयपत्री फूल र समय् बजि पर्छन्। दस्तावेजअनुसार समय् बजिमा चिउरा, भटमास, अदुवा र छोइला हुन्छ।",
-      "link": null
-    },
-    {
-      "id": "pyatho-offering-substitute",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 16,
-      "directions": false,
-      "q_en": "What is offered instead of meat?",
-      "q_ne": "मासुको सट्टा के चढाइन्छ?",
-      "a_en": "The knowledge base says squash (kubhindo) or eggplant may be offered symbolically by those who do not make meat offerings.",
-      "a_ne": "ज्ञान दस्तावेजअनुसार मासु नचढाउनेहरूले प्रतीकका रूपमा कुभिन्डो वा भन्टा चढाउन सक्छन्।",
-      "link": null
-    },
-    {
-      "id": "pyatho-fallback",
-      "site": "pyatho-ajima",
-      "topic": "about",
-      "priority": 17,
-      "directions": false,
-      "q_en": "What if my question is not covered by the verified information?",
-      "q_ne": "प्रमाणित जानकारीमा मेरो प्रश्नको उत्तर नभए के हुन्छ?",
-      "a_en": "I do not have verified archival records regarding that matter. For unverified questions, please consult with the local Guthi elders, the festival committee, or the Ward 16 Heritage Office.",
-      "a_ne": "यस विषयमा हाम्रो डिजिटल अभिलेखमा प्रमाणित विवरण उपलब्ध छैन। थप जानकारीका लागि स्थानीय गुठी, मेला व्यवस्थापन समिति वा वडा १६ कार्यालयमा सम्पर्क गर्न सक्नुहुन्छ।",
       "link": null
     }
   ]

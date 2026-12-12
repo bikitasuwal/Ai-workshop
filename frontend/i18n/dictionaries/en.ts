@@ -370,6 +370,9 @@ export const en = {
       openOsm: "Open in OpenStreetMap (directions)",
       approximateNote: "The location on the map is approximate.",
       newTab: "(opens in a new tab)",
+      viewPhoto: "View photo: {name}",
+      photoViewer: "Photo viewer",
+      closePhoto: "Close photo",
     },
     placeCard: {
       discover: "Discover",
