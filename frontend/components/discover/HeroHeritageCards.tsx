@@ -2,17 +2,15 @@
 
 /**
  * components/discover/HeroHeritageCards.tsx: Netflix-inspired Ward 16 heritage showcase matching the lofi layout:
- *   - Featured full-width 22 Dhara banner card with a bottom-right circular video play button
- *   - 5 heritage cards below (Sitala Mai / Pyatho Ajima, Mhepi, Siddhi Ganesh, Nanak Mantha, Koncha Dyo)
- *     with hover pop/scale animation, rank numerals, and bottom-right circular video play buttons
+ *   - Six equal-sized heritage location cards with hover pop/scale animation and bottom-right video play buttons
  *   - Native <dialog> modal video player supporting Ward 16 overview + all 6 heritage videos.
  */
 
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type TransitionEvent as ReactTransitionEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import VideoPlayer from "@/components/heritage/museum/VideoPlayer";
 import { MUSEUM_TEXT } from "@/lib/museum";
@@ -102,6 +100,27 @@ const GRID_SITES: HeroHeritageSite[] = [
     },
   },
   {
+    id: "nanak-mantha",
+    href: "/nanak-mantha",
+    image: "/images/nanak-math/album-cover.jpg.jpg",
+    label: { en: "Nanak Mantha", ne: "नानक मन्था" },
+    blurb: {
+      en: "Living Bhu-Samadhi beside the Bishnumati",
+      ne: "विष्णुमती किनारको प्राचीन उदासीन मठ",
+    },
+    video: {
+      src: "/videos/nanak-mantha.mp4",
+      width: 848,
+      height: 478,
+      fit: "cover",
+      title: { en: "Nanak Mantha", ne: "नानक मन्था" },
+      caption: {
+        en: "A short video from Prachin Udashin Nanak Matha.",
+        ne: "प्राचीन उदासीन नानक मठको छोटो भिडियो।",
+      },
+    },
+  },
+  {
     id: "mhepi-ajima",
     href: "/mhepi-ajima",
     image: "/images/mhepi-ajima/album-cover.jpg.jpg",
@@ -144,27 +163,6 @@ const GRID_SITES: HeroHeritageSite[] = [
     },
   },
   {
-    id: "nanak-mantha",
-    href: "/nanak-mantha",
-    image: "/images/nanak-math/album-cover.jpg.jpg",
-    label: { en: "Nanak Mantha", ne: "नानक मन्था" },
-    blurb: {
-      en: "Living Bhu-Samadhi beside the Bishnumati",
-      ne: "विष्णुमती किनारको प्राचीन उदासीन मठ",
-    },
-    video: {
-      src: "/videos/nanak-mantha.mp4",
-      width: 848,
-      height: 478,
-      fit: "cover",
-      title: { en: "Nanak Mantha", ne: "नानक मन्था" },
-      caption: {
-        en: "A short video from Prachin Udashin Nanak Matha.",
-        ne: "प्राचीन उदासीन नानक मठको छोटो भिडियो।",
-      },
-    },
-  },
-  {
     id: "koncha-dyo",
     href: "/koncha-dyo",
     image: "/images/koncha-dyo/Koncha%20Dyo1.jpeg",
@@ -187,7 +185,11 @@ const GRID_SITES: HeroHeritageSite[] = [
   },
 ];
 
-const ALL_VIDEOS: HeroVideoItem[] = [WARD_VIDEO, FEATURED_SITE, ...GRID_SITES];
+const HERITAGE_SITES = [FEATURED_SITE, ...GRID_SITES];
+const ALL_VIDEOS: HeroVideoItem[] = [WARD_VIDEO, ...HERITAGE_SITES];
+const INITIAL_CAROUSEL_INDEX = 1;
+const AUTO_ADVANCE_MS = 8000;
+const SLIDE_DURATION_MS = 1300;
 
 export default function HeroHeritageCards({
   selectedId,
@@ -199,17 +201,90 @@ export default function HeroHeritageCards({
   const { isNepali } = useLanguage();
   const lang = isNepali ? "ne" : "en";
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
+  const [carouselIndex, setCarouselIndex] = useState(INITIAL_CAROUSEL_INDEX);
+  const [cardStep, setCardStep] = useState(0);
+  const [cardWidth, setCardWidth] = useState(0);
+  const [transitionEnabled, setTransitionEnabled] = useState(false);
 
   const activeItem = selectedId ? ALL_VIDEOS.find((item) => item.id === selectedId) ?? WARD_VIDEO : null;
 
   const openVideo = useCallback((id: string) => {
     onSelectId(id);
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
   }, [onSelectId]);
 
   const closeModal = useCallback(() => {
     onSelectId(null);
+    const dialog = dialogRef.current;
+    if (dialog?.open) dialog.close();
   }, [onSelectId]);
+
+  const measureCardStep = useCallback(() => {
+    const track = trackRef.current;
+    const viewport = viewportRef.current;
+    if (!track || !viewport) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const viewportWidth = viewport.getBoundingClientRect().width;
+    const visibleCards = window.innerWidth < 640 ? 2 : 3;
+    const width = Math.max(0, (viewportWidth - gap * (visibleCards - 1)) / visibleCards);
+    setCardWidth(width);
+    setCardStep(width + gap);
+  }, []);
+
+  useEffect(() => {
+    measureCardStep();
+    const viewport = viewportRef.current;
+    if (!viewport || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(measureCardStep);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [measureCardStep]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCarouselIndex((index) => index + 1);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (transitionEnabled) return;
+    const frame = window.requestAnimationFrame(() => setTransitionEnabled(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [transitionEnabled]);
+
+  const moveCarousel = (direction: -1 | 1) => {
+    setCarouselIndex((index) => index + direction);
+  };
+
+  const handleCarouselTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+
+    if (carouselIndex === HERITAGE_SITES.length + 1) {
+      setTransitionEnabled(false);
+      setCarouselIndex(INITIAL_CAROUSEL_INDEX);
+    } else if (carouselIndex === 0) {
+      setTransitionEnabled(false);
+      setCarouselIndex(HERITAGE_SITES.length);
+    }
+  };
+
+  const pointerStartX = useRef<number | null>(null);
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const startX = pointerStartX.current;
+    pointerStartX.current = null;
+    if (startX === null) return;
+    const delta = event.clientX - startX;
+    if (delta <= -50) moveCarousel(1);
+    else if (delta >= 50) moveCarousel(-1);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -258,77 +333,67 @@ export default function HeroHeritageCards({
           {isNepali ? "वडा १६ का प्रमुख सम्पदाहरू" : "Explore Ward 16 Heritage"}
         </h2>
 
-        <Link
-          href="/places"
-          className="relative shrink-0 text-[13px] font-semibold text-cream/80 transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] hover:text-marigold"
-        >
-          {isNepali ? "सबै स्थलहरू" : "All 6 places"} →
-        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => moveCarousel(-1)}
+            aria-label={isNepali ? "अघिल्लो सम्पदा स्थल" : "Previous heritage sites"}
+            className="grid h-9 w-9 place-items-center rounded-full border border-cream/25 bg-black/30 text-cream transition hover:border-marigold hover:text-marigold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => moveCarousel(1)}
+            aria-label={isNepali ? "अर्को सम्पदा स्थल" : "Next heritage sites"}
+            className="grid h-9 w-9 place-items-center rounded-full border border-cream/25 bg-black/30 text-cream transition hover:border-marigold hover:text-marigold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden />
+          </button>
+          <Link
+            href="/places"
+            className="relative shrink-0 text-[13px] font-semibold text-cream/80 transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] hover:text-marigold"
+          >
+            {isNepali ? "सबै स्थलहरू" : "All 6 places"} →
+          </Link>
+        </div>
       </div>
 
-      {/* Top wide featured banner card: 22 Dhara */}
-      <motion.article
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        whileHover={{ scale: 1.015, y: -4 }}
-        whileTap={{ scale: 0.99 }}
-        className="group relative min-h-[220px] overflow-hidden rounded-2xl border border-cream/15 bg-[#190f0a] shadow-2xl transition-colors duration-300 hover:border-marigold/65 hover:shadow-[0_24px_50px_-16px_rgba(232,163,23,0.4)] sm:min-h-[260px] lg:min-h-[290px]"
+      {/* A single non-wrapping track; clones make the circular endpoints seamless. */}
+      <div
+        ref={viewportRef}
+        role="region"
+        aria-roledescription={isNepali ? "क्यारोसेल" : "carousel"}
+        aria-label={isNepali ? "वडा १६ का सम्पदा स्थलहरू" : "Explore Ward 16 Heritage locations"}
+        className="touch-pan-y overflow-hidden"
+        onPointerDown={(event) => { pointerStartX.current = event.clientX; }}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => { pointerStartX.current = null; }}
       >
-        <Image
-          src={FEATURED_SITE.image}
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-        />
-        <span
-          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"
-          aria-hidden
-        />
-        <span
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
-          aria-hidden
-        />
-
-        <Link
-          href={FEATURED_SITE.href}
-          className="absolute inset-0 flex flex-col justify-end p-5 pr-20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-7 sm:pr-24"
+        <div
+          ref={trackRef}
+          onTransitionEnd={handleCarouselTransitionEnd}
+          className={`flex w-max gap-3.5 sm:gap-4 lg:gap-5 ${cardStep > 0 ? "opacity-100" : "opacity-0"}`}
+          style={{
+            transform: `translate3d(${-carouselIndex * cardStep}px, 0, 0)`,
+            transition: transitionEnabled ? `transform ${SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : "none",
+          }}
         >
-          <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-marigold/40 bg-black/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
-            {isNepali ? "प्रमुख सम्पदा · ०१" : "Featured Heritage · 01"}
-          </span>
-          <h3 className="font-display text-2xl leading-tight text-cream sm:text-4xl">
-            {FEATURED_SITE.label[lang]}
-          </h3>
-          <p className="mt-1.5 max-w-2xl line-clamp-2 text-sm text-cream/80 sm:text-base">
-            {FEATURED_SITE.blurb[lang]}
-          </p>
-        </Link>
-
-        {/* Bottom-right circle play button */}
-        <button
-          type="button"
-          onClick={() => openVideo(FEATURED_SITE.id)}
-          aria-label={`${isNepali ? "भिडियो चलाउनुहोस्" : "Play video"}: ${FEATURED_SITE.label[lang]}`}
-          className={`${playButtonCls} absolute bottom-5 right-5 z-10 h-12 w-12 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14`}
-        >
-          <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" aria-hidden />
-        </button>
-      </motion.article>
-
-      {/* Bottom 5 heritage cards matching the lofi wireframe + Netflix pop hover */}
-      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
-        {GRID_SITES.map((site, i) => (
+          {[HERITAGE_SITES[HERITAGE_SITES.length - 1], ...HERITAGE_SITES, HERITAGE_SITES[0]].map((site, trackIndex) => {
+            const isClone = trackIndex === 0 || trackIndex === HERITAGE_SITES.length + 1;
+            const key = isClone ? `${site.id}-clone-${trackIndex}` : site.id;
+            return (
           <motion.article
-            key={site.id}
+            key={key}
+            aria-hidden={isClone ? true : undefined}
+            inert={isClone ? true : undefined}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.08 + Math.min(trackIndex, HERITAGE_SITES.length) * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ scale: 1.05, y: -8 }}
             whileTap={{ scale: 0.97 }}
-            className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-cream/15 bg-[#190f0a] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)]"
+            className="group relative aspect-[4/5] shrink-0 overflow-hidden rounded-2xl border border-cream/15 bg-[#190f0a] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)]"
+            style={{ width: cardWidth }}
           >
             <Image
               src={site.image}
@@ -341,14 +406,6 @@ export default function HeroHeritageCards({
               className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/10"
               aria-hidden
             />
-
-            {/* Stylized Netflix-inspired rank numeral */}
-            <span
-              aria-hidden
-              className="font-display pointer-events-none absolute left-2.5 top-2 select-none text-5xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(250,243,227,0.55)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:scale-105 group-hover:[-webkit-text-stroke:1.5px_#e8a317] sm:text-6xl"
-            >
-              {i + 1}
-            </span>
 
             <Link
               href={site.href}
@@ -372,7 +429,9 @@ export default function HeroHeritageCards({
               <Play className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4" aria-hidden />
             </button>
           </motion.article>
-        ))}
+            );
+          })}
+        </div>
       </div>
 
       {/* Native modal dialog for playing heritage videos */}

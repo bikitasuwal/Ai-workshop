@@ -60,17 +60,13 @@ export default function HomeHero() {
           className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-marigold sm:text-xs">
-            {t("home.hero.eyebrow", "Balaju, Kathmandu · Ward 16")}
+            KATHMANDU WARD NO. 16
           </p>
           <h2 className="font-display mt-4 text-3xl leading-[1.15] text-cream sm:text-5xl lg:text-[3.4rem]">
-            {t("home.hero.titleLead", "Where")}{" "}
-            <span className="gold-shine">{t("home.hero.titleHighlight", "water")}</span>
-            {t("home.hero.titleTail", ", worship and memory meet")}
+            Heritage <span className="gold-shine">Sites</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base">
-            {isNepali
-              ? "बालाजु, सोह्रखुट्टे, म्हेपी र नयाँबजारका ६ प्रमुख सम्पदा स्थल, तिनका कथा र भिडियो।"
-              : "Six living heritage sites across Balaju, Sorakhutte, Mhepi and Naya Bazar — stories, photographs and films."}
+            Every corner holds a story. Every tradition keeps a legacy alive. Explore the living heritage of Kathmandu Ward no 16.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
