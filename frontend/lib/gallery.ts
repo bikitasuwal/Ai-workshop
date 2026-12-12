@@ -625,26 +625,23 @@ const konchaDyoMedia: MediaItem[] = [
     natural: true,
     placeholder: false,
   },
-  {
-    id: "koncha-dyo-7",
-    album: "koncha-dyo",
-    type: "photo",
-    src: "/images/map/koncha-dyo-photo.jpg",
-    caption: { en: "Koncha Dyo photo 7", ne: "कोचा द्यःको तस्बिर ७" },
-    crop: centerCrop,
-    natural: true,
-    placeholder: false,
-  },
 ];
 
 /** Photos and clips shown in an album, newest first. Visitor photos are loaded live from API. */
 export const media: MediaItem[] = [
   ...dharaMedia,
   ...ajimaMedia,
+  { id: "ajima-video", album: "ajima", type: "video", src: "/videos/ajima.mp4", poster: albums.find((a) => a.id === "ajima")?.cover, caption: { en: "Pyatho Ajima video", ne: "Pyatho Ajima" }, crop: centerCrop, natural: true, placeholder: false },
   ...nanakMathMedia,
+  { id: "nanak-math-video", album: "nanak-math", type: "video", src: "/videos/nanak-mantha.mp4", poster: albums.find((a) => a.id === "nanak-math")?.cover, caption: { en: "Nanak Math video", ne: "Nanak Math" }, crop: centerCrop, natural: true, placeholder: false },
   ...mhepiAjimaMedia,
+  { id: "mhepi-ajima-video", album: "mhepi-ajima", type: "video", src: "/videos/mhepi-ajima.mp4", poster: albums.find((a) => a.id === "mhepi-ajima")?.cover, caption: { en: "Mhepi Ajima video", ne: "Mhepi Ajima" }, crop: centerCrop, natural: true, placeholder: false },
   ...siddhiGaneshMedia,
+  ...siddhiGaneshMedia.slice(0, 0),
+  { id: "siddhi-ganesh-video", album: "siddhi-ganesh", type: "video", src: "/videos/siddhi-ganesh.mp4", poster: albums.find((a) => a.id === "siddhi-ganesh")?.cover, caption: { en: "Siddhi Ganesh video", ne: "Siddhi Ganesh" }, crop: centerCrop, natural: true, placeholder: false },
   ...konchaDyoMedia,
+  ...konchaDyoMedia.slice(0, 0),
+  { id: "koncha-dyo-video", album: "koncha-dyo", type: "video", src: "/videos/koncha-dyo.mp4", poster: albums.find((a) => a.id === "koncha-dyo")?.cover, caption: { en: "Koncha Dyo video", ne: "Koncha Dyo" }, crop: centerCrop, natural: true, placeholder: false },
 ];
 
 export const getAlbum = (id: string) => albums.find((a) => a.id === id);
