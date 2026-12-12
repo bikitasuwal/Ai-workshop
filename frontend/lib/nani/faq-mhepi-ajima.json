@@ -14,16 +14,23 @@
       "link": "/heritage/mhepi-ajima/#how-to-visit"
     },
     {
-      "id": "mhepi-reach",
+      "id": "mhepi-what",
       "site": "mhepi-ajima",
-      "topic": "visit",
-      "priority": 2,
-      "directions": true,
-      "q_en": "How do I get there?",
-      "q_ne": "त्यहाँ कसरी पुग्ने?",
-      "a_en": "The temple is in Naya Bazar, Ward No. 16. We don't have step-by-step directions yet; the links below show it on the map.",
-      "a_ne": "मन्दिर वडा नं. १६, नयाँ बजारमा छ। विस्तृत बाटो हामीसँग अहिलेसम्म छैन; तलका लिङ्कले नक्सामा देखाउँछन्।",
-      "link": "/heritage/mhepi-ajima/#how-to-visit"
+      "topic": "about",
+      "priority": 1,
+      "photos": [
+        {
+          "src": "/images/nani/photos/mhepi-ajima/pic.jpg",
+          "width": 454,
+          "height": 396,
+          "alt": { "en": "Mhepi Ajima temple", "ne": "म्हेपी अजिमा मन्दिर" }
+        }
+      ],
+      "q_en": "What is Mhepi Ajima?",
+      "q_ne": "म्हेपी अजिमा के हो?",
+      "a_en": "Mhepi Ajima is the temple of the goddess Yogambar Gyaneshwari Mhepi Ajima in Naya Bazar, Ward No. 16. It is looked after by the Mhepi Conservation and Management Committee.",
+      "a_ne": "म्हेपी अजिमा वडा नं. १६, नयाँ बजारमा रहेको योगाम्बर ज्ञानेश्वरी म्हेपी अजिमाको मन्दिर हो। यसको हेरचाह म्हेयपि संरक्षण तथा व्यवस्थापन समितिले गर्छ।",
+      "link": "/heritage/mhepi-ajima/#history"
     },
     {
       "id": "mhepi-hours",
@@ -32,8 +39,8 @@
       "priority": 3,
       "q_en": "When is it open?",
       "q_ne": "कति बजे खुल्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "The temple opens at 4:00 or 5:00 AM.",
+      "a_ne": "मन्दिर बिहान ४ वा ५ बजे तिर खुल्छ।",
       "link": "/contact/"
     },
     {
@@ -54,8 +61,8 @@
       "priority": 5,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "Yes, you can take photos, but not in some specific areas. Please follow the signs and instructions at the site.",
-      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा मिल्दैन । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
+      "a_en": "Yes, you can take photos, but may not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा नमिल्न सक्छ । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/contact/"
     },
     {
@@ -68,18 +75,6 @@
       "a_en": "The temple committee asks that no stalls be set up in front of the temple door. Sattals (rest houses) in the grounds can be booked in advance through the Mhepi Conservation and Management Committee.",
       "a_ne": "मन्दिरको ढोका अगाडि पसल नराख्न मन्दिर समितिको अनुरोध छ। परिसरका सतलहरू म्हेयपि संरक्षण तथा व्यवस्थापन समितिमार्फत अग्रिम बुक गर्न सकिन्छ।",
       "link": "/heritage/mhepi-ajima/#present-day"
-    },
-    {
-      "id": "mhepi-what",
-      "site": "mhepi-ajima",
-      "topic": "about",
-      "priority": 1,
-      "photo": true,
-      "q_en": "What is Mhepi Ajima?",
-      "q_ne": "म्हेपी अजिमा के हो?",
-      "a_en": "Mhepi Ajima is the temple of the goddess Yogambar Gyaneshwari Mhepi Ajima in Naya Bazar, Ward No. 16. It is looked after by the Mhepi Conservation and Management Committee.",
-      "a_ne": "म्हेपी अजिमा वडा नं. १६, नयाँ बजारमा रहेको योगाम्बर ज्ञानेश्वरी म्हेपी अजिमाको मन्दिर हो। यसको हेरचाह म्हेयपि संरक्षण तथा व्यवस्थापन समितिले गर्छ।",
-      "link": "/heritage/mhepi-ajima/#history"
     },
     {
       "id": "mhepi-age",
@@ -104,17 +99,6 @@
       "link": "/contact/"
     },
     {
-      "id": "mhepi-see",
-      "site": "mhepi-ajima",
-      "topic": "about",
-      "priority": 5,
-      "q_en": "What can I see there?",
-      "q_ne": "त्यहाँ के के हेर्न सकिन्छ?",
-      "a_en": "The temple, with the two-tiered brass roof and metal-sheet work recorded in its inscriptions; the bhajan house; the Shantikar Dhyanagar meditation hall; and the sattals (rest houses). A fuller description is not available yet.",
-      "a_ne": "अभिलेखमा उल्लेख भएको पित्तलको दुईतह छाना र धातुको पाताको काम भएको मन्दिर, भजन घर, शान्तिकर ध्यानागार र सतलहरू। विस्तृत विवरण अहिलेसम्म उपलब्ध छैन।",
-      "link": "/heritage/mhepi-ajima/#inscriptions"
-    },
-    {
       "id": "mhepi-inscriptions",
       "site": "mhepi-ajima",
       "topic": "about",
@@ -123,17 +107,6 @@
       "q_ne": "अभिलेखमा के लेखिएको छ?",
       "a_en": "They record donations between Nepal Sambat 1120 and 1134, including a two-tiered brass roof offered in NS 1120 (B.S. 2056) and metal-sheet work on the main temple.",
       "a_ne": "तिनमा नेपाल संवत् ११२० देखि ११३४ सम्मका दानको विवरण छ, जसमा ने.सं. ११२० (वि.सं. २०५६) मा चढाइएको पित्तलको दुईतह छाना र मूल मन्दिरमा छाइएको धातुको पाता पर्छन्।",
-      "link": "/heritage/mhepi-ajima/#inscriptions"
-    },
-    {
-      "id": "mhepi-bhajan-house",
-      "site": "mhepi-ajima",
-      "topic": "about",
-      "priority": 7,
-      "q_en": "When was the bhajan house built?",
-      "q_ne": "भजन घर कहिले बनेको हो?",
-      "a_en": "The bhajan house in the Mhepi temple complex was built in B.S. 2029 and rebuilt with devotees' support; the plaque marking the renovation is dated B.S. 2069 Jestha 6.",
-      "a_ne": "म्हेपी मन्दिर परिसरको भजन घर वि.सं. २०२९ मा बनेको थियो र श्रद्धालुहरूको सहयोगमा जीर्णोद्धार गरियो; जीर्णोद्धारको शिलालेख वि.सं. २०६९ जेठ ६ को हो।",
       "link": "/heritage/mhepi-ajima/#inscriptions"
     },
     {

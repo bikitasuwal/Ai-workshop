@@ -14,6 +14,26 @@
       "link": "/places"
     },
     {
+      "id": "koncha-what",
+      "site": "koncha-dyo",
+      "topic": "about",
+      "priority": 1,
+      "directions": false,
+      "photos": [
+        {
+          "src": "/images/nani/photos/koncha-dyo/pic.jpg",
+          "width": 510,
+          "height": 333,
+          "alt": { "en": "Koncha Dyo shrine", "ne": "कोन्चा द्यो मन्दिर" }
+        }
+      ],
+      "q_en": "What is Koncha Dyo?",
+      "q_ne": "कोचा द्यः के हो?",
+      "a_en": "Koncha Dyo is a religious and cultural heritage site in Ward 16, Balaju, closely associated with the traditional practices of the local Newar community. Its unusual vessel-like form and connection with traditional offerings make it distinctive.",
+      "a_ne": "कोचा द्यः वाडा नं. १६, बालाजुमा अवस्थित एउटा धार्मिक र सांस्कृतिक सम्पदा स्थल हो, जुन स्थानीय नेवार समुदायको परम्परागत चलनसँग नजिक सम्बन्धित छ।",
+      "link": "/places"
+    },
+    {
       "id": "koncha-open",
       "site": "koncha-dyo",
       "topic": "visit",
@@ -21,8 +41,8 @@
       "directions": false,
       "q_en": "When is it open?",
       "q_ne": "कति बजे खुल्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वाडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "The temple is open anytime for visitors and devotees.",
+      "a_ne": "मन्दिर भक्तजनहरूका लागि जुनसुकै बेला खुला रहन्छ ।",
       "link": "/places"
     },
     {
@@ -45,20 +65,8 @@
       "directions": false,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वाडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
-      "link": "/places"
-    },
-    {
-      "id": "koncha-what",
-      "site": "koncha-dyo",
-      "topic": "about",
-      "priority": 1,
-      "directions": false,
-      "q_en": "What is Koncha Dyo?",
-      "q_ne": "कोचा द्यः के हो?",
-      "a_en": "Koncha Dyo is a religious and cultural heritage site in Ward 16, Balaju, closely associated with the traditional practices of the local Newar community. Its unusual vessel-like form and connection with traditional offerings make it distinctive.",
-      "a_ne": "कोचा द्यः वाडा नं. १६, बालाजुमा अवस्थित एउटा धार्मिक र सांस्कृतिक सम्पदा स्थल हो, जुन स्थानीय नेवार समुदायको परम्परागत चलनसँग नजिक सम्बन्धित छ।",
+      "a_en": "Yes, you can take photos, but may not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा नमिल्न सक्छ । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/places"
     },
     {

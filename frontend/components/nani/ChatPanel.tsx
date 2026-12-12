@@ -43,9 +43,9 @@ function mapPointFor(entry: ChatEntry | undefined): ChatMapPoint | null {
     : null;
 }
 
-/** The cover photo to show above the "Read more" link. */
-function photoFor(entry: ChatEntry | undefined): ChatPhoto | null {
-  return entry?.photo ?? null;
+/** The photos to show above the answer's links. */
+function photosFor(entry: ChatEntry | undefined): ChatPhoto[] {
+  return entry?.photos ?? [];
 }
 
 export interface ChatPanelProps {
@@ -80,6 +80,8 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
   const [view, setView] = useState<View>({ kind: "topics" });
   /** The last question tapped — its button hides until another question is tapped. */
   const [askedId, setAskedId] = useState<string | null>(null);
+  /** The photo opened in the lightbox, with its answer's photo list for context. */
+  const [lightbox, setLightbox] = useState<{ photos: ChatPhoto[]; index: number } | null>(null);
   const optionsRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -93,14 +95,16 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages]);
 
-  // Escape closes the chat wherever focus is.
+  // Escape closes the lightbox first, then the chat.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key !== "Escape") return;
+      if (lightbox) setLightbox(null);
+      else onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [onClose, lightbox]);
 
   const say = (...added: Message[]) => setMessages((current) => [...current, ...added]);
 
@@ -234,7 +238,7 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
         {messages.map((message, index) => {
           const entry = entryFor(message);
           const mapPoint = message.from === "bot" ? mapPointFor(entry) : null;
-          const photo = message.from === "bot" ? photoFor(entry) : null;
+          const photos = message.from === "bot" ? photosFor(entry) : [];
           return (
           <div key={index} className={message.from === "user" ? "flex justify-end" : "flex items-end justify-start gap-2"}>
             {/* Small static Nani beside her messages. alt="": the sr-only "Nani:" prefix below already names her. */}
@@ -270,16 +274,31 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
                   label={labels.locationMap.replace("{name}", lang === "ne" ? mapPoint.nameNe : mapPoint.name)}
                 />
               )}
-              {/* Photo preview above the "Read more" link. */}
-              {photo && (
-                <div className="mt-2 h-32 w-full max-w-[260px] overflow-hidden rounded-lg">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={260}
-                    height={128}
-                    className="h-full w-full object-cover"
-                  />
+              {/* Photos above the links; each keeps its own aspect ratio inside an equal-height frame, and tapping one opens the lightbox. */}
+              {photos.length > 0 && (
+                <div className={photos.length > 1 ? "mt-2 grid grid-cols-3 items-start gap-1.5" : "mt-2"}>
+                  {photos.map((photo, photoIndex) => (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={() => setLightbox({ photos, index: photoIndex })}
+                      aria-label={labels.viewPhoto.replace("{name}", photo.alt)}
+                      className={
+                        photos.length > 1
+                          ? "block aspect-[8/5] cursor-pointer overflow-hidden rounded-lg bg-wood/5 ring-1 ring-gold/40 hover:ring-2 hover:ring-brick focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brick"
+                          : "block w-[260px] max-w-full cursor-pointer overflow-hidden rounded-lg ring-1 ring-gold/40 hover:ring-2 hover:ring-brick focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brick"
+                      }
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        sizes={photos.length > 1 ? "(max-width: 640px) 30vw, 120px" : "260px"}
+                        className={photos.length > 1 ? "h-full w-full object-contain" : "h-auto w-full"}
+                      />
+                    </button>
+                  ))}
                 </div>
               )}
               {message.from === "bot" && entry?.links?.map((link) =>
@@ -406,6 +425,37 @@ export default function ChatPanel({ data, labels, lang, contact, onClose }: Chat
           </ul>
         )}
       </div>
+
+      {/* Full-size photo viewer; a tap outside the photo or the X closes it. */}
+      {lightbox && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={labels.photoViewer}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            aria-label={labels.closePhoto}
+            className="absolute top-3 right-3 z-10 cursor-pointer rounded-full bg-white/90 p-2 text-ink shadow-lg hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+          <div className="relative h-[80dvh] w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
+            <Image
+              src={lightbox.photos[lightbox.index].src}
+              alt={lightbox.photos[lightbox.index].alt}
+              fill
+              sizes="92vw"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

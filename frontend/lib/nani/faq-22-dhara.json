@@ -14,6 +14,26 @@
       "link": "/dhara"
     },
     {
+      "id": "dhara-what",
+      "site": "22-dhara",
+      "topic": "about",
+      "priority": 1,
+      "directions": false,
+      "photos": [
+        {
+          "src": "/images/nani/photos/22-dhara/pic.jpg",
+          "width": 906,
+          "height": 612,
+          "alt": { "en": "22 Dhara stone spouts", "ne": "२२ धारा ढुङ्गेधारा" }
+        }
+      ],
+      "q_en": "What is 22 Dhara?",
+      "q_ne": "२२ धारा के हो?",
+      "a_en": "22 Dhara (Balaju Baisdhara) is a monumental public water architecture complex from the 18th century — twenty-two stone spouts carved in the form of the mythical Makara, fed by natural springs, where pilgrims have bathed for centuries.",
+      "a_ne": "२२ धारा (बालाजु बाइसधारा) १८औँ शताब्दीको एक भव्य जल संरचना हो — पौराणिक मकरको स्वरूपमा कुँदिएका २२वटा ढुङ्गेधारा, प्राकृतिक मुहानबाट बग्ने र शताब्दीदेखि तीर्थालुहरूले नुहाउने ठाउँ।",
+      "link": "/dhara"
+    },
+    {
       "id": "dhara-open",
       "site": "22-dhara",
       "topic": "visit",
@@ -21,8 +41,8 @@
       "directions": false,
       "q_en": "When is it open?",
       "q_ne": "कति बजे खुल्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "It generally opens around 6:00 AM and closes between 6:00 PM and 8:00 PM, depending on the season and day.",
+      "a_ne": "बालाजु २२ धारा सामान्यतया बिहान ६:०० बजेतिर खुल्छ र मौसम तथा दिन अनुसार साँझ ६:०० देखि ८:०० बजेको बीचमा बन्द हुन्छ ।",
       "link": "/dhara"
     },
     {
@@ -45,20 +65,8 @@
       "directions": false,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
-      "link": "/dhara"
-    },
-    {
-      "id": "dhara-what",
-      "site": "22-dhara",
-      "topic": "about",
-      "priority": 1,
-      "directions": false,
-      "q_en": "What is 22 Dhara?",
-      "q_ne": "२२ धारा के हो?",
-      "a_en": "22 Dhara (Balaju Baisdhara) is a monumental public water architecture complex from the 18th century — twenty-two stone spouts carved in the form of the mythical Makara, fed by natural springs, where pilgrims have bathed for centuries.",
-      "a_ne": "२२ धारा (बालाजु बाइसधारा) १८औँ शताब्दीको एक भव्य जल संरचना हो — पौराणिक मकरको स्वरूपमा कुँदिएका २२वटा ढुङ्गेधारा, प्राकृतिक मुहानबाट बग्ने र शताब्दीदेखि तीर्थालुहरूले नुहाउने ठाउँ।",
+      "a_en": "Yes, you can take photos, but may not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा नमिल्न सक्छ । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/dhara"
     },
     {

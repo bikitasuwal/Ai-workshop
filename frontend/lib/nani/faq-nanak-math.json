@@ -14,16 +14,23 @@
       "link": "/heritage/nanak-math/#how-to-visit"
     },
     {
-      "id": "nanak-reach",
+      "id": "nanak-what",
       "site": "nanak-math",
-      "topic": "visit",
-      "priority": 2,
-      "directions": true,
-      "q_en": "How do I get there?",
-      "q_ne": "त्यहाँ कसरी पुग्ने?",
-      "a_en": "Go to Naya Bazar, next to the Bishnumati bridge in the Balaju area. Look for the signboard reading “प्राचिन उदासिन नानक मठ” above the entrance gate; stone steps lead up from the gate.",
-      "a_ne": "बालाजु क्षेत्रको नयाँ बजारमा विष्णुमती पुलछेउ पुग्नुहोस् । प्रवेशद्वारमाथि “महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल, प्राचीन उदासीन नानक मठ” लेखिएको साइनबोर्ड छ; ढोकाबाट ढुङ्गे सिँढी उक्लिनुपर्छ ।",
-      "link": "/heritage/nanak-math/#how-to-visit"
+      "topic": "about",
+      "priority": 1,
+      "photos": [
+        {
+          "src": "/images/nani/photos/nanak-math/pic.jpg",
+          "width": 450,
+          "height": 391,
+          "alt": { "en": "Nanak Math", "ne": "नानक मठ" }
+        }
+      ],
+      "q_en": "What is The Living Bhu-Samadhi site of Mahayogi Shrri Brahmaharidas Maharaj (Prachin Udasin Nanak Matha)?",
+      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासीन नानक मठ) के हो?",
+      "a_en": "It is an ancient Udasin matha on the bank of the Bishnumati in Naya Bazar, Balaju. It is known as the place where Mahayogi Shri Brahmaharidas Maharaj entered living bhu-samadhi, and it has always been run by mahants of the Nepali guru–disciple tradition.",
+      "a_ne": "यो बालाजुको नयाँ बजारस्थित विष्णुमती नदीको किनारमा रहेको एक प्राचीन उदासीन मठ हो । यो महायोगी श्री ब्रह्महरिदास महाराजले जीवित भू-समाधि लिनुभएको स्थानका रूपमा परिचित छ, र यस मठ नेपाली गुरु-शिष्य परम्पराका महन्तहरूले सञ्चालन गर्दै आएका छन् ।",
+      "link": "/heritage/nanak-math/#history"
     },
     {
       "id": "nanak-hours",
@@ -54,8 +61,8 @@
       "priority": 5,
       "q_en": "Can I take photos?",
       "q_ne": "फोटो खिच्न मिल्छ?",
-      "a_en": "Yes, you can take photos, but not in some specific areas. Please follow the signs and instructions at the site.",
-      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा मिल्दैन । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
+      "a_en": "Yes, you can take photos, but may not in some specific areas. Please follow the signs and instructions at the site.",
+      "a_ne": "फोटो खिच्न मिल्छ, तर केहि विशेष ठाउँमा नमिल्न सक्छ । कृपया त्यहाँका साइनबोर्ड र निर्देशहरू पालना गर्नुहोस् ।",
       "link": "/contact/"
     },
     {
@@ -68,29 +75,6 @@
       "a_en": "It is open to everyone from 7:00 am to 6:00 pm for darshan, seva and worship. The entrance is the gate below the signboard, with stone steps up. If you want to feed the cows at the gaushala, bring green fodder, straw, maize flour, bran, husk, oil cake, jaggery or salt; never stale, rotten or leftover food.",
       "a_ne": "मठ बिहान ७ बजेदेखि बेलुका ६ बजेसम्म दर्शन, सेवा र पूजाका लागि सबैका लागि खुला छ । प्रवेशद्वार साइनबोर्डमुनिको ढोका हो, जहाँबाट ढुङ्गे सिँढी उक्लिनुपर्छ । गौशालाका गाईलाई खुवाउन चाहनुहुन्छ भने हरियो घाँसपात, पराल, मकैको पिठो, चोकर, दुटो, पिना, शख्खर वा नुन लानुहोस्; जुठो, सडेको वा कुहिएको कुरा नदिनुहोस् ।",
       "link": "/heritage/nanak-math/#how-to-visit"
-    },
-    {
-      "id": "nanak-gaushala",
-      "site": "nanak-math",
-      "topic": "visit",
-      "priority": 7,
-      "q_en": "Can I feed the cows?",
-      "q_ne": "गाईलाई खुवाउन मिल्छ?",
-      "a_en": "Yes. The matha's gaushala welcomes green fodder, straw, maize flour, bran, husk, oil cake, jaggery or salt. Never give stale, rotten or leftover food.",
-      "a_ne": "मिल्छ । मठको गौशालाका गाईलाई हरियो घाँसपात, पराल, मकैको पिठो, चोकर, दुटो, पिना, शख्खर र नुन खुवाउन सकिन्छ । जुठो, सडेको वा कुहिएको कुरा खुवाउनु हुँदैन।",
-      "link": "/heritage/nanak-math/#how-to-visit"
-    },
-    {
-      "id": "nanak-what",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 1,
-      "photo": true,
-      "q_en": "What is The Living Bhu-Samadhi site of Mahayogi Shrri Brahmaharidas Maharaj (Prachin Udasin Nanak Matha)?",
-      "q_ne": "महायोगी श्री ब्रह्महरिदास महाराजको जीवित भू-समाधि स्थल (प्राचीन उदासीन नानक मठ) के हो?",
-      "a_en": "It is an ancient Udasin matha on the bank of the Bishnumati in Naya Bazar, Balaju. It is known as the place where Mahayogi Shri Brahmaharidas Maharaj entered living bhu-samadhi, and it has always been run by mahants of the Nepali guru–disciple tradition.",
-      "a_ne": "यो बालाजुको नयाँ बजारस्थित विष्णुमती नदीको किनारमा रहेको एक प्राचीन उदासीन मठ हो । यो महायोगी श्री ब्रह्महरिदास महाराजले जीवित भू-समाधि लिनुभएको स्थानका रूपमा परिचित छ, र यस मठ नेपाली गुरु-शिष्य परम्पराका महन्तहरूले सञ्चालन गर्दै आएका छन् ।",
-      "link": "/heritage/nanak-math/#history"
     },
     {
       "id": "nanak-age",
@@ -126,28 +110,6 @@
       "link": "/heritage/nanak-math/#festivals"
     },
     {
-      "id": "nanak-see",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 5,
-      "q_en": "What can I see there?",
-      "q_ne": "त्यहाँ के के हेर्न सकिन्छ?",
-      "a_en": "The living bhu-samadhi temple, the Vishnu Panchayatan temple, the Hanuman temple beneath the ancient peepal tree, the akhanda dhuni (a sacred fire said to have burned for about 700 years), the Tulsi matha, the stone Nandi of Nandeshwar Mahadev, the Vishnu paduka and the gaushala.",
-      "a_ne": "जीवित भू-समाधि मन्दिर, विष्णु पञ्चायतन मन्दिर, प्राचीन पिपलमुनिको हनुमान मन्दिर, अखण्ड धुनी (करिब ७०० वर्षदेखि बलिरहेको मानिने पवित्र आगो), तुलसी मठ, नन्दीश्वर महादेवको ढुङ्गे नन्दी, विष्णुपादुका र गौशाला।",
-      "link": "/heritage/nanak-math/#architecture"
-    },
-    {
-      "id": "nanak-samadhi",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 6,
-      "q_en": "What is the Living bhu-samadhi?",
-      "q_ne": "जीवित भू-समाधि भनेको के हो?",
-      "a_en": "The Living bhu-samadhi is an ancient spiritual practice in which an accomplished yogi or saint voluntarily leaves their physical body underground while deeply absorbed in meditation.",
-      "a_ne": "जीवित भू-समाधि भनेको कुनै पनि योगी वा सन्तले जीवित अवस्थामै गहिरो ध्यान र योग साधनामा लीन भएर स्वेच्छाले जमिनमुनि (भू-गर्भमा) शरीर त्याग गर्ने एक प्राचीन आध्यात्मिक प्रक्रिया हो ।",
-      "link": "/heritage/nanak-math/#brahmaharidas"
-    },
-    {
       "id": "nanak-brahmaharidas",
       "site": "nanak-math",
       "topic": "about",
@@ -170,17 +132,6 @@
       "link": "/heritage/nanak-math/#mahants"
     },
     {
-      "id": "nanak-dhuni",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 9,
-      "q_en": "What is the akhanda dhuni?",
-      "q_ne": "अखण्ड धुनी के हो?",
-      "a_en": "The akhanda dhuni is a sacred fire said to have burned without a break for about 700 years. It is kept alive with dry, fallen wood from the trees in the matha grounds.",
-      "a_ne": "अखण्ड धुनी करिब ७०० वर्षदेखि निरन्तर बलिरहेको मानिने पवित्र आगो हो। मठ परिसरका सुकेका, लडेका रूखको दाउराले यसलाई बालिराखिन्छ।",
-      "link": "/heritage/nanak-math/#architecture"
-    },
-    {
       "id": "nanak-tradition",
       "site": "nanak-math",
       "topic": "about",
@@ -190,50 +141,6 @@
       "a_en": "Nanak matha is an Udasin matha run in the Nepali guru–disciple (mahant) tradition. Vishnu Panchayatan, Hanuman, Nandeshwar Mahadev, Tulsi and Gau Mata are worshipped there.",
       "a_ne": "नानक मठ नेपाली गुरु शिष्य महन्त परम्पराअनुसार सञ्चालित उदासीन मठ हो। यहाँ विष्णु पञ्चायतन, हनुमानजी, नन्दीश्वर महादेव, तुलसी माता र गौ माताको पूजा हुन्छ।",
       "link": "/heritage/nanak-math/#history"
-    },
-    {
-      "id": "nanak-other-names",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 12,
-      "q_en": "What other names does it have?",
-      "q_ne": "यसका अरू नाम के के हुन्?",
-      "a_en": "It is also known as Nandi Ban, Tapoban, Shankha Ban, Shankhabari, Mahanta Ban (Mahanta matha), Sangat Ban and Sadhukuti. Each name comes from a story or tradition of the place.",
-      "a_ne": "यसलाई नन्दी वन, तपोवन, शङ्ख वन, शङ्खबारी, महन्त वन (महन्त मठ), संगत वन र साधुकुटी पनि भनिन्छ। हरेक नामको आफ्नै कथा वा परम्परा छ।",
-      "link": "/heritage/nanak-math/#legends"
-    },
-    {
-      "id": "nanak-nandi",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 13,
-      "q_en": "What is the story of Nandi?",
-      "q_ne": "नन्दीको कथा के हो?",
-      "a_en": "According to the matha, Nandi did penance here, received Lord Shiva's darshan and asked to become his vahana. An ancient stone Nandi still stands here, and the place is called Nandeshwar Mahadev.",
-      "a_ne": "मठका अनुसार नन्दीले यहाँ तपस्या गरी शिवजीको दर्शन पाए र वाहन हुन पाउँ भनी वरदान मागे। यहाँ अहिले पनि नन्दीको प्राचीन शिला मूर्ति छ र यो ठाउँ नन्दीश्वर महादेव कहलाउँछ।",
-      "link": "/heritage/nanak-math/#legends"
-    },
-    {
-      "id": "nanak-tulsi-matha",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 14,
-      "q_en": "What is the Tulsi matha?",
-      "q_ne": "तुलसी मठ के हो?",
-      "a_en": "The Tulsi matha is a shrine worshipped since ancient times, with Bhimsen on the east, Pashupatinath on the south, Narsingh Bhagwan on the west and Shiva–Parvati on the north, together with shaligram stones.",
-      "a_ne": "तुलसी मठ प्राचीनकालदेखि पूजा हुँदै आएको देवस्थल हो, जसको पूर्वमा भीमसेन, दक्षिणमा पशुपतिनाथ, पश्चिममा नरसिंह भगवान र उत्तरमा शिव पार्वतीसहित शालिग्राम विराजमान छन्।",
-      "link": "/heritage/nanak-math/#architecture"
-    },
-    {
-      "id": "nanak-paduka",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 15,
-      "q_en": "What is the Vishnu paduka?",
-      "q_ne": "विष्णुपादुका के हो?",
-      "a_en": "The Vishnu paduka are stone footprints beneath the peepal tree, said to be about 1,000 years old. Sadhus meditate there.",
-      "a_ne": "विष्णुपादुका पिपलको रूखमुनि रहेका करिब १००० वर्ष पुराना मानिने ढुङ्गे पाउ हुन्। साधुहरू त्यहाँ ध्यान गर्छन्।",
-      "link": "/heritage/nanak-math/#architecture"
     },
     {
       "id": "nanak-guru-granth",
@@ -256,16 +163,6 @@
       "a_en": "Every day there is puja, reading and morning and evening aarti for the Vishnu Panchayatan and the sacred texts, care of the cows, puja at the samadhi temple, abhishek of Hanuman and the Shivalinga, and tending of the akhanda dhuni.",
       "a_ne": "हरेक दिन विष्णु पञ्चायतन र ग्रन्थहरूको पूजा, पाठ र प्रातः सन्ध्या आरती, गौसेवा, समाधि मन्दिरमा पूजा, हनुमान र शिवलिङ्गको अभिषेक तथा अखण्ड धुनीको हेरचाह हुन्छ।",
       "link": "/heritage/nanak-math/#daily-worship"
-    },
-    {
-      "id": "nanak-sources",
-      "site": "nanak-math",
-      "topic": "about",
-      "priority": 19,
-      "q_en": "Where does this information come from?",
-      "q_ne": "यो जानकारी कहाँबाट लिइएको हो?",
-      "a_en": "From the matha’s own written account, its signboards and plaques (read from photos taken in November 2026), and published sources on its association with Guru Nanak Dev (Spotlight, Nepali Times and Wikipedia). Source notes are kept for reviewers but are not shown on the website.",
-      "a_ne": "मठको आफ्नै लिखित विवरण, २०२६ नोभेम्बरमा खिचिएका तस्बिरबाट पढिएका साइनबोर्ड र पाटी, र गुरु नानक देवसँगको सम्बन्धबारे प्रकाशित स्रोतहरू (स्पटलाइट, नेपाली टाइम्स र विकिपिडिया) मा आधारित छ। स्रोतका टिप्पणीहरू समीक्षकका लागि राखिएका छन्, तर वेबसाइटमा देखाइँदैनन्।"
     }
   ]
 }
