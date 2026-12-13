@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import MuseumEmbed from "./MuseumEmbed";
+import MuseumExperience from "./MuseumExperience";
 
-export const metadata: Metadata = { title: "Ward No. 16 Online Museum | Balaju Living Heritage" };
+export const metadata: Metadata = {
+  title: "Ward No. 16 Online Museum | Balaju Living Heritage",
+  description: "Explore the Ward No. 16 online museum: a 3D walk through the heritage sites of Balaju, Kathmandu.",
+};
 
 /**
- * The 3D online museum of Ward No. 16 (Mhepi Ajima and Nanak Math), built in the HOC project
- * (npm run build:museum-embed) and copied unchanged into public/museum/. It runs inside a frame, so
- * its own styles and scripts never mix with this site's. Its links open the Ward 16 website in a new
- * tab.
- *
- * Language follows the site's navbar (LanguageContext) via ?lang= passed to the embed.
- * The museum fills the whole screen under the fixed navbar (4rem + its 1px gold line); the page has
- * no footer (Footer.tsx) and does not scroll.
+ * The 3D online museum of Ward No. 16, ported from the HOC project (final-online-musuem branch)
+ * as real source — not the old static bundle. It fills the whole screen: the site's navbar,
+ * footer and chatbot are not rendered on this page (see components/layout/SiteChrome).
  */
 export default function Museum() {
-  return <MuseumEmbed />;
+  return <MuseumExperience />;
 }

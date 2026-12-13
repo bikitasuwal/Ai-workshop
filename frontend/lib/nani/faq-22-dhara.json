@@ -53,8 +53,8 @@
       "directions": false,
       "q_en": "Is there an entry fee?",
       "q_ne": "प्रवेश शुल्क लाग्छ?",
-      "a_en": "We don't have this information yet. Please contact the ward office: phone {phone}.",
-      "a_ne": "यो जानकारी हामीसँग अहिलेसम्म छैन। कृपया वडा कार्यालयमा सम्पर्क गर्नुहोस्: फोन {phone}।",
+      "a_en": "The entry fee is Rs. 20 for students and senior citizens, Rs. 30 for Nepali citizens, and Rs. 100 for foreign tourists.",
+      "a_ne": "प्रवेश शुल्क विद्यार्थी तथा ज्येष्ठ नागरिकका लागि प्रवेश शुल्क रु. २०, नेपाली नागरिकका लागि रु. ३० र विदेशी पर्यटकका लागि रु. १०० रहेको छ।",
       "link": "/dhara"
     },
     {
