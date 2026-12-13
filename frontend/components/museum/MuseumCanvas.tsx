@@ -1,8 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
 
@@ -38,6 +37,7 @@ import {
 } from "@/lib/museum/museum-world";
 import { carriedTo, forgetCarried, useLanguageCarry } from "@/lib/museum/language-switch";
 import { PHOTO_COMPANION, inPhotoChat, usePhotoViewerOpen } from "@/lib/museum/photo-viewer";
+import { getMuseumReadMoreContent, type MuseumReadMoreContent } from "@/lib/museum/read-more-content";
 import type { Locale } from "@/lib/museum/types";
 import MuseumScene, { WING_VIDEOS } from "./MuseumScene";
 import { NarrationControl, useNarration, type NarrationLabels } from "./Narration";
@@ -104,10 +104,6 @@ interface MuseumCanvasProps {
   exhibit?: ExhibitInput;
   /** Exhibit: "intro" drifts slowly forward and takes no input until Start Exploring. */
   phase?: MuseumPhase;
-  /** Exhibit: where "About Ward 16 →" leads (the existing overview on the home page). */
-  aboutHref?: string;
-  /** "/en/heritage/": a photograph's close-up links to its site's page under this path. */
-  heritageBase?: string;
 }
 
 type Focus = { kind: "art"; index: number } | { kind: "display"; key: "map" | "logo" };
@@ -144,12 +140,6 @@ const WING_FIRST = 4;
 const INTRO_DISTANCE = 3.4;
 const INTRO_SECONDS = 30;
 const INTRO_FPS = 30;
-
-/** A photograph's "Read more" target: the site's own `href` when known, else the legacy
- *  `heritageBase + slug + "/"" form (the gallery page's usage). */
-function siteHref(sites: { slug: string; href?: string }[], slug: string, heritageBase?: string): string {
-  return sites.find((site) => site.slug === slug)?.href ?? `${heritageBase ?? "#"}${slug}/`;
-}
 
 function nearbyArtworkIndices(activeIndex: number, count: number, loadWindow = LOAD_WINDOW): number[] {
   if (count === 0 || activeIndex < 0) return [];
@@ -790,6 +780,7 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
   const { photos, filter, lang, activeIndex, compact, onFail, exhibit, labels, credit, onActiveIndex, onFocusChange } = props;
   const phase: MuseumPhase = props.phase ?? "explore";
   const helpId = useId();
+  const readMoreTitleId = useId();
   const shown = useMemo(() => (filter === "all" ? photos : photos.filter((photo) => photo.site === filter)), [photos, filter]);
   const rooms = useMemo<MuseumRoomInput[]>(
     () =>
@@ -879,6 +870,14 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
   // The wing video opened large (its site's slug), and what to give focus back to afterwards.
   const [video, setVideo] = useState<string | null>(null);
   const videoOpener = useRef<HTMLElement | null>(null);
+  const [readMoreOpen, setReadMoreOpen] = useState(false);
+  const [readMoreLoading, setReadMoreLoading] = useState(false);
+  const [readMoreContent, setReadMoreContent] = useState<MuseumReadMoreContent | null>(null);
+  const [readMoreSite, setReadMoreSite] = useState<string | null>(null);
+  const readMoreCloseRef = useRef<HTMLButtonElement>(null);
+  const readMoreDialogRef = useRef<HTMLElement>(null);
+  const readMoreOpenerRef = useRef<HTMLElement | null>(null);
+  const readMoreRequestRef = useRef(0);
   // Leaving the museum for another page puts any close-up away (state adjusted during render, React's
   // pattern for resetting state when a prop changes), so it is not still open on the way back.
   const [seenPhase, setSeenPhase] = useState(phase);
@@ -889,9 +888,9 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
       setArrived(false);
       setHoverKey(null);
       setVideo(null);
+      setReadMoreOpen(false);
     }
   }
-  const router = useRouter();
   const opener = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -933,7 +932,64 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
   const narration = exhibit?.narration;
   const story = useNarration(narration?.src ?? null);
   const toggleStory = story.toggle;
-  const movable = interactive && focus === null && video === null;
+  const movable = interactive && focus === null && video === null && !readMoreOpen;
+
+  const openReadMore = useCallback(async (site: string, from: HTMLElement | null = null) => {
+    const request = ++readMoreRequestRef.current;
+    readMoreOpenerRef.current = from ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    setReadMoreSite(site);
+    setReadMoreContent(null);
+    setReadMoreLoading(true);
+    setReadMoreOpen(true);
+    try {
+      const content = await getMuseumReadMoreContent(site, lang);
+      if (request === readMoreRequestRef.current) setReadMoreContent(content);
+    } catch {
+      if (request === readMoreRequestRef.current) setReadMoreContent(null);
+    } finally {
+      if (request === readMoreRequestRef.current) setReadMoreLoading(false);
+    }
+  }, [lang]);
+
+  const closeReadMore = useCallback(() => {
+    readMoreRequestRef.current += 1;
+    setReadMoreOpen(false);
+    setReadMoreLoading(false);
+    setReadMoreContent(null);
+    const back = readMoreOpenerRef.current;
+    readMoreOpenerRef.current = null;
+    requestAnimationFrame(() => {
+      if (back?.isConnected) back.focus({ preventScroll: true });
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!readMoreOpen) return;
+    readMoreCloseRef.current?.focus({ preventScroll: true });
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeReadMore();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = readMoreDialogRef.current;
+      if (!dialog) return;
+      const focusable = [...dialog.querySelectorAll<HTMLElement>('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [readMoreOpen, closeReadMore]);
 
   const openFocus = useCallback(
     (next: Focus, from: HTMLElement | null = null) => {
@@ -986,12 +1042,14 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
         if (world.listen && zoneSeg !== world.listen.seg) goTo(world.listen.seg);
         toggleStory();
       } else if (key.startsWith("link-")) {
-        // A "Read About →" plaque: an in-app navigation, so Back returns to the museum.
         const link = world.links.find((item) => `link-${item.key}` === key);
-        if (link) router.push(link.href);
+        if (link) {
+          const site = link.key === "read-about" ? "ward" : link.key.replace(/^read-about-/, "");
+          void openReadMore(site);
+        }
       }
     },
-    [openFocus, goTo, world, router, toggleStory, zoneSeg],
+    [openFocus, goTo, world, toggleStory, zoneSeg, openReadMore],
   );
 
   const onZone = useCallback(
@@ -1175,8 +1233,7 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
             reducedMotion={props.reducedMotion}
             gesture={gesture}
             openWings={openWings}
-            videoPaused={phase === "backdrop"}
-            narrationPlaying={story.playing}
+            videoPaused={phase === "backdrop" || readMoreOpen}
             openGates={openGates}
             onHover={setHoverKey}
             onSelect={select}
@@ -1193,21 +1250,21 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
             </button>
           ))}
 
-          {world.signs.filter((sign) => !sign.key.endsWith("-junction")).map((sign) => (
+          {world.signs.map((sign) => (
             <button key={sign.key} type="button" onClick={() => { if (sign.gate) setOpenGates((previous) => (previous.has(sign.gate!) ? previous : new Set([...previous, sign.gate!]))); goTo(sign.target); }}>
               {sign.label}
             </button>
           ))}
           {world.links.map((link) => (
-            <Link
+            <button
               key={link.key}
-              href={link.href}
-              prefetch={false}
+              type="button"
+              onClick={(event) => void openReadMore(link.key === "read-about" ? "ward" : link.key.replace(/^read-about-/, ""), event.currentTarget)}
               onFocus={() => setHoverKey(`link-${link.key}`)}
               onBlur={() => setHoverKey(null)}
             >
               {link.label}
-            </Link>
+            </button>
           ))}
           {wing && WING_VIDEOS[wing.key] && (
             <button
@@ -1288,9 +1345,13 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
               {(labels.readMore || (cardSide && narratedArt)) && (
                 <div className={`flex flex-wrap items-center gap-3${cardSide ? " mt-3 w-full" : ""}`}>
                   {focusedArt.art.photo && labels.readMore && (
-                    <a href={siteHref(props.sites, focusedArt.art.photo.site, props.heritageBase)} className="museum-card-about">
+                    <button
+                      type="button"
+                      className="museum-card-about"
+                      onClick={(event) => void openReadMore(focusedArt.art.photo!.site, event.currentTarget)}
+                    >
                       {labels.readMore} <span aria-hidden="true">→</span>
-                    </a>
+                    </button>
                   )}
                   {cardSide && narration && narratedArt && labels.narration && (
                     <NarrationControl narration={story} name={narration.name} labels={labels.narration} lang={lang} />
@@ -1299,10 +1360,10 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
               )}
             </div>
           )}
-          {focusedDisplay?.key === "logo" && props.aboutHref && labels.aboutWard && (
-            <a href={props.aboutHref} className="museum-card-about mt-5">
+          {focusedDisplay?.key === "logo" && labels.aboutWard && (
+            <button type="button" className="museum-card-about mt-5" onClick={(event) => void openReadMore("ward", event.currentTarget)}>
               {labels.aboutWard}
-            </a>
+            </button>
           )}
         </div>
       )}
@@ -1319,6 +1380,54 @@ export default function MuseumCanvas(props: MuseumCanvasProps) {
             if (back?.isConnected) back.focus({ preventScroll: true });
           }}
         />
+      )}
+
+      {readMoreOpen && (
+        <div
+          className="museum-readmore-backdrop"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeReadMore();
+          }}
+        >
+          <section
+            ref={readMoreDialogRef}
+            className="museum-readmore-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={readMoreTitleId}
+            aria-busy={readMoreLoading}
+          >
+            <button ref={readMoreCloseRef} type="button" className="museum-readmore-close museum-card-about" onClick={closeReadMore}>
+              {labels.close}
+            </button>
+            <h2 id={readMoreTitleId} className="museum-readmore-title">
+              {readMoreContent?.title ?? (readMoreSite === "ward" ? (lang === "ne" ? "वडा नं. १६" : "Ward No. 16") : siteName.get(readMoreSite ?? "") ?? "")}
+            </h2>
+            {readMoreContent?.subtitle && <p className="museum-readmore-subtitle">{readMoreContent.subtitle}</p>}
+            {readMoreContent ? readMoreContent.sections.map((section, sectionIndex) => (
+              <section className="museum-readmore-section" key={`${section.heading}-${sectionIndex}`}>
+                <h3>{section.heading}</h3>
+                {section.paragraphs?.map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex} className="museum-readmore-description">{paragraph}</p>
+                ))}
+                {section.items?.map((item, itemIndex) => (
+                  <div className="museum-readmore-item" key={`${item.title}-${itemIndex}`}>
+                    <h4>{item.title}</h4>
+                    {item.description?.split("\n\n").map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex} className="museum-readmore-description">{paragraph}</p>
+                    ))}
+                  </div>
+                ))}
+              </section>
+            )) : (
+              <p className="museum-readmore-description" role="status">
+                {readMoreLoading
+                  ? (lang === "ne" ? "लोड हुँदै…" : "Loading…")
+                  : (lang === "ne" ? "विवरण उपलब्ध हुन सकेन।" : "The page content is unavailable.")}
+              </p>
+            )}
+          </section>
+        </div>
       )}
 
       {compact && explore && !focus && (

@@ -592,7 +592,6 @@ export default function Gallery({ lang, photos, sites, credit, year, labels, req
                   next: labels.lightbox.Next,
                   readMore,
                 }}
-                heritageBase={`/${lang}/heritage/`}
                 credit={credit}
                 poseRef={poseRef}
                 focusNonce={focusNonce}

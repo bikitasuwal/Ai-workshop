@@ -21,12 +21,16 @@ const MuseumCanvas = dynamic(() => import("@/components/museum/MuseumCanvas"), {
 /**
  * The Ward No. 16 online museum as a standalone page (ported from the HOC project's home page):
  * an entrance hall with the ward map and logo, signboards for the two wings of sites, then a
- * wing per heritage site. Links are placeholders ("#") until the real destinations are decided.
+ * wing per heritage site. Read About plaques link to each site's existing page.
  */
 export default function MuseumExperience() {
   const { language } = useLanguage();
   const lang = language as Locale;
   const exhibit = data[lang];
+  const exhibitInput = {
+    ...exhibit.exhibit,
+    ...(exhibit.exhibit.readAbout ? { readAbout: { ...exhibit.exhibit.readAbout, aboutHref: "/about" } } : {}),
+  } as ExhibitInput;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const poseRef = useRef<WorldPose>({ ...EXHIBIT_START_POSE });
@@ -98,10 +102,8 @@ export default function MuseumExperience() {
               onReady={onReady}
               onActiveIndex={setActiveIndex}
               onFail={fail}
-              exhibit={exhibit.exhibit as ExhibitInput}
+              exhibit={exhibitInput}
               phase={phase}
-              aboutHref="#"
-              heritageBase="#"
             />
           </MuseumErrorBoundary>
         ) : (

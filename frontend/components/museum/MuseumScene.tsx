@@ -15,13 +15,12 @@ import {
   type MuseumLayout,
   type Vec3,
 } from "@/lib/museum/museum-layout";
-import type { MuseumDisplay, MuseumGate, MuseumLink, MuseumSegment, MuseumSign, MuseumWorld } from "@/lib/museum/museum-world";
+import type { MuseumDisplay, MuseumGate, MuseumSegment, MuseumSign, MuseumWorld } from "@/lib/museum/museum-world";
 import {
   CARPET_TILE,
   useCarpetTexture,
   useMuseumDescriptionTexture,
   useMuseumImageTexture,
-  useMuseumLinkTexture,
   useMuseumSignTexture,
 } from "./useMuseumTextures";
 
@@ -53,8 +52,6 @@ interface SceneProps {
   openWings: ReadonlySet<number>;
   /** True while a page panel covers the museum: the wing videos wait. */
   videoPaused: boolean;
-  /** The wing's spoken story is playing: its "Listen" plaque shows it. */
-  narrationPlaying: boolean;
   /** Gates opened by the visitor (left/right gallery entrances). */
   openGates: ReadonlySet<string>;
 }
@@ -182,14 +179,14 @@ function buildEndCap(layout: MuseumLayout): THREE.BufferGeometry {
  * identical vertex positions: no box seams, disconnected sections or intersecting floor/ceiling.
  * Wall spans leave the entrance open where a wing joins it.
  */
-/** One ambient video per heritage wing, on the end wall's panel: public/videos/<slug>-video.*. */
+/** One ambient video per heritage wing, on the end wall's panel. */
 export const WING_VIDEOS: Record<string, string> = {
-  "nanak-math": "/videos/nanak-mantha.mp4",
-  "mhepi-ajima": "/videos/mhepi-ajima.mp4",
-  "22-dhara": "/media/spouts-walk.mp4",
-  "pyatho-ajima": "/videos/ajima.mp4",
-  "siddhi-ganesh": "/videos/siddhi-ganesh.mp4",
-  "koncha-dyo": "/videos/koncha-dyo.mp4",
+  "nanak-math": "/videos/nanak-math-video.webm",
+  "mhepi-ajima": "/videos/mhepi-ajima-video.webm",
+  "22-dhara": "/videos/22-dhara-video.mp4",
+  "pyatho-ajima": "/videos/pyatho-ajima-video.mp4",
+  "siddhi-ganesh": "/videos/siddhi-ganesh-video.mp4",
+  "koncha-dyo": "/videos/koncha-dyo-video.mp4",
 };
 
 /**
@@ -224,29 +221,35 @@ function WingScreen({
   const invalidate = useThree((state) => state.invalidate);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pausedRef = useRef(paused);
+  const reducedMotionRef = useRef(reducedMotion);
   const lastFrame = useRef(0);
   const [texture, setTexture] = useState<THREE.VideoTexture | null>(null);
 
   useEffect(() => {
-    if (!src || !active || reducedMotion) return;
+    if (!src || !active) return;
     const video = document.createElement("video");
     video.src = src;
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
+    video.preload = "auto";
     videoRef.current = video;
     const tex = new THREE.VideoTexture(video);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.minFilter = THREE.LinearFilter;
     // Show the screen once the first frame is ready; the listener keeps this out of the
     // effect body (setState there would cascade renders).
-    const show = () => setTexture(tex);
-    video.addEventListener("canplay", show, { once: true });
-    if (!pausedRef.current) void video.play().catch(() => undefined);
+    const show = () => {
+      setTexture(tex);
+      invalidate();
+    };
+    video.addEventListener("loadeddata", show, { once: true });
+    video.load();
+    if (!pausedRef.current && !reducedMotionRef.current) void video.play().catch(() => undefined);
     invalidate();
     return () => {
       video.pause();
-      video.removeEventListener("canplay", show);
+      video.removeEventListener("loadeddata", show);
       video.removeAttribute("src");
       video.load();
       tex.dispose();
@@ -258,12 +261,13 @@ function WingScreen({
   // Behind a page panel the museum is a still backdrop: the video waits there.
   useEffect(() => {
     pausedRef.current = paused;
+    reducedMotionRef.current = reducedMotion;
     const video = videoRef.current;
     if (!video) return;
-    if (paused) video.pause();
+    if (paused || reducedMotion) video.pause();
     else void video.play().catch(() => undefined);
     invalidate();
-  }, [paused, invalidate]);
+  }, [paused, reducedMotion, invalidate]);
 
   useEffect(() => {
     invalidate();
@@ -297,7 +301,7 @@ function WingScreen({
       </mesh>
       <mesh position={[0, 0, 0.045]}>
         <planeGeometry args={[frameWidth, frameHeight]} />
-        <meshBasicMaterial map={texture ?? undefined} color={texture ? "#ffffff" : IVORY} toneMapped={false} side={THREE.DoubleSide} />
+        <meshBasicMaterial map={texture ?? undefined} color={texture ? "#ffffff" : "#211b17"} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -420,6 +424,8 @@ function DescriptionPanel({ text, panel, active }: { text: string; panel: Museum
   // Sit just inside the frame's front plane so the label reads as part of the same wall unit.
   const panelZ = MUSEUM.frameDepth / 2 - depth / 2 + 0.002;
 
+  if (!texture) return null;
+
   return (
     <group position={[0, offsetY, panelZ]}>
       {/* A wood mount a little larger than the cream label: a subtle frame, like the prints. */}
@@ -427,12 +433,10 @@ function DescriptionPanel({ text, panel, active }: { text: string; panel: Museum
         <boxGeometry args={[width + 0.05, height + 0.05, depth]} />
         <meshStandardMaterial color="#6b4226" roughness={0.82} metalness={0} />
       </mesh>
-      {texture && (
-        <mesh position={[0, 0, depth / 2 + 0.001]}>
-          <planeGeometry args={[width, height]} />
-          <meshBasicMaterial map={texture} toneMapped={false} />
-        </mesh>
-      )}
+      <mesh position={[0, 0, depth / 2 + 0.001]}>
+        <planeGeometry args={[width, height]} />
+        <meshBasicMaterial map={texture} toneMapped={false} />
+      </mesh>
     </group>
   );
 }
@@ -601,6 +605,7 @@ function DisplayFrame({
 }) {
   const texture = useMuseumImageTexture(display.src, true);
   const sharp = useMuseumImageTexture(display.hiSrc, focused && display.hiSrc !== display.src);
+  if (!texture) return null;
   return (
     <group position={display.position} rotation={[0, display.rotationY, 0]} {...pointerHandlers(display.key, interactive, gesture, onHover, onSelect)}>
       <FramedPicture
@@ -641,6 +646,8 @@ function Signboard({
   const board = 0.08;
   const plate = 0.025;
 
+  if (!texture) return null;
+
   if (sign.variant === "post") {
     // Brown wooden post attached to floor, reaching about halfway up the room.
     const postHeight = 2.1;
@@ -668,19 +675,17 @@ function Signboard({
           <boxGeometry args={[sign.width, sign.height, plate]} />
           <meshStandardMaterial color="#8f6a24" roughness={0.45} metalness={0.3} />
         </mesh>
-        {texture && (
-          <mesh position={[0, plaqueY, -(postD / 2 + board + plate + 0.001)]} rotation={[0, Math.PI, 0]}>
-            <planeGeometry args={[sign.width, sign.height]} />
-            <meshStandardMaterial
-              map={texture}
-              emissive="#d8bc72"
-              emissiveMap={texture}
-              emissiveIntensity={hovered ? 0.45 : 0.18}
-              roughness={0.4}
-              metalness={0.22}
-            />
-          </mesh>
-        )}
+        <mesh position={[0, plaqueY, -(postD / 2 + board + plate + 0.001)]} rotation={[0, Math.PI, 0]}>
+          <planeGeometry args={[sign.width, sign.height]} />
+          <meshStandardMaterial
+            map={texture}
+            emissive="#d8bc72"
+            emissiveMap={texture}
+            emissiveIntensity={hovered ? 0.45 : 0.18}
+            roughness={0.4}
+            metalness={0.22}
+          />
+        </mesh>
       </group>
     );
   }
@@ -695,19 +700,17 @@ function Signboard({
         <boxGeometry args={[sign.width, sign.height, plate]} />
         <meshStandardMaterial color="#8f6a24" roughness={0.45} metalness={0.3} />
       </mesh>
-      {texture && (
-        <mesh position={[0, 0, board + plate + 0.001]}>
-          <planeGeometry args={[sign.width, sign.height]} />
-          <meshStandardMaterial
-            map={texture}
-            emissive="#d8bc72"
-            emissiveMap={texture}
-            emissiveIntensity={hovered ? 0.45 : 0.18}
-            roughness={0.4}
-            metalness={0.22}
-          />
-        </mesh>
-      )}
+      <mesh position={[0, 0, board + plate + 0.001]}>
+        <planeGeometry args={[sign.width, sign.height]} />
+        <meshStandardMaterial
+          map={texture}
+          emissive="#d8bc72"
+          emissiveMap={texture}
+          emissiveIntensity={hovered ? 0.45 : 0.18}
+          roughness={0.4}
+          metalness={0.22}
+        />
+      </mesh>
     </group>
   );
 }
@@ -728,60 +731,6 @@ function GateWall({ gate }: { gate: MuseumGate }) {
   );
 }
 
-/** "Read About →" (and the wing's "Listen"): a small crimson plaque with a gold rule on a dark mount.
- *  It lifts slightly and brightens on hover or keyboard focus, so it reads as something to press; its
- *  mount turns gold while it is `on` (the story playing). */
-function LinkPlaque({
-  link,
-  selectKey,
-  icon,
-  on = false,
-  hovered,
-  interactive,
-  gesture,
-  onHover,
-  onSelect,
-}: {
-  link: Pick<MuseumLink, "text" | "position" | "rotationY" | "width" | "height">;
-  selectKey: string;
-  icon?: "headphones";
-  on?: boolean;
-  hovered: boolean;
-  interactive: boolean;
-  gesture: MutableRefObject<{ moved: boolean }>;
-  onHover: (key: string | null) => void;
-  onSelect: (key: string) => void;
-}) {
-  const texture = useMuseumLinkTexture(link.text, link.width, link.height, icon);
-  const invalidate = useThree((state) => state.invalidate);
-  useEffect(() => {
-    invalidate();
-  }, [texture, hovered, on, invalidate]);
-  const mount = 0.05;
-  const lift = hovered ? 0.03 : 0;
-  return (
-    <group position={link.position} rotation={[0, link.rotationY, 0]} {...pointerHandlers(selectKey, interactive, gesture, onHover, onSelect)}>
-      <mesh position={[0, 0, mount / 2]}>
-        <boxGeometry args={[link.width + 0.08, link.height + 0.08, mount]} />
-        <meshStandardMaterial color={hovered || on ? "#d4a017" : "#3a2a17"} roughness={0.6} metalness={hovered || on ? 0.3 : 0} />
-      </mesh>
-      {texture && (
-        <mesh position={[0, 0, mount + 0.002 + lift]}>
-          <planeGeometry args={[link.width, link.height]} />
-          <meshStandardMaterial
-            map={texture}
-            emissive="#ffffff"
-            emissiveMap={texture}
-            emissiveIntensity={hovered ? 0.75 : 0.4}
-            roughness={0.5}
-            metalness={0}
-          />
-        </mesh>
-      )}
-    </group>
-  );
-}
-
 /** The halls; navigation and selection are owned by MuseumCanvas. */
 export default function MuseumScene({
   world,
@@ -797,7 +746,6 @@ export default function MuseumScene({
   onSelect,
   openWings,
   videoPaused,
-  narrationPlaying,
   openGates,
 }: SceneProps) {
   const item = { interactive, gesture, onHover, onSelect };
@@ -851,7 +799,7 @@ export default function MuseumScene({
                 />
               ))}
             {world.signs
-              .filter((sign) => sign.seg === seg && seg === 0)
+              .filter((sign) => sign.seg === seg)
               .map((sign) => (
                 <Signboard key={sign.key} sign={sign} hovered={hoverKey === `sign-${sign.key}`} {...item} />
               ))}
@@ -860,21 +808,6 @@ export default function MuseumScene({
               .map((gate) => (
                 <GateWall key={gate.key} gate={gate} />
               ))}
-            {world.links
-              .filter((link) => link.seg === seg)
-              .map((link) => (
-                <LinkPlaque key={link.key} link={link} selectKey={`link-${link.key}`} hovered={hoverKey === `link-${link.key}`} {...item} />
-              ))}
-            {world.listen?.seg === seg && (
-              <LinkPlaque
-                link={world.listen}
-                selectKey={`listen-${world.listen.site}`}
-                icon="headphones"
-                on={narrationPlaying}
-                hovered={hoverKey === `listen-${world.listen.site}`}
-                {...item}
-              />
-            )}
             {lights.map((position, index) => (
               <pointLight key={index} position={position} intensity={compact ? 18 : 22} distance={compact ? 14 : 16} decay={2} color="#fff1dc" />
             ))}

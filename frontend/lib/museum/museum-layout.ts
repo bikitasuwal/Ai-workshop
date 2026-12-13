@@ -36,7 +36,6 @@ export const MUSEUM = {
   markerCentreY: 3,
   /** Prints alternate walls, so neighbours on the same wall are two slots (7.8 m) apart. */
   artSpacing: 3.9,
-  siteGap: 2.4,
   startInset: 4.4,
   endInset: 4.2,
   minLength: 32,
@@ -189,6 +188,8 @@ export interface MuseumLayout {
 export interface MuseumLayoutOptions {
   /** Added to every artwork index, so a wing's frames keep their place in the flat photo list. */
   indexOffset?: number;
+  /** Exact source indices for a filtered photo subset (may be non-contiguous across sites). */
+  photoIndices?: number[];
   start?: number;
   end?: number;
   startInset?: number;
@@ -200,8 +201,6 @@ export interface MuseumLayoutOptions {
   straightStart?: boolean;
   walkStart?: number;
   maxLights?: number;
-  /** Pad with black placeholder frames up to this count (for site wings). */
-  minFrames?: number;
   /** Render site-name wall markers. Defaults to true. */
   showMarkers?: boolean;
 }
@@ -348,7 +347,7 @@ export function buildMuseumLayout(
   compact = false,
   options: MuseumLayoutOptions = {},
 ): MuseumLayout {
-  const { artSpacing, siteGap, endInset, minLength } = MUSEUM;
+  const { artSpacing, endInset, minLength } = MUSEUM;
   const startInset = options.startInset ?? MUSEUM.startInset;
   const indexOffset = options.indexOffset ?? 0;
   const width = options.width ?? (compact ? COMPACT_CORRIDOR_WIDTH : MUSEUM.corridorWidth);
@@ -361,9 +360,9 @@ export function buildMuseumLayout(
   let cursorS = startInset;
   let previousSite: string | null = null;
   photos.forEach((photo, index) => {
-    if (previousSite !== null && photo.site !== previousSite) cursorS += siteGap;
     const side: -1 | 1 = index % 2 === 0 ? -1 : 1;
-    const slot: PhotoSlot = { photo, index: index + indexOffset, s: cursorS, side };
+    const sourceIndex = options.photoIndices?.[index] ?? index + indexOffset;
+    const slot: PhotoSlot = { photo, index: sourceIndex, s: cursorS, side };
     if (previousSite !== photo.site) {
       const room = roomBySlug.get(photo.site);
       const number = room?.number ?? twoDigits([...roomBySlug.keys()].indexOf(photo.site) + 1, lang);
@@ -378,31 +377,6 @@ export function buildMuseumLayout(
     previousSite = photo.site;
     cursorS += artSpacing;
   });
-
-  // Pad with black placeholder frames (no photo) to reach the requested minimum.
-  const minFrames = options.minFrames ?? 0;
-  const siteSlug = previousSite ?? rooms[0]?.slug ?? "site";
-  while (slots.length < minFrames) {
-    const index = slots.length;
-    if (previousSite !== null && index > 0 && slots.length === photos.length && photos.length === 0) {
-      // no-op, handled below
-    }
-    const side: -1 | 1 = index % 2 === 0 ? -1 : 1;
-    const slot: PhotoSlot = { photo: null, index: -(index + indexOffset + 1), s: cursorS, side };
-    if (previousSite === null) {
-      const room = roomBySlug.get(siteSlug);
-      const number = room?.number ?? twoDigits(1, lang);
-      slot.marker = {
-        room: room ?? { slug: siteSlug, name: siteSlug, number, visible: true },
-        number,
-        name: room?.name ?? siteSlug,
-        side: side === -1 ? 1 : -1,
-      };
-      previousSite = siteSlug;
-    }
-    slots.push(slot);
-    cursorS += artSpacing;
-  }
 
   const start = options.start ?? -MUSEUM.entryOverhang;
   const lastS = slots.length > 0 ? slots[slots.length - 1].s : startInset;

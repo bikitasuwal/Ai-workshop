@@ -377,7 +377,7 @@ export function buildExhibitWorld(
   const signWidth = compact ? 3.2 : 4.4;
   const signHeight = compact ? 1.55 : 1.9;
 
-  // Entrance far wall signboards: keep as-is (2 plates, 3 names each).
+    // Keep accessible left/right route targets; their combined wall boards are omitted from the scene.
   const makeSide = (side: -1 | 1, sideWings: ExhibitInput["wings"]) => {
     if (sideWings.length === 0) return;
 
@@ -433,7 +433,9 @@ export function buildExhibitWorld(
     const jx = side * (half + connectorLength);
     const jz = -junctionS;
     const lobbyDepth = compact ? 3.0 : 3.8;
-    const spacing = 2 * half; // gallery width center-to-center (side-by-side)
+  // Give adjacent wings a narrow air gap so their wall-mounted picture backs cannot bleed through
+  // the neighboring gallery's wall plane.
+  const spacing = 2 * half + 2 * MUSEUM.frameDepth + 0.04;
     const lateralOffsets = [-spacing, 0, spacing]; // left, center, right (visitor perspective)
     const carpetColors = ["#ffffff", "#f3e6d8", "#efe7dc"];
 
@@ -461,13 +463,18 @@ export function buildExhibitWorld(
     // 3) Three separate parallel galleries, one per heritage site.
     const signLateralOffsets = [-(compact ? 3.9 : 5.9), 0, compact ? 3.9 : 5.9];
     ordered.forEach((wing, index) => {
-      const first = photos.findIndex((photo) => photo.site === wing.slug);
-      const sitePhotos = photos.filter((photo) => photo.site === wing.slug);
+      const photoIndices: number[] = [];
+      const sitePhotos: GalleryPhoto[] = [];
+      photos.forEach((photo, photoIndex) => {
+        if (photo.site !== wing.slug) return;
+        sitePhotos.push(photo);
+        photoIndices.push(photoIndex);
+      });
       const lateral = lateralOffsets[index] ?? 0;
       const signLateral = signLateralOffsets[index] ?? 0;
       const isCenter = index === 1;
       const layout = buildMuseumLayout(rooms, sitePhotos, lang, compact, {
-        indexOffset: first,
+        photoIndices,
         start: 0,
         startInset: 3.4,
         curvature: 0,
@@ -512,13 +519,14 @@ export function buildExhibitWorld(
       // Floor-post nameplate in the lobby, in front of each gallery entrance (one row).
       const gateKey = `gate-${wing.slug}`;
       const arrowDir: -1 | 0 | 1 = index === 0 ? -1 : index === 2 ? 1 : 0;
+      const signS = lobbyDepth - 0.75;
       signs.push({
         key: `wing-sign-${wing.slug}`,
         label: wing.label,
         dir: arrowDir,
         seg: lobbySegIndex,
         // y=0: post stands on floor; faces visitor arriving from connector (-s).
-        position: pathPoint(lobbyLayout, lobbyDepth - 0.75, signLateral, 0),
+        position: pathPoint(lobbyLayout, signS, signLateral, 0),
         rotationY: Math.PI,
         width: compact ? 1.0 : 1.15,
         height: compact ? 0.42 : 0.48,
@@ -526,6 +534,22 @@ export function buildExhibitWorld(
         variant: "post",
         gate: gateKey,
       });
+
+      // The accessible Read About action opens this existing page's content in the museum dialog;
+      // the visible arrow sign above remains the control for entering the 3D wing.
+      if (exhibit.readAbout && wing.href) {
+        links.push({
+          key: `read-about-${wing.slug}`,
+          text: exhibit.readAbout.text,
+          label: wing.readLabel ?? wing.label,
+          href: wing.href,
+          seg: lobbySegIndex,
+          position: pathPoint(lobbyLayout, signS, signLateral, 1.52),
+          rotationY: Math.PI,
+          width: compact ? 1.55 : 1.8,
+          height: compact ? 0.38 : 0.42,
+        });
+      }
     });
   };
 
