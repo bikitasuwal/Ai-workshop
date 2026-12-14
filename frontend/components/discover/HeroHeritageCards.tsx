@@ -8,10 +8,10 @@
  *   - Native <dialog> modal video player supporting Ward 16 overview + all 6 heritage videos.
  */
 
-import { useCallback, useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type TransitionEvent as ReactTransitionEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Play, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import VideoPlayer from "@/components/heritage/museum/VideoPlayer";
@@ -188,6 +188,17 @@ const GRID_SITES: HeroHeritageSite[] = [
 ];
 
 const ALL_VIDEOS: HeroVideoItem[] = [WARD_VIDEO, FEATURED_SITE, ...GRID_SITES];
+const FEATURED_ROTATION = ["ajima", "dhara", "mhepi-ajima", "siddhi-ganesh", "koncha-dyo", "nanak-mantha"]
+  .map((id) => [FEATURED_SITE, ...GRID_SITES].find((site) => site.id === id))
+  .filter((site): site is HeroHeritageSite => site !== undefined);
+const FEATURED_INTERVAL_MS = 8000;
+const FEATURED_TRANSITION_SECONDS = 1.35;
+const THUMBNAIL_COPY_COUNT = 5;
+const THUMBNAIL_MIDDLE_COPY = 2;
+const THUMBNAIL_MIDDLE_START = FEATURED_ROTATION.length * THUMBNAIL_MIDDLE_COPY;
+const THUMBNAIL_TRACK = Array.from({ length: THUMBNAIL_COPY_COUNT }, (_, copyIndex) =>
+  FEATURED_ROTATION.map((site, rotationIndex) => ({ site, rotationIndex, copyIndex })),
+).flat();
 
 export default function HeroHeritageCards({
   selectedId,
@@ -198,8 +209,19 @@ export default function HeroHeritageCards({
 }) {
   const { isNepali } = useLanguage();
   const lang = isNepali ? "ne" : "en";
+  const prefersReducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const thumbnailViewportRef = useRef<HTMLDivElement>(null);
+  const thumbnailTrackRef = useRef<HTMLDivElement>(null);
+  const pointerStartX = useRef<number | null>(null);
   const titleId = useId();
+  const [carouselPosition, setCarouselPosition] = useState(THUMBNAIL_MIDDLE_START);
+  const [thumbnailStep, setThumbnailStep] = useState(0);
+  const [thumbnailWidth, setThumbnailWidth] = useState(0);
+  const [thumbnailTransitionEnabled, setThumbnailTransitionEnabled] = useState(false);
+
+  const featuredIndex = ((carouselPosition % FEATURED_ROTATION.length) + FEATURED_ROTATION.length) % FEATURED_ROTATION.length;
+  const featuredSite = FEATURED_ROTATION[featuredIndex] ?? FEATURED_SITE;
 
   const activeItem = selectedId
     ? ALL_VIDEOS.find((item) => item.id === selectedId) ?? WARD_VIDEO
@@ -215,6 +237,71 @@ export default function HeroHeritageCards({
   const closeModal = useCallback(() => {
     onSelectId(null);
   }, [onSelectId]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const timer = window.setInterval(() => {
+      setCarouselPosition((position) => position + 1);
+    }, FEATURED_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [prefersReducedMotion]);
+
+  const measureThumbnailStep = useCallback(() => {
+    const viewport = thumbnailViewportRef.current;
+    const track = thumbnailTrackRef.current;
+    if (!viewport || !track) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const availableWidth = viewport.getBoundingClientRect().width;
+    const width = Math.max(136, (availableWidth - gap * (FEATURED_ROTATION.length - 1)) / FEATURED_ROTATION.length);
+    setThumbnailWidth(width);
+    setThumbnailStep(width + gap);
+  }, []);
+
+  useEffect(() => {
+    measureThumbnailStep();
+    const viewport = thumbnailViewportRef.current;
+    if (!viewport || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(measureThumbnailStep);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [measureThumbnailStep]);
+
+  useEffect(() => {
+    if (thumbnailTransitionEnabled) return;
+    const frame = window.requestAnimationFrame(() => setThumbnailTransitionEnabled(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [thumbnailTransitionEnabled]);
+
+  const selectFeaturedSite = (id: string) => {
+    const targetIndex = FEATURED_ROTATION.findIndex((site) => site.id === id);
+    if (targetIndex < 0) return;
+
+    const offset = (targetIndex - featuredIndex + FEATURED_ROTATION.length) % FEATURED_ROTATION.length;
+    if (offset > 0) setCarouselPosition((position) => position + offset);
+  };
+
+  const handleThumbnailTransitionEnd = (event: ReactTransitionEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    if (carouselPosition >= THUMBNAIL_MIDDLE_START && carouselPosition < THUMBNAIL_MIDDLE_START + FEATURED_ROTATION.length) return;
+
+    const normalizedIndex = ((carouselPosition % FEATURED_ROTATION.length) + FEATURED_ROTATION.length) % FEATURED_ROTATION.length;
+    setThumbnailTransitionEnabled(false);
+    setCarouselPosition(THUMBNAIL_MIDDLE_START + normalizedIndex);
+  };
+
+  const handleThumbnailPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const startX = pointerStartX.current;
+    pointerStartX.current = null;
+    if (startX === null) return;
+
+    const delta = event.clientX - startX;
+    if (delta <= -50) setCarouselPosition((position) => position + 1);
+    else if (delta >= 50) setCarouselPosition((position) => position - 1);
+  };
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -271,7 +358,7 @@ export default function HeroHeritageCards({
         </Link>
       </div>
 
-      {/* Top wide featured banner card: Shitala Mai (Pyatho Ajima) */}
+      {/* Top wide featured banner card */}
       <motion.article
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -280,14 +367,26 @@ export default function HeroHeritageCards({
         whileTap={{ scale: 0.99 }}
         className="group relative min-h-[210px] overflow-hidden rounded-2xl border border-cream/20 bg-[#2d1b11] shadow-2xl transition-colors duration-300 hover:border-marigold/70 hover:shadow-[0_24px_50px_-16px_rgba(232,163,23,0.38)] sm:min-h-[250px] lg:min-h-[275px]"
       >
-        <Image
-          src={FEATURED_SITE.image}
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1280px) 100vw, 1280px"
-          className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-        />
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={featuredSite.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : FEATURED_TRANSITION_SECONDS, ease: "easeInOut" }}
+            className="absolute inset-0"
+            aria-hidden
+          >
+            <Image
+              src={featuredSite.image}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            />
+          </motion.div>
+        </AnimatePresence>
         <span
           className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
           aria-hidden
@@ -298,78 +397,124 @@ export default function HeroHeritageCards({
         />
 
         <Link
-          href={FEATURED_SITE.href}
+          href={featuredSite.href}
           className="absolute inset-0 flex flex-col justify-end p-5 pr-20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-7 sm:pr-24"
         >
-          <span className="mb-2 inline-flex w-fit items-center rounded-full border border-marigold/45 bg-black/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
-            {isNepali ? "प्रमुख सम्पदा" : "Featured Heritage"}
-          </span>
-          <h3 className="font-display text-2xl leading-tight text-cream sm:text-4xl">
-            {FEATURED_SITE.label[lang]}
-          </h3>
-          <p className="mt-1.5 max-w-2xl line-clamp-2 text-sm text-cream/85 sm:text-base">
-            {FEATURED_SITE.blurb[lang]}
-          </p>
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={featuredSite.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : FEATURED_TRANSITION_SECONDS, ease: "easeInOut" }}
+            >
+              <span className="mb-2 inline-flex w-fit items-center rounded-full border border-marigold/45 bg-black/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
+                {isNepali ? "प्रमुख सम्पदा" : "Featured Heritage"}
+              </span>
+              <h3 className="font-display text-2xl leading-tight text-cream sm:text-4xl">
+                {featuredSite.label[lang]}
+              </h3>
+              <p className="mt-1.5 max-w-2xl line-clamp-2 text-sm text-cream/85 sm:text-base">
+                {featuredSite.blurb[lang]}
+              </p>
+            </motion.div>
+          </AnimatePresence>
         </Link>
 
         {/* Bottom-right circle play button */}
         <button
           type="button"
-          onClick={() => openVideo(FEATURED_SITE.id)}
-          aria-label={`${isNepali ? "भिडियो चलाउनुहोस्" : "Play video"}: ${FEATURED_SITE.label[lang]}`}
+          onClick={() => openVideo(featuredSite.id)}
+          aria-label={`${isNepali ? "भिडियो चलाउनुहोस्" : "Play video"}: ${featuredSite.label[lang]}`}
           className={`${playButtonCls} absolute bottom-5 right-5 z-10 h-12 w-12 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14`}
         >
           <Play className="ml-0.5 h-5 w-5 fill-current sm:h-6 sm:w-6" aria-hidden />
         </button>
       </motion.article>
 
-      {/* Bottom 5 heritage cards */}
-      <div className="mt-4 grid grid-cols-2 gap-3.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
-        {GRID_SITES.map((site, i) => (
-          <motion.article
-            key={site.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ scale: 1.05, y: -8 }}
-            whileTap={{ scale: 0.97 }}
-            className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-cream/15 bg-[#2d1b11] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)]"
-          >
-            <Image
-              src={site.image}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <span
-              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
-              aria-hidden
-            />
+      {/* A repeated track lets all thumbnails slide together and wrap without a visible reset. */}
+      <div
+        ref={thumbnailViewportRef}
+        role="region"
+        aria-roledescription={isNepali ? "क्यारोसेल" : "carousel"}
+        aria-label={isNepali ? "वडा १६ का छ सम्पदा स्थलहरू" : "Six heritage site thumbnails"}
+        className="mt-4 touch-pan-y overflow-hidden pb-3 sm:mt-5"
+        onPointerDown={(event) => { pointerStartX.current = event.clientX; }}
+        onPointerUp={handleThumbnailPointerUp}
+        onPointerCancel={() => { pointerStartX.current = null; }}
+      >
+        <div
+          ref={thumbnailTrackRef}
+          onTransitionEnd={handleThumbnailTransitionEnd}
+          className={`flex w-max gap-3.5 sm:gap-4 lg:gap-5 ${thumbnailStep > 0 ? "opacity-100" : "opacity-0"}`}
+          style={{
+            transform: `translate3d(${-carouselPosition * thumbnailStep}px, 0, 0)`,
+            transition: thumbnailTransitionEnabled && !prefersReducedMotion
+              ? `transform ${FEATURED_TRANSITION_SECONDS}s cubic-bezier(0.22, 1, 0.36, 1)`
+              : "none",
+          }}
+        >
+          {THUMBNAIL_TRACK.map(({ site, rotationIndex, copyIndex }) => {
+            const isClone = copyIndex !== THUMBNAIL_MIDDLE_COPY;
+            const isFeatured = rotationIndex === featuredIndex;
+            return (
+              <motion.article
+                key={`${copyIndex}-${site.id}`}
+                aria-hidden={isClone ? true : undefined}
+                inert={isClone ? true : undefined}
+                initial={isClone ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: isClone ? 0 : 0.08 + rotationIndex * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ scale: 1.05, y: -8 }}
+                whileTap={{ scale: 0.97 }}
+                className={`group relative aspect-[4/5] shrink-0 overflow-hidden rounded-2xl border bg-[#2d1b11] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)] ${isFeatured ? "border-marigold" : "border-cream/15"}`}
+                style={{ width: thumbnailWidth }}
+              >
+                <Image
+                  src={site.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 136px, (max-width: 1024px) 16vw, 200px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <span
+                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
+                  aria-hidden
+                />
 
-            <Link
-              href={site.href}
-              className="absolute inset-0 flex flex-col justify-end p-3.5 pr-12 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-4 sm:pr-14"
-            >
-              <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
-                {site.label[lang]}
-              </h3>
-              <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
-                {site.blurb[lang]}
-              </p>
-            </Link>
+                <button
+                  type="button"
+                  onClick={() => selectFeaturedSite(site.id)}
+                  aria-label={`${isNepali ? "प्रमुख सम्पदाका रूपमा छान्नुहोस्" : "Feature"}: ${site.label[lang]}`}
+                  aria-pressed={isFeatured}
+                  className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-marigold"
+                />
 
-            {/* Bottom-right circle video play icon */}
-            <button
-              type="button"
-              onClick={() => openVideo(site.id)}
-              aria-label={`${isNepali ? "भिडियो चलाउनुहोस्" : "Play video"}: ${site.label[lang]}`}
-              className={`${playButtonCls} absolute bottom-3 right-3 z-10 h-9 w-9 sm:bottom-3.5 sm:right-3.5 sm:h-10 sm:w-10`}
-            >
-              <Play className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4" aria-hidden />
-            </button>
-          </motion.article>
-        ))}
+                <Link
+                  href={site.href}
+                  className="absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end p-3.5 pr-12 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-4 sm:pr-14"
+                >
+                  <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
+                    {site.label[lang]}
+                  </h3>
+                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
+                    {site.blurb[lang]}
+                  </p>
+                </Link>
+
+                {/* Bottom-right circle video play icon */}
+                <button
+                  type="button"
+                  onClick={() => openVideo(site.id)}
+                  aria-label={`${isNepali ? "भिडियो चलाउनुहोस्" : "Play video"}: ${site.label[lang]}`}
+                  className={`${playButtonCls} absolute bottom-3 right-3 z-10 h-9 w-9 sm:bottom-3.5 sm:right-3.5 sm:h-10 sm:w-10`}
+                >
+                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4" aria-hidden />
+                </button>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
 
       {/* Native modal dialog for playing heritage videos */}
