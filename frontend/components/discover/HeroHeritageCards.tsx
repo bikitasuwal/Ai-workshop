@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * components/discover/HeroHeritageCards.tsx: Netflix-inspired Ward 16 heritage showcase matching the lofi layout:
- *   - Featured full-width 22 Dhara banner card with a bottom-right circular video play button
- *   - 5 heritage cards below (Sitala Mai / Pyatho Ajima, Mhepi, Siddhi Ganesh, Nanak Mantha, Koncha Dyo)
- *     with hover pop/scale animation, rank numerals, and bottom-right circular video play buttons
+ * components/discover/HeroHeritageCards.tsx: Ward 16 heritage showcase below the hero arch:
+ *   - Featured full-width Shitala Mai (Pyatho Ajima) banner card with a bottom-right circular video play button
+ *   - 5 heritage cards below (22 Dhara, Mhepi Ajima, Siddhi Ganesh, Nanak Mantha, Koncha Dyo)
+ *     with hover pop/scale animation and bottom-right circular video play buttons (no card numbering)
  *   - Native <dialog> modal video player supporting Ward 16 overview + all 6 heritage videos.
  */
 
@@ -56,48 +56,48 @@ export const WARD_VIDEO: HeroVideoItem = {
 };
 
 const FEATURED_SITE: HeroHeritageSite = {
-  id: "dhara",
-  href: "/dhara",
-  image: "/images/22-dhara/hero.jpg",
-  label: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
+  id: "ajima",
+  href: "/ajima",
+  image: "/images/pyatho-ajima/hero.jpg",
+  label: { en: "Shitala Mai (Pyatho Ajima)", ne: "शीतलामाई (प्याठो अजिमा)" },
   blurb: {
-    en: "Twenty-two carved stone water spouts beside the Nagarjun forest — a living centre of bathing, blessing and annual festival.",
-    ne: "नागार्जुन वन छेउमा रहेका २२ वटा ढुङ्गेधारा — स्नान, आस्था र वार्षिक पर्वको जीवन्त स्थल।",
+    en: "Protective mother-goddess shrine inside the Baisdhara complex, home of the Dristi Lekhan eye-painting ritual.",
+    ne: "बाइसधारा परिसरभित्रकी संरक्षक मातृदेवीको मन्दिर, दृष्टि लेखन अनुष्ठानको पवित्र स्थल।",
   },
   video: {
-    src: "/videos/22dhara.mp4",
-    poster: "/images/22-dhara/hero.jpg",
+    src: "/videos/ajima.mp4",
+    poster: "/images/pyatho-ajima/hero.jpg",
     width: 848,
-    height: 478,
+    height: 476,
     fit: "cover",
-    title: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
+    title: { en: "Shitala Mai (Pyatho Ajima)", ne: "शीतलामाई (प्याठो अजिमा)" },
     caption: {
-      en: "The spouts in motion at Balaju Baisdhara.",
-      ne: "बालाजु बाइसधाराका चलायमान धाराहरू।",
+      en: "A short clip from the Pyatho Ajima (Shitala Mai) shrine.",
+      ne: "प्याठो अजिमा (शीतलामाई) मन्दिरको छोटो भिडियो।",
     },
   },
 };
 
 const GRID_SITES: HeroHeritageSite[] = [
   {
-    id: "ajima",
-    href: "/ajima",
-    image: "/images/pyatho-ajima/hero.jpg",
-    label: { en: "Sitala Mai · Pyatho Ajima", ne: "शीतलामाई · प्याठो अजिमा" },
+    id: "dhara",
+    href: "/dhara",
+    image: "/images/22-dhara/hero.jpg",
+    label: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
     blurb: {
-      en: "Protective mother-goddess shrine in Baisdhara",
-      ne: "बाइसधारास्थित संरक्षक मातृदेवीको मन्दिर",
+      en: "Twenty-two carved stone spouts beside Nagarjun forest",
+      ne: "नागार्जुन वन छेउका २२ वटा ढुङ्गेधारा",
     },
     video: {
-      src: "/videos/ajima.mp4",
-      poster: "/images/pyatho-ajima/hero.jpg",
+      src: "/videos/22dhara.mp4",
+      poster: "/images/22-dhara/hero.jpg",
       width: 848,
-      height: 476,
+      height: 478,
       fit: "cover",
-      title: { en: "Pyatho Ajima (Sitala Mai)", ne: "प्याठो अजिमा (शीतलामाई)" },
+      title: { en: "22 Dhara (Baisdhara)", ne: "२२ धारा (बैसधारा)" },
       caption: {
-        en: "A short clip from the Pyatho Ajima shrine.",
-        ne: "प्याठो अजिमा मन्दिरको छोटो भिडियो।",
+        en: "The spouts in motion at Balaju Baisdhara.",
+        ne: "बालाजु बाइसधाराका चलायमान धाराहरू।",
       },
     },
   },
@@ -201,11 +201,16 @@ export default function HeroHeritageCards({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  const activeItem = selectedId ? ALL_VIDEOS.find((item) => item.id === selectedId) ?? WARD_VIDEO : null;
+  const activeItem = selectedId
+    ? ALL_VIDEOS.find((item) => item.id === selectedId) ?? WARD_VIDEO
+    : null;
 
-  const openVideo = useCallback((id: string) => {
-    onSelectId(id);
-  }, [onSelectId]);
+  const openVideo = useCallback(
+    (id: string) => {
+      onSelectId(id);
+    },
+    [onSelectId],
+  );
 
   const closeModal = useCallback(() => {
     onSelectId(null);
@@ -246,7 +251,7 @@ export default function HeroHeritageCards({
   }, []);
 
   const playButtonCls =
-    "grid place-items-center rounded-full border-2 border-cream/85 bg-black/55 text-cream backdrop-blur-sm transition duration-300 hover:scale-110 hover:border-marigold hover:bg-marigold hover:text-wood focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold";
+    "grid place-items-center rounded-full border-2 border-cream/85 bg-black/50 text-cream backdrop-blur-sm transition duration-300 hover:scale-110 hover:border-marigold hover:bg-marigold hover:text-wood focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold";
 
   return (
     <section
@@ -260,20 +265,20 @@ export default function HeroHeritageCards({
 
         <Link
           href="/places"
-          className="relative shrink-0 text-[13px] font-semibold text-cream/80 transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] hover:text-marigold"
+          className="relative shrink-0 text-[13px] font-semibold text-cream/85 transition-colors after:absolute after:-inset-y-2 after:inset-x-0 after:content-[''] hover:text-marigold"
         >
           {isNepali ? "सबै स्थलहरू" : "All 6 places"} →
         </Link>
       </div>
 
-      {/* Top wide featured banner card: 22 Dhara */}
+      {/* Top wide featured banner card: Shitala Mai (Pyatho Ajima) */}
       <motion.article
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         whileHover={{ scale: 1.015, y: -4 }}
         whileTap={{ scale: 0.99 }}
-        className="group relative min-h-[220px] overflow-hidden rounded-2xl border border-cream/15 bg-[#190f0a] shadow-2xl transition-colors duration-300 hover:border-marigold/65 hover:shadow-[0_24px_50px_-16px_rgba(232,163,23,0.4)] sm:min-h-[260px] lg:min-h-[290px]"
+        className="group relative min-h-[210px] overflow-hidden rounded-2xl border border-cream/20 bg-[#2d1b11] shadow-2xl transition-colors duration-300 hover:border-marigold/70 hover:shadow-[0_24px_50px_-16px_rgba(232,163,23,0.38)] sm:min-h-[250px] lg:min-h-[275px]"
       >
         <Image
           src={FEATURED_SITE.image}
@@ -284,11 +289,11 @@ export default function HeroHeritageCards({
           className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
         />
         <span
-          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
           aria-hidden
         />
         <span
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/25 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/20 to-transparent"
           aria-hidden
         />
 
@@ -296,13 +301,13 @@ export default function HeroHeritageCards({
           href={FEATURED_SITE.href}
           className="absolute inset-0 flex flex-col justify-end p-5 pr-20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-7 sm:pr-24"
         >
-          <span className="mb-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-marigold/40 bg-black/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
-            {isNepali ? "प्रमुख सम्पदा · ०१" : "Featured Heritage · 01"}
+          <span className="mb-2 inline-flex w-fit items-center rounded-full border border-marigold/45 bg-black/45 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-marigold backdrop-blur-sm">
+            {isNepali ? "प्रमुख सम्पदा" : "Featured Heritage"}
           </span>
           <h3 className="font-display text-2xl leading-tight text-cream sm:text-4xl">
             {FEATURED_SITE.label[lang]}
           </h3>
-          <p className="mt-1.5 max-w-2xl line-clamp-2 text-sm text-cream/80 sm:text-base">
+          <p className="mt-1.5 max-w-2xl line-clamp-2 text-sm text-cream/85 sm:text-base">
             {FEATURED_SITE.blurb[lang]}
           </p>
         </Link>
@@ -318,7 +323,7 @@ export default function HeroHeritageCards({
         </button>
       </motion.article>
 
-      {/* Bottom 5 heritage cards matching the lofi wireframe + Netflix pop hover */}
+      {/* Bottom 5 heritage cards */}
       <div className="mt-4 grid grid-cols-2 gap-3.5 sm:mt-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
         {GRID_SITES.map((site, i) => (
           <motion.article
@@ -328,7 +333,7 @@ export default function HeroHeritageCards({
             transition={{ delay: 0.08 + i * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ scale: 1.05, y: -8 }}
             whileTap={{ scale: 0.97 }}
-            className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-cream/15 bg-[#190f0a] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)]"
+            className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-cream/15 bg-[#2d1b11] shadow-xl transition-colors duration-300 hover:z-10 hover:border-marigold/75 hover:shadow-[0_24px_42px_-14px_rgba(232,163,23,0.48)]"
           >
             <Image
               src={site.image}
@@ -338,17 +343,9 @@ export default function HeroHeritageCards({
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
             <span
-              className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/10"
+              className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
               aria-hidden
             />
-
-            {/* Stylized Netflix-inspired rank numeral */}
-            <span
-              aria-hidden
-              className="font-display pointer-events-none absolute left-2.5 top-2 select-none text-5xl font-bold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(250,243,227,0.55)] drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] transition-all duration-300 group-hover:scale-105 group-hover:[-webkit-text-stroke:1.5px_#e8a317] sm:text-6xl"
-            >
-              {i + 1}
-            </span>
 
             <Link
               href={site.href}
@@ -357,7 +354,7 @@ export default function HeroHeritageCards({
               <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
                 {site.label[lang]}
               </h3>
-              <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/75">
+              <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
                 {site.blurb[lang]}
               </p>
             </Link>

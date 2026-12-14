@@ -43,9 +43,26 @@ export default function Footer() {
               {t("common.siteTitle", "बालाजु सम्पदा")}
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/65">{t("components.footer.intro")}</p>
-            {/* RatnaInTech logo (white background, so it sits on a white tile) */}
-            <div className="mt-6 inline-flex rounded-xl bg-white px-3 py-2">
-              <Image src="/media/logo-ratnaintech.png" alt="RatnaInTech" width={1132} height={243} className="h-7 w-auto" />
+            {/* Kathmandu Ward 16 and RatnaInTech partner logos (white backgrounds, so they sit on white tiles) */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="inline-flex h-12 items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm">
+                <Image
+                  src="/media/logo-ward16.png"
+                  alt="Kathmandu Metropolitan City Ward 16"
+                  width={359}
+                  height={409}
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+              <div className="inline-flex h-12 items-center rounded-xl bg-white px-3 py-2 shadow-sm">
+                <Image
+                  src="/media/logo-ratnaintech.png"
+                  alt="RatnaInTech"
+                  width={1132}
+                  height={243}
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
             </div>
           </div>
 
