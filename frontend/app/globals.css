@@ -198,6 +198,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 .video-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }
 .video-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 2px solid var(--marigold); }
 
+/* prevent page scroll behind native modal dialogs */
+dialog:modal { overscroll-behavior: contain; }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
 /* Nani (chatbot guide): a gentle bob-and-tilt on the floating button. Static for reduced motion. */
 @keyframes nani-bob {
   0%,

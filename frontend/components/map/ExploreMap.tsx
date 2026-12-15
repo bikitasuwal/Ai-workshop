@@ -174,46 +174,50 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
         }
         : emptyGeo;
 
+    const attempt = () => {
+      const existing = map.getSource('ward16-route') as maplibregl.GeoJSONSource | undefined;
+      try {
+        if (existing) {
+          existing.setData(geo);
+          console.debug('[ward16-map] route source updated, coords:', route?.coordinates.length ?? 0);
+        } else {
+          map.addSource('ward16-route', { type: 'geojson', data: geo });
+          map.addLayer({
+            id: 'ward16-route-outline',
+            type: 'line',
+            source: 'ward16-route',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': '#2563EB', 'line-width': 6, 'line-opacity': 0.92 },
+          });
+          map.addLayer({
+            id: 'ward16-route-dash',
+            type: 'line',
+            source: 'ward16-route',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: {
+              'line-color': '#BFDBFE',
+              'line-width': 2.5,
+              'line-dasharray': [2, 2],
+              'line-opacity': 0.95,
+            },
+          });
+          console.debug('[ward16-map] route source + layers added');
+        }
+      } catch (err) {
+        console.error('[ward16-map] failed to draw route layer:', err);
+      }
+    };
+
     if (!map.isStyleLoaded()) {
       console.debug('[ward16-map] style not loaded — deferring route draw until idle');
       map.once('idle', () => {
         if (mapInstanceRef.current !== map) return;
-        syncRouteToMap(map, route);
+        attempt();
       });
       return;
     }
 
-    const existing = map.getSource('ward16-route') as maplibregl.GeoJSONSource | undefined;
-    try {
-      if (existing) {
-        existing.setData(geo);
-        console.debug('[ward16-map] route source updated, coords:', route?.coordinates.length ?? 0);
-      } else {
-        map.addSource('ward16-route', { type: 'geojson', data: geo });
-        map.addLayer({
-          id: 'ward16-route-outline',
-          type: 'line',
-          source: 'ward16-route',
-          layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: { 'line-color': '#B83A24', 'line-width': 6, 'line-opacity': 0.92 },
-        });
-        map.addLayer({
-          id: 'ward16-route-dash',
-          type: 'line',
-          source: 'ward16-route',
-          layout: { 'line-join': 'round', 'line-cap': 'round' },
-          paint: {
-            'line-color': '#F7D27A',
-            'line-width': 2.5,
-            'line-dasharray': [2, 2],
-            'line-opacity': 0.95,
-          },
-        });
-        console.debug('[ward16-map] route source + layers added');
-      }
-    } catch (err) {
-      console.error('[ward16-map] failed to draw route layer:', err);
-    }
+    attempt();
   }, []);
 
   const calculateAndShowRoute = useCallback(
@@ -340,6 +344,97 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
       .addTo(map);
   }, [userPos, isManualStart]);
 
+  // Ward 16 administrative boundary — OpenStreetMap relation 16110486 (ODbL), /data/ward16.json
+  const addWardBoundary = useCallback(() => {
+    const map = mapInstanceRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    fetch('/data/ward16.json')
+      .then((r) => {
+        if (!r.ok) throw new Error(`ward16.json ${r.status}`);
+        return r.json();
+      })
+      .then((feature: GeoJSON.Feature) => {
+        if (map.getSource('ward16-boundary')) return;
+        const ring: number[][] =
+          (feature?.geometry as GeoJSON.Polygon | undefined)?.coordinates?.[0] ?? [];
+        const labelPoint =
+          ring.length > 2
+            ? {
+                type: 'Feature' as const,
+                geometry: {
+                  type: 'Point' as const,
+                  coordinates: [
+                    ring.reduce((a, c) => a + c[0], 0) / ring.length,
+                    ring.reduce((a, c) => a + c[1], 0) / ring.length,
+                  ],
+                },
+                properties: { kind: 'label', name: 'Ward 16' },
+              }
+            : null;
+        const fc: GeoJSON.FeatureCollection = {
+          type: 'FeatureCollection',
+          features: [
+            { ...feature, properties: { ...(feature.properties ?? {}), kind: 'boundary' } },
+            ...(labelPoint ? [labelPoint] : []),
+          ],
+        };
+        map.addSource('ward16-boundary', { type: 'geojson', data: fc });
+        map.addLayer({
+          id: 'ward16-fill',
+          type: 'fill',
+          source: 'ward16-boundary',
+          filter: ['==', ['get', 'kind'], 'boundary'],
+          paint: { 'fill-color': '#B83A24', 'fill-opacity': 0.04 },
+        });
+        map.addLayer({
+          id: 'ward16-line',
+          type: 'line',
+          source: 'ward16-boundary',
+          filter: ['==', ['get', 'kind'], 'boundary'],
+          paint: {
+            'line-color': '#8E2B20',
+            'line-width': 4,
+            'line-opacity': 0.95,
+          },
+        });
+        if (labelPoint) {
+          map.addLayer({
+            id: 'ward16-label',
+            type: 'symbol',
+            source: 'ward16-boundary',
+            filter: ['==', ['get', 'kind'], 'label'],
+            layout: {
+              'text-field': 'Ward 16',
+              'text-size': 13,
+              'text-font': ['Open Sans Semibold', 'Arial Unicode MS Regular'],
+            },
+            paint: {
+              'text-color': '#8E2B20',
+              'text-halo-color': '#F7EFE2',
+              'text-halo-width': 1.5,
+            },
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+    if (map.isStyleLoaded()) {
+      addWardBoundary();
+    } else {
+      map.once('load', addWardBoundary);
+      map.once('idle', addWardBoundary);
+    }
+    return () => {
+      map.off('load', addWardBoundary);
+      map.off('idle', addWardBoundary);
+    };
+  }, [addWardBoundary]);
+
   // Sync Active Pedestrian Route onto MapLibre + re-sync on style reload
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -367,12 +462,15 @@ export const RealWorldMap: React.FC<RealWorldMapProps> = ({
   useEffect(() => {
     const map = mapInstanceRef.current;
     if (!map) return;
-    const reapply = () => syncRouteToMap(map, activeRoute);
+    const reapply = () => {
+      syncRouteToMap(map, activeRoute);
+      addWardBoundary();
+    };
     map.on('styledata', reapply);
     return () => {
       map.off('styledata', reapply);
     };
-  }, [activeRoute, syncRouteToMap]);
+  }, [activeRoute, syncRouteToMap, addWardBoundary]);
 
   // Sync the 4 Main GPS Destination Markers
   useEffect(() => {
