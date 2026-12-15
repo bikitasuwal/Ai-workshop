@@ -71,9 +71,9 @@ export default function NavbarShell({ links }: { links: NavLink[] }) {
           aria-label={t("nav.homeLink", "Balaju Living Heritage — go to the homepage")}
           className="group flex shrink-0 items-center gap-2.5 leading-none"
         >
-          {/* Kathmandu Metropolitan City, Ward 16 emblem (the logo file has a white background, so it sits on a white tile) */}
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-marigold/50 bg-white p-0.5 shadow-inner transition-all duration-200 group-hover:border-marigold">
-            <Image src="/media/logo-ward16.png" alt="" width={359} height={409} priority className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-105" />
+          {/* Kathmandu Metropolitan City, Ward 16 Living Cultural Heritage circular emblem */}
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-marigold/60 bg-cream shadow-md transition-all duration-200 group-hover:border-marigold">
+            <Image src="/media/logo-ward16-heritage.jpg" alt="" width={1024} height={1024} priority className="h-full w-full scale-[1.06] object-cover transition-transform duration-200 group-hover:scale-110" />
           </div>
           <div className="flex flex-col">
             <span className="font-display text-xl text-marigold transition-colors duration-200 group-hover:text-cream">
