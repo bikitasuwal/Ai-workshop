@@ -130,7 +130,13 @@ export const en = {
       eyebrow: "Overview",
       headingLead: "More than a ward.",
       headingAccent: "A living story of culture, community, and heritage.",
-      p1: "Ward 16 of Kathmandu Metropolitan City is located in the northern-central part of Kathmandu and includes areas such as Balaju, Sorakhutte, and Mhepi. The ward is home to several culturally and historically significant sites, including Mhepi Temple, Siddhi Ganesh Temple, Balaju Baisdhara (22 Dhara), and other traditional religious and community spaces. Its heritage reflects the cultural, religious, and social traditions of the Kathmandu Valley, particularly Newar culture. Alongside its historical identity, Ward 16 is a growing urban area where heritage conservation, urban development, and community participation are important concerns.",
+      p1: `Ward No. 16 is the largest ward of Kathmandu Metropolitan City in terms of geographical area. Located in the northwestern part of Kathmandu, it brings together traditional settlements, religious landmarks, green spaces and growing urban neighbourhoods. Areas such as Balaju, Mhepi, Nayabazar, Paknajol and Sorakhutte reflect the ward’s diverse character and close connection to the wider cultural life of the Kathmandu Valley. The ward’s identity is shaped by both its natural surroundings and its long-standing community traditions.
+
+The green landscapes around the Nagarjun and Raniban forest areas contribute to the wider environment of this part of the valley. These forested hills provide a contrast to the busy urban neighbourhoods, support local biodiversity and offer residents and visitors places for nature, recreation and quiet reflection. Their presence also highlights the importance of protecting green spaces as the city continues to grow.
+
+Balaju is especially known for Balaju Baisdhara, popularly called 22 Dhara, a historic water heritage site within Balaju Park. The stone spouts and the annual Baisdhara Mela remain closely connected with local memory, religious practice and community gatherings. Other important cultural and religious places in the ward include Mhepi Temple, Siddhi Ganesh Temple and neighbourhood shrines, courtyards and traditional gathering spaces. Festivals, jatras and community activities continue to keep these traditions alive, particularly within Newar cultural life.
+
+At the same time, Ward No. 16 is changing through urban development, new housing, businesses and improved infrastructure. Balancing this growth with the protection of historic places, natural surroundings and local traditions is an important shared responsibility. The ward’s heritage is not limited to monuments; it also lives through its people, everyday practices, festivals and the stories passed from one generation to the next.`,
       place: "Balaju · Kathmandu",
     },
     about: {
