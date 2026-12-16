@@ -12,7 +12,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Reveal } from "@/components/ui";
-import NarrateButton from "@/components/ui/NarrateButton";
 
 interface Ward16DescriptionProps {
   variant?: "home" | "dhara";
@@ -76,20 +75,6 @@ export default function Ward16Description({
     "बालाजु बाइसधारा वडा नं. १६ को सबैभन्दा परिचित सम्पदाहरूमध्ये एक हो, जसले यस क्षेत्रको परम्परागत जलसम्पदालाई धार्मिक तथा सांस्कृतिक पहिचानसँग जोड्दछ।"
   );
 
-  const narration = [
-    tr("Ward 16.", "वडा नं. १६।"),
-    intro,
-    natureHead + ".",
-    nature,
-    parkHead + ".",
-    park,
-    heritageHead + ".",
-    heritage,
-    urbanHead + ".",
-    urban,
-    ...(variant === "dhara" ? [noteHead + ".", note] : []),
-  ].join(" ");
-
   return (
     <section className="space-y-8">
       <Reveal className="space-y-2 text-center">
@@ -131,11 +116,6 @@ export default function Ward16Description({
               <span className="font-deva text-lg text-wood/70">
                 काठमाडौँ महानगरपालिका
               </span>
-
-              <NarrateButton
-                text={narration}
-                className="ml-auto self-center"
-              />
             </div>
 
             <figure className="mx-auto w-full max-w-xs sm:float-right sm:mb-3 sm:ml-6 sm:mt-1 sm:w-64 lg:w-72">

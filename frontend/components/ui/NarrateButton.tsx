@@ -1,150 +1,171 @@
 "use client";
 
-/**
- * components/ui/NarrateButton.tsx
- *
- * A speaker button that reads a piece of text aloud, using the browser's own
- * text-to-speech (the Web Speech API). Nothing is uploaded and no audio files are needed.
- * Click once to listen, click again to stop.
- *
- * The voice comes from the visitor's device, so how it sounds (and whether a Nepali voice
- * exists at all) depends on their browser and operating system.
- */
-
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 type Props = {
-  /** What to read. Headings can be ended with a full stop so the voice pauses. */
-  text: string;
+  /** Omit text to read the visible text inside the page's main content. */
+  text?: string;
   className?: string;
 };
 
-/** Browsers cut off long utterances, so the text is read a sentence or two at a time. */
+type PlaybackState = "idle" | "speaking" | "paused";
+
 function toChunks(text: string, max = 220): string[] {
   const sentences = text.replace(/\s+/g, " ").trim().match(/[^.!?।]+[.!?।]*\s*/g) ?? [text];
   const chunks: string[] = [];
-  let cur = "";
-  for (const s of sentences) {
-    if ((cur + s).length > max && cur) {
-      chunks.push(cur.trim());
-      cur = s;
+  let current = "";
+  for (const sentence of sentences) {
+    if ((current + sentence).length > max && current) {
+      chunks.push(current.trim());
+      current = sentence;
     } else {
-      cur += s;
+      current += sentence;
     }
   }
-  if (cur.trim()) chunks.push(cur.trim());
+  if (current.trim()) chunks.push(current.trim());
   return chunks;
 }
 
-/** Best available voice for a language code like "en-US" or "ne-NP". */
 function pickVoice(voices: SpeechSynthesisVoice[], lang: string): SpeechSynthesisVoice | undefined {
   const base = lang.split("-")[0].toLowerCase();
   return (
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith(base))
+    voices.find((voice) => voice.lang.toLowerCase() === lang.toLowerCase()) ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith(base))
   );
 }
 
 export default function NarrateButton({ text, className = "" }: Props) {
   const { isNepali } = useLanguage();
-  const [speaking, setSpeaking] = useState(false);
+  const [playback, setPlayback] = useState<PlaybackState>("idle");
   const [note, setNote] = useState("");
-  // False on the server and on browsers without speech support, so the button simply does not appear there.
   const supported = useSyncExternalStore(
     () => () => {},
     () => "speechSynthesis" in window,
     () => false,
   );
-  const token = useRef(0); // lets an old reading be ignored once the visitor stops or changes language
+  const token = useRef(0);
+  const previousSettings = useRef({ isNepali, text });
 
   const stop = useCallback(() => {
     token.current += 1;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    setSpeaking(false);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setPlayback("idle");
   }, []);
 
-  // Stop when the page is left, or when the language (and so the text) changes.
-  useEffect(() => stop, [stop, text]);
+  useEffect(() => {
+    if (previousSettings.current.isNepali !== isNepali || previousSettings.current.text !== text) {
+      previousSettings.current = { isNepali, text };
+      stop();
+    }
+  }, [isNepali, text, stop]);
 
-  const start = () => {
+  useEffect(
+    () => () => {
+      token.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    },
+    [],
+  );
+
+  const play = () => {
     if (!supported) return;
+    const content = text ?? document.getElementById("main-content")?.innerText ?? "";
+    const chunks = toChunks(content);
+    if (!chunks.length) {
+      setNote(isNepali ? "पढ्न मिल्ने पृष्ठ सामग्री भेटिएन।" : "No visible page content to read.");
+      return;
+    }
+
     const synth = window.speechSynthesis;
     synth.cancel();
     setNote("");
 
-    const lang = isNepali ? "ne-NP" : "en-US";
+    const requestedLang = isNepali ? "ne-NP" : "en-US";
     const voices = synth.getVoices();
-    let voice = pickVoice(voices, lang);
-    let spokenLang = lang;
+    let voice = pickVoice(voices, requestedLang);
     if (!voice && isNepali) {
-      // Many devices have no Nepali voice. Hindi shares the Devanagari script and reads it reasonably.
       voice = pickVoice(voices, "hi-IN");
       if (voice) {
-        spokenLang = "hi-IN";
-        setNote("नेपाली आवाज फेला परेन, हिन्दी आवाज प्रयोग गरियो।");
-      } else if (voices.length) {
-        setNote("यो उपकरणमा नेपाली आवाज उपलब्ध छैन।");
-        return;
+        setNote("नेपाली आवाज उपलब्ध छैन; हिन्दी आवाज प्रयोग गरिँदैछ।");
+      } else {
+        setNote("नेपाली आवाज उपलब्ध छैन; उपकरणको पूर्वनिर्धारित आवाज प्रयोग गरिँदैछ।");
       }
+    } else if (!voice) {
+      setNote("No matching voice is available; using your device's default voice.");
     }
 
     const mine = ++token.current;
-    const chunks = toChunks(text);
-    setSpeaking(true);
-    chunks.forEach((chunk, i) => {
-      const u = new SpeechSynthesisUtterance(chunk);
-      u.lang = voice?.lang ?? spokenLang;
-      if (voice) u.voice = voice;
-      u.rate = 0.95;
-      if (i === chunks.length - 1) {
-        u.onend = () => token.current === mine && setSpeaking(false);
+    setPlayback("speaking");
+    const speakChunk = (index: number) => {
+      if (token.current !== mine) return;
+      if (index >= chunks.length) {
+        setPlayback("idle");
+        return;
       }
-      u.onerror = () => token.current === mine && setSpeaking(false);
-      synth.speak(u);
-    });
+      const utterance = new SpeechSynthesisUtterance(chunks[index]);
+      utterance.lang = voice?.lang ?? requestedLang;
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.95;
+      utterance.onend = () => speakChunk(index + 1);
+      utterance.onerror = () => {
+        if (token.current === mine) {
+          setPlayback("idle");
+          setNote(isNepali ? "आवाज चलाउन सकिएन।" : "Audio playback could not start.");
+        }
+      };
+      synth.speak(utterance);
+    };
+    speakChunk(0);
+  };
+
+  const pauseResume = () => {
+    if (playback === "speaking") {
+      window.speechSynthesis.pause();
+      setPlayback("paused");
+    } else if (playback === "paused") {
+      window.speechSynthesis.resume();
+      setPlayback("speaking");
+    }
   };
 
   if (!supported) return null;
 
-  const label = speaking
-    ? isNepali ? "सुन्न रोक्नुहोस्" : "Stop listening"
-    : isNepali ? "सुन्नुहोस्" : "Listen";
+  const labels = isNepali
+    ? { play: "पढ्नुहोस्", pause: "रोक्नुहोस्", resume: "फेरि सुरु", stop: "बन्द गर्नुहोस्" }
+    : { play: "Play", pause: "Pause", resume: "Resume", stop: "Stop" };
+  const buttonClass =
+    "inline-flex min-h-11 items-center justify-center rounded-full border border-brick/40 bg-cream px-3 text-xs font-semibold text-brick transition hover:border-brick disabled:cursor-not-allowed disabled:opacity-50 active:scale-95 sm:px-4 sm:text-sm";
 
   return (
-    <div className={`flex flex-col items-end gap-1 ${className}`}>
-      <button
-        type="button"
-        onClick={speaking ? stop : start}
-        aria-pressed={speaking}
-        aria-label={label}
-        title={label}
-        className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 px-4 text-sm font-semibold transition active:scale-95 ${
-          speaking ? "border-brick bg-brick text-cream" : "border-brick/40 bg-cream text-brick hover:border-brick"
-        }`}
+    <div className={`flex max-w-full flex-col items-start gap-1 ${className}`}>
+      <div
+        role="group"
+        aria-label={isNepali ? "पृष्ठ पढ्ने नियन्त्रण" : "Read aloud controls"}
+        className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-wood/15 bg-cream/95 p-2 shadow-lg backdrop-blur-sm sm:gap-2"
       >
-        {speaking ? (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-            <rect x="6" y="6" width="12" height="12" rx="2" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-          </svg>
-        )}
-        <span>{label}</span>
-        {speaking && (
-          <span className="flex h-4 items-end gap-0.5" aria-hidden>
-            {[0, 1, 2].map((i) => (
-              <span key={i} className="w-0.5 animate-pulse rounded-full bg-cream" style={{ height: `${8 + i * 4}px`, animationDelay: `${i * 0.15}s` }} />
-            ))}
-          </span>
-        )}
-      </button>
+        <button type="button" onClick={play} disabled={playback !== "idle"} className={buttonClass}>
+          {labels.play}
+        </button>
+        <button
+          type="button"
+          onClick={pauseResume}
+          disabled={playback === "idle"}
+          aria-label={playback === "paused" ? labels.resume : labels.pause}
+          className={buttonClass}
+        >
+          {playback === "paused" ? labels.resume : labels.pause}
+        </button>
+        <button type="button" onClick={stop} disabled={playback === "idle"} className={buttonClass}>
+          {labels.stop}
+        </button>
+      </div>
       {note && (
-        <p role="status" className="max-w-[16rem] text-right text-[11px] leading-snug text-wood/60">
+        <p role="status" className="max-w-[18rem] rounded-lg bg-cream/95 px-2 py-1 text-[11px] leading-snug text-wood/70 shadow">
           {note}
         </p>
       )}

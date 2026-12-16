@@ -15,13 +15,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Reveal } from "@/components/ui";
-import NarrateButton from "@/components/ui/NarrateButton";
 
 export default function AjimaDescription() {
   const { isNepali } = useLanguage();
   const tr = (en: string, ne: string) => (isNepali ? ne : en);
 
-  // The description, written once. It is shown below and also read aloud by the listen button.
   const intro = tr(
     "Pyatho Ajima is a Newar shrine to a protective mother goddess in Balaju, in Ward 16 of Kathmandu Metropolitan City. Local reporting places it inside the historic Balaju Baisdhara Park complex, beside the Nagarjun forest and close to the 22 Dhara water spouts.",
     "प्याठो अजिमा काठमाडौँ महानगरपालिका वडा नं. १६ को बालाजुमा रहेको रक्षक मातृदेवीको नेवार मन्दिर हो। स्थानीय समाचारअनुसार यो नागार्जुन जङ्गलनजिक, २२ धारा नजिकै ऐतिहासिक बालाजु बैसधारा पार्क परिसरभित्र पर्छ।",
@@ -40,10 +38,6 @@ export default function AjimaDescription() {
     "Members of the Pũ (Chitrakar) community’s Guthi are described as painting the eyes of the goddess in a ritual called Dristi Lekhan. The exact procedure should be confirmed with the artists and the Guthi, and the ritual should not be assumed to be open to photography.",
     "पौ (चित्रकार) समुदायको गुठीका सदस्यहरूले दृष्टि लेखन भनिने अनुष्ठानमा देवीका आँखा लेख्ने वर्णन गरिएको छ। यसको सही विधि कलाकार र गुठीसँग पुष्टि गर्नुपर्छ, र यो अनुष्ठान फोटो खिच्न खुला छ भनी मान्नु हुँदैन।",
   );
-  // Headings end with a full stop so the voice pauses after them.
-  const stop = isNepali ? "।" : ".";
-  const narration = [tr("Pyatho Ajima.", "प्याठो अजिमा।"), intro, ajimaHead + stop, ajimaText, worshipHead + stop, worship1, worship2].join(" ");
-
   return (
     <section className="space-y-8">
       <Reveal className="space-y-2 text-center">
@@ -67,7 +61,6 @@ export default function AjimaDescription() {
                 <span className="font-display text-xl text-marigold">◈</span>
                 <h3 className="font-display text-2xl font-bold text-brick">Pyatho Ajima</h3>
                 <span className="font-deva text-lg text-wood/70">प्याठो अजिमा</span>
-                <NarrateButton text={narration} className="ml-auto self-center" />
               </div>
               <p className="-mt-1 text-xs italic text-wood/60">
                 {tr(
