@@ -55,6 +55,17 @@ export const WARD_VIDEO: HeroVideoItem = {
   },
 };
 
+const WARD_SITE: HeroHeritageSite = {
+  ...WARD_VIDEO,
+  href: "/about",
+  image: "/images/logo/kathmandu-metro-logo.webp",
+  label: { en: "Kathmandu Ward No. 16", ne: "काठमाडौँ वडा नं. १६" },
+  blurb: {
+    en: "A community archive of Ward 16, Balaju, built to record, respect and pass on what its people already keep alive.",
+    ne: "बालाजु वडा नं. १६ को सामुदायिक अभिलेख, जनताले जीवित राखेका कुरा अभिलेख गर्न, सम्मान गर्न र अर्को पुस्तालाई सुम्पन बनाइएको।",
+  },
+};
+
 const FEATURED_SITE: HeroHeritageSite = {
   id: "ajima",
   href: "/ajima",
@@ -188,11 +199,12 @@ const GRID_SITES: HeroHeritageSite[] = [
 ];
 
 const ALL_VIDEOS: HeroVideoItem[] = [WARD_VIDEO, FEATURED_SITE, ...GRID_SITES];
-const FEATURED_ROTATION = ["ajima", "dhara", "mhepi-ajima", "siddhi-ganesh", "koncha-dyo", "nanak-mantha"]
-  .map((id) => [FEATURED_SITE, ...GRID_SITES].find((site) => site.id === id))
+const FEATURED_ROTATION = ["ajima", "dhara", "mhepi-ajima", "siddhi-ganesh", "koncha-dyo", "nanak-mantha", "ward-16"]
+  .map((id) => [FEATURED_SITE, ...GRID_SITES, WARD_SITE].find((site) => site.id === id))
   .filter((site): site is HeroHeritageSite => site !== undefined);
 const FEATURED_INTERVAL_MS = 8000;
 const FEATURED_TRANSITION_SECONDS = 1.35;
+const VISIBLE_THUMBNAIL_COUNT = 6;
 const THUMBNAIL_COPY_COUNT = 5;
 const THUMBNAIL_MIDDLE_COPY = 2;
 const THUMBNAIL_MIDDLE_START = FEATURED_ROTATION.length * THUMBNAIL_MIDDLE_COPY;
@@ -255,7 +267,7 @@ export default function HeroHeritageCards({
 
     const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
     const availableWidth = viewport.getBoundingClientRect().width;
-    const width = Math.max(136, (availableWidth - gap * (FEATURED_ROTATION.length - 1)) / FEATURED_ROTATION.length);
+    const width = Math.max(136, (availableWidth - gap * (VISIBLE_THUMBNAIL_COUNT - 1)) / VISIBLE_THUMBNAIL_COUNT);
     setThumbnailWidth(width);
     setThumbnailStep(width + gap);
   }, []);
@@ -437,7 +449,7 @@ export default function HeroHeritageCards({
         ref={thumbnailViewportRef}
         role="region"
         aria-roledescription={isNepali ? "क्यारोसेल" : "carousel"}
-        aria-label={isNepali ? "वडा १६ का छ सम्पदा स्थलहरू" : "Six heritage site thumbnails"}
+        aria-label={isNepali ? "वडा १६ का सात सम्पदा स्थलहरू" : "Seven heritage site thumbnails"}
         className="mt-4 touch-pan-y overflow-hidden pb-3 sm:mt-5"
         onPointerDown={(event) => { pointerStartX.current = event.clientX; }}
         onPointerUp={handleThumbnailPointerUp}
@@ -457,6 +469,7 @@ export default function HeroHeritageCards({
           {THUMBNAIL_TRACK.map(({ site, rotationIndex, copyIndex }) => {
             const isClone = copyIndex !== THUMBNAIL_MIDDLE_COPY;
             const isFeatured = rotationIndex === featuredIndex;
+            const isWardCard = site.id === WARD_SITE.id;
             return (
               <motion.article
                 key={`${copyIndex}-${site.id}`}
@@ -475,32 +488,51 @@ export default function HeroHeritageCards({
                   alt=""
                   fill
                   sizes="(max-width: 640px) 136px, (max-width: 1024px) 16vw, 200px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  className={`${isWardCard ? "bg-white object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-110`}
                 />
                 <span
                   className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
                   aria-hidden
                 />
 
-                <button
-                  type="button"
-                  onClick={() => selectFeaturedSite(site.id)}
-                  aria-label={`${isNepali ? "प्रमुख सम्पदाका रूपमा छान्नुहोस्" : "Feature"}: ${site.label[lang]}`}
-                  aria-pressed={isFeatured}
-                  className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-marigold"
-                />
-
-                <Link
-                  href={site.href}
-                  className="absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end p-3.5 pr-12 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-4 sm:pr-14"
-                >
-                  <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
-                    {site.label[lang]}
-                  </h3>
-                  <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
-                    {site.blurb[lang]}
-                  </p>
-                </Link>
+                {isWardCard ? (
+                  <>
+                    <Link
+                      href={site.href}
+                      aria-label={`${isNepali ? "वडा नं. १६ बारेमा जान्नुहोस्" : "About"}: ${site.label[lang]}`}
+                      className="absolute inset-0 z-[1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-marigold"
+                    />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end p-3.5 pr-12 sm:p-4 sm:pr-14">
+                      <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
+                        {site.label[lang]}
+                      </h3>
+                      <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
+                        {site.blurb[lang]}
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => selectFeaturedSite(site.id)}
+                      aria-label={`${isNepali ? "प्रमुख सम्पदाका रूपमा छान्नुहोस्" : "Feature"}: ${site.label[lang]}`}
+                      aria-pressed={isFeatured}
+                      className="absolute inset-0 z-[1] cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-marigold"
+                    />
+                    <Link
+                      href={site.href}
+                      className="absolute inset-x-0 bottom-0 z-[2] flex flex-col justify-end p-3.5 pr-12 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold sm:p-4 sm:pr-14"
+                    >
+                      <h3 className="font-display text-base leading-snug text-cream sm:text-lg">
+                        {site.label[lang]}
+                      </h3>
+                      <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-cream/80">
+                        {site.blurb[lang]}
+                      </p>
+                    </Link>
+                  </>
+                )}
 
                 {/* Bottom-right circle video play icon */}
                 <button
